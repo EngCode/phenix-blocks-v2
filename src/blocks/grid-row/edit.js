@@ -13,13 +13,17 @@ import {
 } from '@wordpress/block-editor';
 
 //====> Phenix Modules <====//
-import FlexAlignment from '../_pds/flex-alignment';
+import FlexAlignment from '../px-controls/flex-alignment';
+import EqualColumns from '../px-controls/equal-columns';
 
 //====> Edit Mode <====//
 export default function Edit({ attributes, setAttributes }) {
     //===> Set Settings <===//
     const set_tagName = tagName => setAttributes({ tagName });
     const set_alignment = alignment => setAttributes({ flex_align : alignment });
+    const set_isEqual = isEqual => setAttributes({ isEqual });
+    const set_isMasonry = isMasonry => setAttributes({ isMasonry });
+    const set_columns = columns => setAttributes({ columns });
 
     //===> Get Block Properties <===//
     const blockProps = useBlockProps();
@@ -27,9 +31,16 @@ export default function Edit({ attributes, setAttributes }) {
     const TagName = attributes.tagName;
 
     //===> Set Properties <===//
-    blockProps.className += ' row';
+    innerBlocksProps.className += ' row';
+
     //===> Alignment <===//
-    if (attributes.flex_align) blockProps.className +=` ${attributes.flex_align}`;
+    if (attributes.flex_align) innerBlocksProps.className +=` ${attributes.flex_align}`;
+
+    //===> Masonry <===//
+    if (attributes.isMasonry) innerBlocksProps.className += ' px-masonry';
+
+    //===> Columns <===//
+    if (attributes.isEqual && attributes.columns) innerBlocksProps.className += attributes.columns;
 
     //===> Render <===//
     return (<>
@@ -46,10 +57,21 @@ export default function Edit({ attributes, setAttributes }) {
                     { label: 'Header <header>', value: 'header' },
                     { label: 'Footer <footer>', value: 'footer' },
                 ]}/>
+
+                {/*=== Masonry Grid ===*/}
+                <ToggleControl label="Masonry Grid" checked={attributes.isMasonry} onChange={set_isMasonry}/>
+
+                {/*=== Equal Columns ===*/}
+                <ToggleControl label="Responsive Columns" checked={attributes.isEqual} onChange={set_isEqual}/>
             </PanelBody>
-            {/*=== Container Options ===*/}
-            <PanelBody title="Layout Alignment" initialOpen={true}>
-                {/*=== Flexbox Alignment ===*/}
+            {/*=== Columns ===*/}
+            {attributes.isEqual ? 
+                <PanelBody title="Columns" initialOpen={true}>
+                    <EqualColumns key="row-columns" value={attributes.columns} onChange={set_columns}></EqualColumns>
+                </PanelBody>
+            : null}
+            {/*=== Alignment ===*/}
+            <PanelBody title="Alignment" initialOpen={false}>
                 <FlexAlignment key="flex-align" value={attributes.flex_align} onChange={set_alignment}></FlexAlignment>
             </PanelBody>
             {/*===> End Widgets Panels <===*/}
@@ -59,9 +81,7 @@ export default function Edit({ attributes, setAttributes }) {
         {attributes.preview ?
             <img src="https://raw.githubusercontent.com/EngCode/phenix-blocks/main/assets/img/prev/row.jpg" alt="" className="fluid" />
         :
-        <TagName {...blockProps}>
-            <div {...innerBlocksProps}></div>
-        </TagName>
+        <TagName {...innerBlocksProps}></TagName>
         }
     </>);
 }
