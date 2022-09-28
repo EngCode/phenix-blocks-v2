@@ -1,6 +1,6 @@
 <?php
     //====> Shared Options <====//
-    $api_url    = site_url().'/wp-json/pds-blocks/v1/options';
+    $api_url    = site_url().'/wp-json/pds-blocks/v1/options/pds_menu_locations';
     $assets_url = plugin_dir_url(__FILE__);
     $icons_url  = str_replace('admin/panels', 'assets/img/blocks/core/', $assets_url);
 ?>
@@ -74,11 +74,6 @@
 
         //===> Add New Location <===//
         async function add_location(locations) {
-            //===> Data to Fetch <===//
-            let data = {
-                "pds_menu_locations": locations
-            };
-
             //===> Connect to the API <===//
             const response = await fetch('<?php echo $api_url; ?>', {
                 method : 'POST', //===> [GET, POST, PUT, DELETE].
@@ -86,11 +81,11 @@
                     "Content-Type": "application/json",
                     "X-WP-Nonce": PDS_WP_DATA.nonce
                 },
-                body : JSON.stringify(data)
+                body : JSON.stringify(locations)
             });
 
-            console.log(response);
-            console.log(JSON.stringify(data));
+            console.log(await response);
+            console.log(JSON.stringify(locations));
 
             //===> Update Locations List <===//
             update_locations_list();
