@@ -155,7 +155,7 @@ function Edit(_ref) {
     src: "https://raw.githubusercontent.com/EngCode/phenix-blocks/main/assets/img/prev/column.jpg",
     alt: "",
     className: "fluid"
-  }) : /*#__PURE__*/React.createElement(TagName, blockProps, /*#__PURE__*/React.createElement("p", innerBlocksProps)));
+  }) : /*#__PURE__*/React.createElement(TagName, blockProps, /*#__PURE__*/React.createElement("div", innerBlocksProps)));
 }
 
 /***/ }),
