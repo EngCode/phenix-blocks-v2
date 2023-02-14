@@ -20,27 +20,27 @@ if (!function_exists('pds_cpt_create')) :
             $label = $options["label"];
             $singular = isset($options['singular']) ? $options["singular"] : $options["name"];
             $label_singular = isset($options['label_singular']) ? $options["label_singular"] : $options["label"];
-            $template = isset($options['menu_icon']) ? $options["template"] : array();
+            $template = isset($options['template']) ? $options["template"] : array();
             $menu_icon = isset($options['menu_icon']) ? $options["menu_icon"] : "category";
             $menu_position = isset($options['menu_position']) ? $options["menu_position"] : 6;
             $taxonomies = isset($options['taxonomies']) ? $options["taxonomies"] : array("tag");
-    
+
             //==== CPT Labels ====//
             $labels = array(
                 'name'               => $label,
                 'menu_name'          => $label,
-                'add_new'            => px__('Add New '.$singular ),
-                'edit_item'          => px__('Edit '.$singular ),
-                'new_item'           => px__('New '.$singular ),
-                'all_items'          => px__('All '.$label_singular ),
-                'view_item'          => px__('View '.$singular ),
+                'add_new'            => px__('Add New '.$singular),
+                'edit_item'          => px__('Edit '.$singular),
+                'new_item'           => px__('New '.$singular),
+                'all_items'          => px__('All '.$label_singular),
+                'view_item'          => px__('View '.$singular),
                 'not_found'          => px__('No '.$label_singular.' found'),
-                'search_items'       => px__('Search '.$label ),
-                'add_new_item'       => px__('Add New '.$singular ),
+                'search_items'       => px__('Search '.$label),
+                'add_new_item'       => px__('Add New '.$singular),
                 'singular_name'      => px__($singular),
-                'not_found_in_trash' => px__( 'No '.$label_singular.' found in the Trash' ), 
+                'not_found_in_trash' => px__('No '.$label_singular.' found in the Trash'), 
             );
-    
+
             //==== CPT Options ====//
             $args = array(
                 'labels'        => $labels,
@@ -56,7 +56,7 @@ if (!function_exists('pds_cpt_create')) :
                 'taxonomies'    => $taxonomies,
                 'supports'      => array('title', 'editor', 'excerpt', 'thumbnail', 'revisions'),
             );
-    
+
             register_post_type($name, $args);
         });
     }
