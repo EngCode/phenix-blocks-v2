@@ -8,7 +8,7 @@
 import {Component} from '@wordpress/element';
 
 //===> Media Uploader <===//
-export default class FlexboxOptionsSet extends Component {
+export default class FlexboxSet extends Component {
     render () {
         //===> Properties <===//
         const {} = this.props;
