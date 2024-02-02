@@ -51,7 +51,7 @@ export default function Edit({ attributes, setAttributes }) {
     if (attributes.isFlexbox) {
         innerBlocksProps.className += `${renderProps.container.className} flexbox`; 
     } else {
-        blockProps.className += `${renderProps.container.className}`;
+        blockProps.className += ` ${renderProps.container.className}`;
     }
 
     //===> Render <===//
