@@ -54,8 +54,8 @@ msgid "Block Migration"
 msgstr "Block Migration"
 
 #: admin/modules/block-migration.php
-msgid "Posts Query and Taxonomies blocks saved before Phenix Blocks 1.7.0 / 2.0.0-alpha.2, and Breadcrumbs saved without their wrapper, are still drawn by the old PHP options renderer, which is removed in 2.0.0. Convert them here, or open and save each page in the editor. Each converted item keeps a revision."
-msgstr "مكوّنات Posts Query وTaxonomies المحفوظة قبل الإصدار 1.7.0 / 2.0.0-alpha.2 من Phenix Blocks، ومكوّنات Breadcrumb المحفوظة بدون Wrapper، ما زالت تُعرض بـ PHP Renderer القديم الذي سيُزال في الإصدار 2.0.0. حوّلها هنا، أو افتح كل صفحة في المحرر واحفظها. تُحفظ مراجعة لكل عنصر يُحوَّل."
+msgid "Posts Query and Taxonomies blocks saved before Phenix Blocks 1.7.0 / 2.0.0-alpha.2, and Breadcrumbs saved without their wrapper, are still drawn by the old PHP options renderer. They keep working; converting them gives them the current options in the editor. Convert them here, or open and save each page in the editor. Each converted item keeps a revision."
+msgstr "مكوّنات Posts Query وTaxonomies المحفوظة قبل الإصدار 1.7.0 / 2.0.0-alpha.2 من Phenix Blocks، ومكوّنات Breadcrumb المحفوظة بدون Wrapper، ما زالت تُعرض بـ PHP Renderer القديم. ستبقى تعمل، وتحويلها يمنحها الخيارات الحالية في المحرر. حوّلها هنا، أو افتح كل صفحة في المحرر واحفظها. تُحفظ مراجعة لكل عنصر يُحوَّل."
 
 #: admin/modules/block-migration.php
 msgid "Nothing to convert: no old blocks were found."

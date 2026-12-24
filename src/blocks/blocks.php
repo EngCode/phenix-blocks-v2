@@ -117,7 +117,7 @@ if (!function_exists("pds_blocks_options_render")) :
     /**
      * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped.
      * Deprecated (PB-111): blocks save their classes in the editor now (JS OptionsRenderer). It stays only as the fallback for
-     * Posts Query, Taxonomies and Breadcrumb blocks saved before that, and is removed in 2.0.0; Tools → Phenix Migration converts them.
+     * Posts Query, Taxonomies and Breadcrumb blocks saved before that, in pages and in theme files, so it is kept; Design System → Block Migration converts them.
      * $internal: true for those fallbacks (no deprecation notice).
      * @since Phenix Blocks 1.0
      * @deprecated 2.0.0-alpha.2 Save the classes with window.PhenixBlocks.OptionsRenderer in the block's save().

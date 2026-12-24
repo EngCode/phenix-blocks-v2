@@ -5,7 +5,7 @@
  * ===> 01 - Templates
  * ===> 02 - Copy Style to All
  * ===> 03 - Tabs Tools: pairs, panel ids, Add Tab, layout, the panel shown in the canvas
- * ===> 04 - Conversions: the Tabs Group variation and the first Tabs block
+ * ===> 04 - Conversion: Tabs built from Groups
 */
 
 //====> WP Modules <====//
@@ -241,7 +241,7 @@ export function TabsTools({attributes, setAttributes, clientId}) {
     </>);
 }
 
-/*====> Conversions <====*/
+/*====> Conversion <====*/
 const GROUP_KEYS = ['htmlAttributes', 'visibility', 'metadata', 'tagName', 'isFlexbox', 'flexbox', 'typography', 'style', 'responsive'];
 const groupPart = (attributes = {}, extra = {}) => ({...pick(attributes, GROUP_KEYS), ...extra});
 const stripClasses = (className, names) => `${className || ''}`.split(/\s+/).filter(name => name && !names.includes(name)).join(' ');
@@ -261,24 +261,4 @@ export const convertGroupTabs = (block) => {
     const panelsWrap = createBlock('phenix/tabs-panels', groupPart(wrap?.attributes, {className: stripClasses(wrap?.attributes.className, ['tabs-panels']), ...column(wrap)}),
         panels.map(panel => createBlock('phenix/tab-panel', groupPart(panel.attributes, {id: panel.attributes.id || '', className: stripClasses(panel.attributes.className, ['tab-panel', 'hidden'])}), panel.innerBlocks.map(item => cloneBlock(item)))));
     return createBlock('phenix/tabs', groupPart(block.attributes, {layout: side ? 'side' : '', className: stripClasses(block.attributes.className, ['px-tabs'])}), [navigation, panelsWrap]);
-};
-
-//===> The First Tabs Block (2.0.0-alpha): setting (active, hash, color, size, shape, align, grid, stacked, gap) and tabs [{id, title}] <===//
-export const migrateFixedTabs = (attributes, innerBlocks) => {
-    const setting = {active: 0, hash: false, color: 'primary', size: 'small', shape: 'radius-md', align: '', grid: false, stacked: false, gap: '', ...attributes.setting};
-    const side = !!(setting.grid || setting.vertical), stacked = !!(setting.stacked || setting.vertical);
-    const htmlAttributes = [];
-    if (parseInt(setting.active) > 0) htmlAttributes.push({name: 'data-active', value: `${parseInt(setting.active)}`});
-    if (setting.hash) htmlAttributes.push({name: 'data-hash', value: 'true'});
-    const titles = attributes.tabs || [];
-    const buttons = innerBlocks.map((panel, index) => createBlock('phenix/tab-button', {
-        label: titles[index]?.title || panel.attributes.metadata?.name || sprintf(__("Tab %d", "pds-blocks"), index + 1),
-        url: `#${panel.attributes.id || titles[index]?.id || ''}`, outline: 'outline', size: setting.size || 'small',
-        style: {background: {type: 'color', value: `bg-${setting.color || 'primary'}`}, support: ['enable-margin', 'enable-radius'], ...(stacked ? {mb: 10} : {me: 10, mb: 10}), ...(setting.shape ? {radius: setting.shape} : {})},
-    }));
-    const flexbox = {...(stacked ? {stacked: 'flow-columns'} : {}), ...(!stacked && setting.align ? {align: setting.align} : {})};
-    const navigation = createBlock('phenix/tabs-navigation', {isFlexbox: true, flexbox, style: {support: ['enable-margin'], mb: 20}, ...(side ? {size: '12', responsive: {'size-md': '3'}} : {})}, buttons);
-    const panels = createBlock('phenix/tabs-panels', side ? {size: '12', responsive: {'size-md': '9'}} : {}, innerBlocks);
-    const defaults = Object.fromEntries(Object.entries(wp.blocks.getBlockType('phenix/tabs')?.attributes || {}).filter(([key, value]) => 'default' in value).map(([key, value]) => [key, JSON.parse(JSON.stringify(value.default))]));
-    return [{...defaults, metadata: attributes.metadata && !Array.isArray(attributes.metadata) ? attributes.metadata : {}, htmlAttributes: htmlAttributes.length ? htmlAttributes : undefined, layout: side ? 'side' : '', style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}}, [navigation, panels]];
 };

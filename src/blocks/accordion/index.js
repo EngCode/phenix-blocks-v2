@@ -7,7 +7,6 @@
 
 //===> Modules <===//
 import metadata from './block.json';
-import deprecated from './deprecated';
 import GroupEdit from '../group/edit';
 import {groupSave} from '../group/save';
 import {AccordionTools, accordionTemplate} from './parts';
@@ -26,5 +25,4 @@ registerBlockType(metadata, {
     icon : <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="1.5"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M16 5.5h2M6 13.5h8M6 16.5h10"/></svg>,
     edit : (props) => <GroupEdit {...props} part={{...part, helper: <AccordionTools {...props} />}} />,
     save : groupSave(part),
-    deprecated,
 });

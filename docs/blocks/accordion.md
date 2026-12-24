@@ -40,7 +40,6 @@ With **Layout: Grid**, each item sits in a column: one on phones, two from table
 ## Older accordions
 
 - Accordions built with the **Accordion** Group variation (2.0.0-alpha) keep working; select the Group and press **Convert to Accordion Blocks** in its toolbar. The variation is no longer in the inserter.
-- The first Accordion block of 2.0.0-alpha (Boxed, Lined or Plain design) converts by itself when the page is opened in the editor; save the page to keep it.
 
 ## Output
 

@@ -54,7 +54,6 @@ Each part has the shared options of the [Group](./group) or the [Button](./butto
 ## Older tabs
 
 - Tabs built with the **Tabs** or **Vertical Tabs** Group variations (2.0.0-alpha) keep working; select the Group and press **Convert to Tabs Blocks** in its toolbar. The variations are no longer in the inserter.
-- The first Tabs block of 2.0.0-alpha (fixed design) converts by itself when the page is opened in the editor; save the page to keep it.
 
 ## Output
 

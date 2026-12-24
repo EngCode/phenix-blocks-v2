@@ -6,7 +6,7 @@
  * Any other block (a separator Text, an icon) can sit between the units.
  * ===> 01 - Templates
  * ===> 02 - Timer Tools: type, date, time, message, Add Unit
- * ===> 03 - Conversions: the Countdown Timer Group variation and the first Countdown Timer block
+ * ===> 03 - Conversion: a Countdown Timer built from Groups
 */
 
 //====> WP Modules <====//
@@ -32,12 +32,10 @@ export const UNITS = () => [
 const unitLabel = (name) => UNITS().find(unit => unit.name === name)?.label || name;
 
 //===> A Unit: a box holding the number and the label <===//
-export const UNIT_STYLE = (box = true) => box
-    ? {support: ['enable-padding', 'enable-margin', 'enable-radius'], pds: 20, pde: 20, pdt: 15, pdb: 15, me: 10, mb: 10, radius: 'radius-md', background: {type: 'color', value: 'bg-alpha-05'}}
-    : {support: ['enable-padding'], pds: 15, pde: 15};
-export const timerUnit = (name, label = unitLabel(name), number = {}, box = true) => ['phenix/timer-unit', {typography: {align: 'tx-align-center'}, style: UNIT_STYLE(box)}, [
-    ['phenix/timer-number', {unit: name, typography: {size: 'fs-30', weight: 'weight-bold', ...number}, style: {support: ['enable-margin'], mb: 0}}],
-    ...(label ? [['phenix/timer-label', {content: label, typography: {size: 'fs-13', color: 'color-gray'}, style: {support: ['enable-margin'], mb: 0}}]] : []),
+export const UNIT_STYLE = () => ({support: ['enable-padding', 'enable-margin', 'enable-radius'], pds: 20, pde: 20, pdt: 15, pdb: 15, me: 10, mb: 10, radius: 'radius-md', background: {type: 'color', value: 'bg-alpha-05'}});
+export const timerUnit = (name) => ['phenix/timer-unit', {typography: {align: 'tx-align-center'}, style: UNIT_STYLE()}, [
+    ['phenix/timer-number', {unit: name, typography: {size: 'fs-30', weight: 'weight-bold'}, style: {support: ['enable-margin'], mb: 0}}],
+    ['phenix/timer-label', {content: unitLabel(name), typography: {size: 'fs-13', color: 'color-gray'}, style: {support: ['enable-margin'], mb: 0}}],
 ]];
 export const timerTemplate = () => UNITS().map(unit => timerUnit(unit.name));
 
@@ -111,14 +109,12 @@ export function NumberUnit({attributes, setAttributes}) {
     </PanelBody>);
 }
 
-/*====> Conversions <====*/
+/*====> Conversion <====*/
 const GROUP_KEYS = ['htmlAttributes', 'visibility', 'metadata', 'id', 'tagName', 'isFlexbox', 'flexbox', 'typography', 'style', 'responsive'];
 const TEXT_KEYS = ['htmlAttributes', 'metadata', 'id', 'type', 'tagName', 'content', 'setting', 'typography', 'style', 'responsive'];
-const objectOf = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 const pick = (attributes = {}, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, key === 'metadata' && Array.isArray(attributes[key]) ? {} : JSON.parse(JSON.stringify(attributes[key]))]));
 const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
 const stripClasses = (className, names) => `${className || ''}`.split(/\s+/).filter(name => name && !names.includes(name)).join(' ');
-const blockDefaults = (name) => Object.fromEntries(Object.entries(wp.blocks.getBlockType(name)?.attributes || {}).filter(([key, value]) => 'default' in value).map(([key, value]) => [key, JSON.parse(JSON.stringify(value.default))]));
 
 //===> The Countdown Timer Group Variation (2.0.0-alpha): a Group px-timer (options in data-*) of Groups holding a number Text (.days …) and a label Text <===//
 export const convertGroupTimer = (block) => {
@@ -138,17 +134,4 @@ export const convertGroupTimer = (block) => {
         type: data['data-type'] === 'stopwatch' ? 'stopwatch' : 'countdown', date: data['data-date'] || '', time: data['data-time'] || '00:00', message: data['data-message'] || '',
         className: stripClasses(block.attributes.className, ['px-timer']),
     }, block.innerBlocks.map(convert));
-};
-
-//===> The First Countdown Timer (2.0.0-alpha): setting (type, date, time, message, labels, boxed, size, weight, align) <===//
-export const migrateFixedTimer = (attributes) => {
-    const setting = {type: 'countdown', date: '', time: '00:00', message: '', labels: true, boxed: false, size: 'fs-30', weight: 'weight-bold', align: 'align-center-x', ...objectOf(attributes.setting)};
-    let units = UNITS();
-    if (setting.type === 'stopwatch') units = units.slice(4 - Math.min(Math.max(`${setting.time || ''}`.split(':').length, 1), 3));
-    return [{
-        ...blockDefaults('phenix/timer'), metadata: objectOf(attributes.metadata), htmlAttributes: attributes.htmlAttributes,
-        type: setting.type === 'stopwatch' ? 'stopwatch' : 'countdown', date: setting.type === 'stopwatch' ? '' : `${setting.date || ''}`, time: `${setting.time || '00:00'}`, message: `${setting.message || ''}`,
-        isFlexbox: true, flexbox: setting.align ? {align: setting.align} : {},
-        style: objectOf(attributes.style), typography: objectOf(attributes.typography), responsive: objectOf(attributes.responsive),
-    }, toBlocks(units.map(unit => timerUnit(unit.name, setting.labels ? unit.label : '', {size: setting.size, weight: setting.weight}, setting.boxed)))];
 };
