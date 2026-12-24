@@ -45,4 +45,4 @@ So `scripts/build-wporg.mjs` gives that package its own names: folder and slug `
 
 ## Releasing
 
-See [Build and Release](Build-and-Release#releases). The tag must match the plugin header, and the release must carry the ZIP, or the updater won't offer it.
+See [Build and Release](Build-and-Release#releases-githubworkflowsreleaseyml). The tag must match the plugin header, and the release must carry the ZIP, or the updater won't offer it.
