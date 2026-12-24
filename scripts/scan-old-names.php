@@ -44,16 +44,17 @@ const PDS_SCAN_FUNCTIONS = array(
     'phenix_blocks'          => 'pds_blocks',
 );
 
-//====> Functions Removed Earlier (up to 1.9.1), without a new name: only a theme last used with an older version calls them <====//
+//====> Functions Removed Earlier (up to 1.9.1), without a new name: only a theme last used with an older version calls them.
+//     get_field() and the_field() are left out: themes mean the functions of Advanced Custom Fields <====//
 const PDS_SCAN_REMOVED = array(
     'add_gltf_mime_types', 'adminbar_disable', 'blocks_optimizer', 'check_other_plugins', 'comments_styles', 'fix_gltf_mime_type_detection',
-    'generate_post_content', 'get_field', 'head_optimize', 'pds_add_duplicate_button', 'pds_block_editor_icons', 'pds_blocks_panel',
+    'generate_post_content', 'head_optimize', 'pds_add_duplicate_button', 'pds_block_editor_icons', 'pds_blocks_panel',
     'pds_cdn_cookies_style', 'pds_copyrights_backlinks', 'pds_core_blocks_panel', 'pds_custom_meta_field', 'pds_dash_page', 'pds_dash_redirect',
     'pds_duplicate_post', 'pds_limit_login_attempts', 'pds_loader_migrate', 'pds_login_admin', 'pds_menu_items_id_remover', 'pds_patterns_panel',
     'pds_remove_nav_menu_id', 'pds_remove_remote_defaults_cache', 'pds_restore_image_sizes', 'pds_settings_panel', 'pds_taxonomies_block',
     'pds_textdomain', 'pds_var_dump', 'px__', 'px_custom_code_block', 'px_excerpt_length', 'px_head_block', 'px_logical_block',
     'px_navigation_block', 'px_query_block', 'px_theme_part_block', 'px_users_query_block', 'refactor_archive_title', 'remove_adminbar_style',
-    'scripts_optimize', 'styles_optimize', 'the_field', 'woo_patterns_remove', 'wpcf7_deregister_scripts', 'wpcf7_deregister_styles',
+    'scripts_optimize', 'styles_optimize', 'woo_patterns_remove', 'wpcf7_deregister_scripts', 'wpcf7_deregister_styles',
     'wpdocs_excerpt_more',
 );
 
@@ -144,11 +145,12 @@ function pds_scan_call_strings($tokens, $index) {
  * The functions a list of files defines at the top level or behind function_exists(), as lower-case name => array(file, line, guarded)
  * @return array
 */
-function pds_scan_definitions($files) {
+function pds_scan_definitions($files, $plugin = array()) {
     $defined = array();
     foreach ($files as $file) {
         $tokens  = pds_scan_tokens($file);
         $guards  = array();
+        $skipped = pds_scan_skipped($tokens, $plugin);
         $class   = 0;
         $depth   = 0;
         foreach ($tokens as $i => $token) {
@@ -162,10 +164,67 @@ function pds_scan_definitions($files) {
             //===> Methods and Closures Are Not Global Functions <===//
             if ($token[0] !== T_FUNCTION || $class) continue;
             $name = ($tokens[$i + 1][1] ?? '') === '&' ? $tokens[$i + 2] : ($tokens[$i + 1] ?? array(null, ''));
+            foreach ($skipped as $part) { if ($i > $part[0] && $i < $part[1]) continue 2; }
             if ($name[0] === T_STRING) $defined[strtolower($name[1])] = array($file, $name[2], isset($guards[strtolower($name[1])]));
         }
     }
     return $defined;
+}
+
+/**
+ * The parts of a file that never run with the plugin: the body of if (!function_exists('a function of the plugin'))
+ * @return array of array(first token, last token)
+*/
+function pds_scan_skipped($tokens, $plugin) {
+    $skipped = array();
+    foreach ($tokens as $i => $token) {
+        if ($token[0] !== T_IF) continue;
+
+        //===> The Condition: skipped when one of its && parts is !function_exists('...') of a plugin function <===//
+        $depth = 0;
+        $dead  = false;
+        for ($end = $i + 1; isset($tokens[$end]); $end++) {
+            $text = $tokens[$end][1];
+            if ($text === '(') $depth++;
+            if ($text === ')' && --$depth === 0) break;
+            if ($tokens[$end][0] === T_BOOLEAN_OR || $tokens[$end][0] === T_LOGICAL_OR) { $dead = false; $depth = -1; break; }
+            if ($depth !== 1 || $text !== '!' || strtolower($tokens[$end + 1][1] ?? '') !== 'function_exists') continue;
+            $names = pds_scan_call_strings($tokens, $end + 1);
+            if ($names && isset($plugin[strtolower($names[0][0])])) $dead = true;
+        }
+        if (!$dead || $depth !== 0) continue;
+
+        //===> The Body: { … } or : … endif, up to its else <===//
+        $open  = $tokens[$end + 1][1] ?? '';
+        $level = 0;
+        if ($open !== '{' && $open !== ':') continue;
+        for ($last = $end + 1; isset($tokens[$last]); $last++) {
+            $id = $tokens[$last][0];
+            if ($open === '{') {
+                if ($tokens[$last][1] === '{' || $id === T_CURLY_OPEN || $id === T_DOLLAR_OPEN_CURLY_BRACES) $level++;
+                if ($id === null && $tokens[$last][1] === '}' && --$level === 0) break;
+            } else {
+                if ($id === T_ENDIF && $level-- === 0) break;
+                if ($level === 0 && ($id === T_ELSE || $id === T_ELSEIF)) break;
+                if ($id === T_IF && pds_scan_is_colon_if($tokens, $last)) $level++;
+            }
+        }
+        $skipped[] = array($end + 1, $last);
+    }
+    return $skipped;
+}
+
+/**
+ * Whether the if at $index uses the if: … endif; form
+ * @return bool
+*/
+function pds_scan_is_colon_if($tokens, $index) {
+    $depth = 0;
+    for ($i = $index + 1; isset($tokens[$i]); $i++) {
+        if ($tokens[$i][1] === '(') $depth++;
+        if ($tokens[$i][1] === ')' && --$depth === 0) return ($tokens[$i + 1][1] ?? '') === ':';
+    }
+    return false;
 }
 
 /**
@@ -175,7 +234,7 @@ function pds_scan_definitions($files) {
 function pds_scan_folder($folder, $options, $plugin) {
     $results   = array();
     $php_files = pds_scan_files($folder, array('php'));
-    $own       = pds_scan_definitions($php_files);
+    $own       = pds_scan_definitions($php_files, $plugin);
     $names     = array_change_key_case(PDS_SCAN_FUNCTIONS) + array_fill_keys(PDS_SCAN_REMOVED, '');
     $add       = function ($level, $file, $line, $old, $new, $note = '') use (&$results, $folder) {
         $file = ltrim(substr($file, strlen(rtrim(str_replace('\\', '/', $folder), '/'))), '/');
@@ -194,7 +253,8 @@ function pds_scan_folder($folder, $options, $plugin) {
     }
 
     foreach ($php_files as $file) {
-        $tokens = pds_scan_tokens($file);
+        $tokens  = pds_scan_tokens($file);
+        $skipped = pds_scan_skipped($tokens, $plugin);
 
         //===> Names this File Checks before Use <===//
         $checked = array();
@@ -205,6 +265,7 @@ function pds_scan_folder($folder, $options, $plugin) {
 
         foreach ($tokens as $i => $token) {
             if ($token[0] !== T_STRING || ($tokens[$i + 1][1] ?? '') !== '(') continue;
+            foreach ($skipped as $part) { if ($i > $part[0] && $i < $part[1]) continue 2; }
             //===> $object->pagination(), Class::pagination() and "function pagination(" are not calls of the old function <===//
             $before = $tokens[$i - 1][0] ?? null;
             if ($before === T_NEW || $before === T_FUNCTION || $before === T_OBJECT_OPERATOR || $before === T_NULLSAFE_OBJECT_OPERATOR || $before === T_DOUBLE_COLON) continue;
@@ -213,7 +274,7 @@ function pds_scan_folder($folder, $options, $plugin) {
             //====> Function Calls <====//
             if (isset($names[$call]) && !isset($own[$call])) {
                 if (isset($checked[$call])) $add('SILENT', $file, $token[2], $token[1], $names[$call], 'behind function_exists(): it is skipped');
-                else $add('CRASH', $file, $token[2], $token[1], $names[$call], in_array($call, array('get_field', 'the_field'), true) ? 'fine when Advanced Custom Fields is active' : '');
+                else $add('CRASH', $file, $token[2], $token[1], $names[$call]);
             }
 
             //====> Function Names Passed as Text <====//
