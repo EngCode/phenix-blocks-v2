@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.0-alpha.2
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,12 +130,16 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
-= 2.0.0-alpha.2 =
+= 2.0.0 =
+* WordPress's own styles stay on new sites, with a switch that keeps Phenix sections full width. Existing sites keep their settings.
+* Every function, option and hook has one name, starting with pds_.
+* Fixed: a Posts Query inside a page of a classic theme could keep the page loading without end.
+* Fixed: a marquee slider froze the page while its images were loading.
 * See the full changelog: https://github.com/EngCode/phenix-blocks-v2/blob/main/changelog.md
 
 == Upgrade Notice ==
 
-= 2.0.0-alpha.2 =
+= 2.0.0 =
 Requires WordPress 7.0 and PHP 8.0.
 
 == Credits ==

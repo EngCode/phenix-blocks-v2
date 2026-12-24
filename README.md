@@ -6,7 +6,7 @@ Phenix Blocks is the WordPress plugin of the Phenix Design System. It adds 44 bl
 
 The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in the plugin; a theme supplies `theme.json`, template parts and colours. Switch the theme and the blocks keep working.
 
-[Documentation](https://design.phenixthemes.com/) · [Block library](https://design.phenixthemes.com/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks/releases)
+[Documentation](https://design.phenixthemes.com/) · [Block library](https://design.phenixthemes.com/blocks/) · [Agent skill](skills/phenix-blocks/SKILL.md) · [Changelog](changelog.md) · [Releases](https://github.com/EngCode/phenix-blocks-v2/releases)
 
 ---
 
@@ -34,7 +34,7 @@ The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in
 
 ## Install
 
-1. Download the latest zip from [Releases](https://github.com/EngCode/phenix-blocks/releases). Built CSS and JavaScript are included.
+1. Download the latest zip from [Releases](https://github.com/EngCode/phenix-blocks-v2/releases). Built CSS and JavaScript are included.
 2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, choose the zip and activate it.
 3. Open **Design System** in the admin menu to choose fonts, icons and the features you need.
 4. Add Phenix blocks from the inserter (they are grouped under "Phenix"), or start from a pattern or from **Data Manager → Import/Export → Demo Content**.
@@ -45,9 +45,9 @@ Next: [Getting started](https://design.phenixthemes.com/getting-started/) · [Th
 
 ### Requirements
 
-| | Releases (1.9.x) | This repository (2.0.0-alpha) |
+| | 2.x (this repository) | 1.9.x |
 | --- | --- | --- |
-| WordPress | 6.8 or later | 7.0 or later |
+| WordPress | 7.0 or later | 6.8 or later |
 | PHP | 8.0 or later | 8.0 or later |
 | Node (only to build from source) | 20 or later | 20 or later |
 
@@ -157,9 +157,9 @@ Every change follows the security rules: escape all output, check a nonce on eve
 
 ## Versions
 
-- **2.0.0-alpha** (this repository, branch `main`) is the next version, in development; it targets WordPress 7.0.
-- **1.x** is the released line. It gets maintenance updates in [phenix-blocks](https://github.com/EngCode/phenix-blocks), on WordPress 6.8 and later.
-- Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
+- **2.x** is developed and released here, for WordPress 7.0 and later.
+- **1.x** stays in [phenix-blocks](https://github.com/EngCode/phenix-blocks), for WordPress 6.8 and later. 1.9.3 is its last planned release.
+- A 1.x site is never offered 2.x as an update: install the 2.x zip once, and updates come from here after that. See [Migration from v1 to v2](https://design.phenixthemes.com/migration/).
 
 ## License
 

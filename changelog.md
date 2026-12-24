@@ -5,7 +5,38 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0-alpha.2] — Unreleased
+## [2.0.0] — 2026-12-24
+
+The first release of version 2, from its own repository. It holds everything the 1.7 to 1.9 releases brought, a cleaner code base with one name for every function and option, and WordPress's own styles left alone on new sites. Saved pages and settings from 1.9.x stay as they are.
+
+**Requires WordPress 7.0 and PHP 8.0.** A site on 1.x is not offered 2.0.0 as an update: upload the zip once under Plugins → Add New → Upload Plugin, and later 2.x versions show up as updates. See [Migration from v1 to v2](https://design.phenixthemes.com/migration/).
+
+### New since 1.9.3
+- **WordPress's own styles stay on new sites**: with another block theme, the header, menu, columns and content width look as the theme made them. The new **Full-Width Phenix Sections** switch keeps Phenix Containers full width there. Existing sites keep the settings they have.
+- **A theme scan** in the repository, `scripts/scan-old-names.php`, lists every old Phenix name a theme still uses, with its new name.
+
+### Changed since 1.9.3
+- **One name for everything**: every function, option, AJAX action and hook starts with `pds_`, every handle with `pds-`. `phenix_core()`, `phenix_assets()` and `phenix_blocks()` are now `pds_core()`, `pds_assets()` and `pds_blocks()`. The GitHub version still answers to all the old names, so older themes work without a change.
+- **Old Posts Query, Taxonomies and Breadcrumb blocks keep working** in 2.x. Converting them (Design System → Block Migration) is optional.
+- **Updates** come from [phenix-blocks-v2](https://github.com/EngCode/phenix-blocks-v2/releases).
+
+### Fixed since 1.9.3
+- **Posts Query inside a page**: in a classic theme, a query without results, or one that follows the page's own query, could keep the page loading without end. After another query without results it also printed an empty slider or the page itself as a card. Both are gone.
+- **Marquee slider** no longer freezes the page when its slides have no width yet (images still loading, or a hidden marquee).
+
+### If you come from 1.6 or older
+- **Blocks**: Tabs, Accordion, Countdown Timer, Progress, Languages, Google Maps, Card, Menu Item and Breadcrumb; Posts Query, Taxonomies and Users Query with cards built in the editor; hover and active colors on buttons.
+- **Dynamic values**: bind text, links, images and icons to post, user, term and custom fields.
+- **Data Manager**: every post type and taxonomy option, a custom fields builder with repeaters, theme part options, demo content you can remove again.
+- **Patterns**: 14 sections and 4 pages. **Arabic** for the ready sections, demo content, help texts and messages.
+- **AI agents**: 18 abilities for the WordPress Abilities API, and a skill that teaches agents to build with Phenix.
+- **Removed**: Font Awesome 5, and the bundled text fonts other than Somar. See [Removed features](https://design.phenixthemes.com/migration/#removed-features).
+
+The sections below list every change in detail.
+
+## [2.0.0-alpha.2] — 2026-12-24
+
+The development version of 2.0.0, never tagged. Most of it already shipped in the 1.7.0 to 1.9.3 releases.
 
 Phase 3: separate the editor and admin from the Phenix front-end design system.
 
@@ -307,7 +338,9 @@ Maintenance release for the 1.5 line: fixes only, no new requirements. Taken fro
 - Block category title can be translated (it used the wrong text domain).
 - Developer: the TypeScript build no longer fails on TypeScript 5.9.
 
-## [2.0.0] — 2025-06-17
+## [1.5.x] — 2025-06-17
+
+Listed as 2.0.0 before; these changes shipped in the 1.5 releases.
 
 ### Added
 - Extension build system: `typescript.webpack.ext.js` for compiling add-on JS (WooCommerce, etc.) as separate files

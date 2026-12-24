@@ -23,16 +23,22 @@ function pds_query_render($block_attributes, $content, $block = null) {
     }
 
     //===> Filter Bar Before the Posts (PB-124) <===//
+    $loop  = pds_query_loop_save();
     $query = (array) ($block_attributes['query'] ?? array());
     $content = pds_posts_query_filter_bar($query, $content);
 
     //===> Pagination After the Posts <===//
-    if (!isset($query['pagination']) || $query['pagination'] !== true) return $content;
-    $run = pds_posts_query_run($query);
-    if (!$run['query'] || !$run['query']->have_posts()) return $content;
-    ob_start();
-    pds_pagination($run['query'], $run['pagination']);
-    return $content . ob_get_clean();
+    if (isset($query['pagination']) && $query['pagination'] === true) {
+        $run = pds_posts_query_run($query);
+        if ($run['query'] && $run['query']->have_posts()) {
+            ob_start();
+            pds_pagination($run['query'], $run['pagination']);
+            $content .= ob_get_clean();
+        }
+    }
+
+    pds_query_loop_restore($loop);
+    return $content;
 }
 
 //==== Filter Bar Taxonomy ====//
@@ -265,6 +271,37 @@ function pds_posts_query_args($query) {
     return array($query, $pagination_options);
 }
 
+//==== The Page's Own Loop ====//
+/**
+ * Where the page's own loop stands when a Posts Query is printed inside it (in the content of the page). The block may
+ * read or replace the main query, and WordPress starts a loop over when it is asked for posts at its end: a theme with
+ * a standard while (have_posts()) loop then printed the page again without end. Outside the loop there is nothing to keep.
+ * @since Phenix Blocks 2.0.0
+ * @return array|null
+*/
+function pds_query_loop_save() {
+    global $wp_query, $post;
+    if (!$wp_query || !in_the_loop()) return null;
+    return array('query' => $wp_query, 'current' => $wp_query->current_post, 'post' => $post);
+}
+
+//==== Back to the Page's Own Loop ====//
+/**
+ * Puts the main query, its position and the current post back as pds_query_loop_save() found them.
+ * @since Phenix Blocks 2.0.0
+ * @return void
+*/
+function pds_query_loop_restore($loop) {
+    if (!$loop) return;
+    $loop['query']->current_post = $loop['current'];
+    $loop['query']->in_the_loop  = true;
+    $GLOBALS['wp_query'] = $loop['query']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the page's own query, which query_posts() replaced for this block
+    if ($loop['post'] instanceof WP_Post) {
+        $GLOBALS['post'] = $loop['post']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- as wp_reset_postdata() does
+        setup_postdata($loop['post']);
+    }
+}
+
 //==== Run a Posts Query Once per Request ====//
 /**
  * The query of a Posts Query, run once for its Card and its pagination: a WP_Query for a post type, or the main query
@@ -304,9 +341,13 @@ function pds_posts_query_run($query_attribute) {
  * @return string
 */
 function pds_posts_query_cards($block) {
+    $loop = pds_query_loop_save();
     $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array());
     $the_query = $run['query'];
-    if (!$the_query || !$the_query->have_posts()) return '';
+    if (!$the_query || !$the_query->have_posts()) {
+        pds_query_loop_restore($loop);
+        return '';
+    }
     $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
     $filter_taxonomy = pds_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
 
@@ -323,6 +364,7 @@ function pds_posts_query_cards($block) {
     }
     $the_query->rewind_posts();
     wp_reset_postdata();
+    pds_query_loop_restore($loop);
     return $markup;
 }
 
@@ -428,6 +470,7 @@ function pds_query_render_legacy($block_attributes) {
 
     //===> Get Current Global Query <===//
     global $wp_query;
+    $loop = pds_query_loop_save();
 
     /*===> Query Items <===*/
     $posts_per_page = isset($query['per_page']) ? (int) $query['per_page'] : get_option('posts_per_page', 12);
@@ -555,6 +598,7 @@ function pds_query_render_legacy($block_attributes) {
         //=== Reset Query Data ===//
         wp_reset_postdata();
     }
+    pds_query_loop_restore($loop);
 
     //===> Stop Collecting Data <===//
     $blockOutput = ob_get_clean();

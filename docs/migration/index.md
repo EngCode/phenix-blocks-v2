@@ -1,27 +1,36 @@
 ---
 title: Migration from v1 to v2
-verified: 2026-12-02
+verified: 2026-12-24
 ---
 
 # Migration from v1 to v2
 
-This page is for moving a site from an old Phenix Blocks 1.x (1.3 to 1.5.x) to 2.x.
+This page is for moving a site from Phenix Blocks 1.x to 2.x.
 
-::: tip You may not need 2.x
-Since 1.7.0, the 1.x releases contain the same code as the 2.0.0 pre-releases and run on WordPress 6.8. For a live site, use the current 1.x release, 1.9.2 or later: what this page says about the first page load, content and settings applies to it too. 2.0.0 is still a pre-release.
+::: tip Coming from 1.7.0 or later
+Most of what is below already happened on your site: since 1.7.0 the 1.x releases carried the same code as version 2 while it was in development. From 1.9.3, the update to 2.0.0 is small: saved pages and settings stay as they are. Read [Before you update](#before-you-update) and [What changes from 1.9.3](#what-changes-from-1-9-3); the rest is for sites on older versions.
 :::
 
 The full list of changes is in the [changelog](/changelog).
 
 ## Before you update
 
-- **Requirements.** 2.x needs **WordPress 7.0+** and **PHP 8.0+**; 1.5.x needed WordPress 6.0+ and PHP 7.4+. The plugin header says so, and WordPress refuses to activate it on an older site.
+- **Requirements.** 2.x needs **WordPress 7.0+** and **PHP 8.0+**; 1.9.x needed WordPress 6.8+ and PHP 8.0+, 1.5.x WordPress 6.0+ and PHP 7.4+. The plugin header says so, and WordPress refuses to activate it on an older site.
 - **2.x is not offered as an update to 1.x sites.** The built-in updater only offers releases of the installed major version. To move to 2.x:
-  1. Download `pds-blocks-<version>.zip` from the [GitHub releases](https://github.com/EngCode/phenix-blocks/releases).
+  1. Download `pds-blocks-<version>.zip` from the [GitHub releases](https://github.com/EngCode/phenix-blocks-v2/releases).
   2. Go to **Plugins → Add New → Upload Plugin** and upload it.
-  3. Choose **Replace current with uploaded**. The folder inside the zip is `pds-blocks`, so it replaces the old version in place.
-- **Older 1.x versions have no updater.** Versions older than 1.5.9 never receive updates from GitHub. To stay on 1.x, install 1.9.2 or later the same way (it needs WordPress 6.8 and PHP 8.0).
+  3. Choose **Replace current with uploaded**. The folder inside the zip is `pds-blocks`, so it replaces the old version in place. From then on, 2.x updates show on the Plugins screen.
+- **The WordPress.org version** is a separate copy, in the folder `phenix-blocks`. Deactivate it before you activate the GitHub version.
+- **Older 1.x versions have no updater.** Versions older than 1.5.9 never receive updates from GitHub. To stay on 1.x, install [1.9.3](https://github.com/EngCode/phenix-blocks/releases/tag/v1.9.3) the same way (it needs WordPress 6.8 and PHP 8.0).
 - **Back up the database first.** Content, settings and Data Manager data are not changed by the update (see below), but a backup lets you go back.
+
+## What changes from 1.9.3
+
+- **WordPress 7.0** is the minimum.
+- **Updates** come from [phenix-blocks-v2](https://github.com/EngCode/phenix-blocks-v2), where version 2 lives.
+- **Names.** `phenix_core()`, `phenix_assets()` and `phenix_blocks()` are now `pds_core()`, `pds_assets()` and `pds_blocks()`. The GitHub version still answers to the old names: see [Old names](#old-names).
+- **Settings.** Yours stay as they are. The new **Full-Width Phenix Sections** switch is off on an existing site, and **Remove Core Layout Styles** stays as it was. Only new sites start with WordPress's own layout styles.
+- **Posts Query inside a page.** With a classic theme, a Posts Query that found no posts, or that follows the page's own query, could keep the page loading without end. It no longer does, and a query without results no longer prints an empty slider or the page itself as a card.
 
 ## What happens on the first page load
 
@@ -71,7 +80,9 @@ The old options are no longer registered, but their stored values are left in th
 - the **post duplicator** (it broke blocks when copying; existing `_original_post_id` meta is left alone)
 - the bundled three.js: the Media Element block's 3D viewer needs a future add-on, and without it the viewer does nothing
 - the core-blocks remover
-- the bundled text fonts other than Somar Sans and Somar Rounded (Bio Sans, Tarek, Tactic Sans, Dubai, GE SS Two, Palsam Arabic, Ping AR, Bahij TheSansArabic, Ara Hamah, Howdy Party, Space Colony): their licences don't allow the plugin to redistribute them. A site that used one shows the system font until the font's CSS and files are put in the theme's `fonts/` folder (see [General Settings](/getting-started/general-settings#design-fonts)) and chosen again, or a Google Font is chosen. New sites default to Somar Sans.
+- the bundled text fonts other than Somar Sans and Somar Rounded (Bio Sans, Tarek, Tactic Sans, Dubai, GE SS Two, Palsam Arabic, Ping AR, Bahij TheSansArabic, Ara Hamah, Howdy Party, Space Colony): their licences don't allow the plugin to redistribute them (1.6.0 and older had them). A site that used one shows the system font until the font's CSS and files are put in the theme's `fonts/` folder (see [General Settings](/getting-started/general-settings#design-fonts)) and chosen again, or a Google Font is chosen. New sites default to Somar Sans.
+
+- the Font Awesome Pro icons (1.5.5 and older had them): the plugin ships the Free version, so an icon that only exists in Pro, or in a Pro style such as light or duotone, shows as an empty box. Choose a Free icon, or load your own Pro kit in the theme
 
 The design-system features that are gone are in the [table below](#removed-in-v2).
 

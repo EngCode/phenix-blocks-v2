@@ -4,7 +4,7 @@
   * Plugin URI: https://github.com/EngCode/phenix-blocks-v2
   * Update URI: https://github.com/EngCode/phenix-blocks-v2
   * Description: Phenix Design System - Blocks Ecosystem for WordPress v7.0+ and block based themes designed for phenix themes.
-  * Version: 2.0.0-alpha.2
+  * Version: 2.0.0
   * Requires at least: 7.0
   * Requires PHP: 8.0
   * Author: Abdullah.Ramadan
@@ -19,7 +19,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Define Constants <====//
-if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '2.0.0-alpha.2');
+if (!defined('PDS_BLOCKS_VERSION')) define('PDS_BLOCKS_VERSION', '2.0.0');
 if (!defined('PDS_BLOCKS_URL')) define('PDS_BLOCKS_URL', plugin_dir_url(__FILE__));
 if (!defined('PDS_BLOCKS_PATH')) define('PDS_BLOCKS_PATH', plugin_dir_path(__FILE__));
 if (!defined('PDS_BLOCKS_FLAGS_URL')) define('PDS_BLOCKS_FLAGS_URL', 'https://cdn.jsdelivr.net/gh/EngCode/pdb-assets@5ff5564e94cb5940f4bf9e3658d25f8ab252e5bd'); // GitHub package only: npm run dist:wporg removes this line
