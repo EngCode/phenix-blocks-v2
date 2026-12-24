@@ -113,11 +113,12 @@ if (!function_exists('pds_options_keep_defaults')) :
      * first load of a new version. A stored value is never changed.
      * In pds-defaults.json these options come before the ones pds_site_ran_before() reads, so a new site being set up by
      * another request at the same moment is never taken for an existing one.
+     * Activation adds the defaults again on the same version, so it runs this first ($force).
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_options_keep_defaults() {
-        if (get_option('pds_defaults_version') === PDS_BLOCKS_VERSION || !pds_site_ran_before()) return;
+    function pds_options_keep_defaults($force = false) {
+        if ((!$force && get_option('pds_defaults_version') === PDS_BLOCKS_VERSION) || !pds_site_ran_before()) return;
 
         //===> Requests can arrive together: look in the database again before adding and after <===//
         wp_cache_delete('notoptions', 'options');

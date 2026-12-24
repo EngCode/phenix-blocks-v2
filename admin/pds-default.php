@@ -41,6 +41,9 @@
         function pds_blocks_default_values($force = false) {
             if (!$force && get_option('pds_defaults_version') === PDS_BLOCKS_VERSION) return;
 
+            //===> An existing site keeps its old defaults (pds-defaults-existing.json) for the options it never stored <===//
+            if ($force) pds_options_keep_defaults(true);
+
             //===> add_option() overwrites an option this request remembers as missing: look in the database again <===//
             wp_cache_delete('notoptions', 'options');
 

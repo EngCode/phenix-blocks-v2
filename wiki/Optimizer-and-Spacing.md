@@ -14,7 +14,8 @@
 | `cf7_optimizer` | front end | `pds_wpc7_cleaner`, and only when `WPCF7_VERSION` is defined (checked on `plugins_loaded`): unwraps fields, no autop, no enum validation for selects/checkboxes |
 | `navigation_optimizer` | front end | `pds_remove_menu_ids` (on by default): strips `id` attributes from menus and menu items |
 | `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `pds_blocks_optimizer`: core block library and block styles |
-| `layout_optimizer` | everywhere | `pds_remove_layout_support` (on unless set to something else): removes the core layout and elements `render_block` filters on `after_setup_theme`, unless the theme declares `add_theme_support('pds-core-layout')` (Phenix Starter does) |
+| `layout_optimizer` | everywhere | `pds_remove_layout_support` (off on new sites; on where it was never stored and the site ran Phenix before): removes the core layout and elements `render_block` filters on `after_setup_theme`, unless the theme declares `add_theme_support('pds-core-layout')` (Phenix Starter does) |
+| `full_width_sections` | front end (hooked on `wp_enqueue_scripts`) | `pds_full_width_sections` (stored `on` for new sites only): a small rule after `phenix-utils` that keeps a Container placed directly in a constrained layout full width. Not in themes with `disable-layout-styles` or `pds-core-layout` |
 | `image_metadata_optimizer` | everywhere | `pds_image_metadata` (on by default): on upload, cleans the image title and copies it to alt, caption and description |
 | `thumbnail_optimizer` | everywhere | `pds_image_sizes`, `pds_enable_thumbnails_sizes`, `pds_keep_original_images`, and the v1 size repair (below) |
 | `cdn_optimizer` | everywhere | **always**: `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs |

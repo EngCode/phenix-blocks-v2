@@ -498,6 +498,10 @@ msgid "Remove Core Layout Styles"
 msgstr ""
 
 #: admin/panels/optimization.php
+msgid "Full-Width Phenix Sections"
+msgstr ""
+
+#: admin/panels/optimization.php
 msgid "Remove Admin Bar Top Spacing"
 msgstr ""
 

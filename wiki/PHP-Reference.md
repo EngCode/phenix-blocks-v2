@@ -287,7 +287,7 @@ Every named PHP function and class method of the plugin, read from the source by
 | `pds_option_renames()` | Options saved without a prefix before 1.9.1, as old name =&gt; new name |
 | `pds_site_ran_before()` | Whether this site already ran Phenix Blocks (any version stored some of these options) |
 | `pds_options_migrate()` | Bring a site from 1.9.0 or older up to date, once per site and only on sites that already ran Phenix Blocks: copy the |
-| `pds_options_keep_defaults()` | New sites start without the old sample data (pds-defaults.json). A site that already ran Phenix Blocks and |
+| `pds_options_keep_defaults($force = false)` | New sites start without the old sample data (pds-defaults.json). A site that already ran Phenix Blocks and |
 | `pds_clean_value($value)` | Clean a value of any shape: text is stripped of tags, numbers and switches keep their type, lists are cleaned item by item |
 | `pds_sanitize_option_value($option, $value)` | Clean the value of a plugin option before it is saved: the settings forms (register_setting) and the /options endpoint use it |
 | `pds_css_font_name($name)` | A font name that is safe inside a style tag: letters, numbers, spaces, hyphens and underscores only |

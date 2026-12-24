@@ -122,6 +122,7 @@ return array(
 		'Header Optimizer' => 'Header Optimizer',
 		'GB Blocks Optimizer' => 'GB Blocks Optimizer',
 		'Remove Core Layout Styles' => 'Remove Core Layout Styles',
+		'Full-Width Phenix Sections' => 'Full-Width Phenix Sections',
 		'Remove Admin Bar Top Spacing' => 'Remove Admin Bar Top Spacing',
 		'Remove Menu IDs' => 'Remove Menu IDs',
 		'Image Title, Alt and Caption from File Name' => 'Image Title, Alt and Caption from File Name',
