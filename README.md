@@ -45,7 +45,7 @@ Next: [Getting started](https://design.phenixthemes.com/getting-started/) · [Th
 
 ### Requirements
 
-| | Releases (1.9.x) | `v2.0.0-alpha` branch |
+| | Releases (1.9.x) | This repository (2.0.0-alpha) |
 | --- | --- | --- |
 | WordPress | 6.8 or later | 7.0 or later |
 | PHP | 8.0 or later | 8.0 or later |
@@ -86,7 +86,7 @@ node skills/phenix-blocks/scripts/check.mjs my-page.json --out build/
 ### Build from source
 
 ```bash
-git clone https://github.com/EngCode/phenix-blocks.git pds-blocks
+git clone https://github.com/EngCode/phenix-blocks-v2.git pds-blocks
 cd pds-blocks
 npm install
 npm run build      # build everything once
@@ -157,8 +157,8 @@ Every change follows the security rules: escape all output, check a nonce on eve
 
 ## Versions
 
-- **1.x** (branch `v1.x`) is the released line: every fix and feature ships there as 1.9.x, on WordPress 6.8 and later.
-- **2.0.0-alpha** (branch `v2.0.0-alpha`, kept equal to `main`) is where the work happens first; it targets WordPress 7.0.
+- **2.0.0-alpha** (this repository, branch `main`) is the next version, in development; it targets WordPress 7.0.
+- **1.x** is the released line. It gets maintenance updates in [phenix-blocks](https://github.com/EngCode/phenix-blocks), on WordPress 6.8 and later.
 - Sites on 1.3 to 1.5.8 have no updater and need one manual install of 1.7.0 or later.
 
 ## License

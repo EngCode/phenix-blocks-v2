@@ -24,7 +24,7 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki-repo
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki-repo || { echo "::warning::The wiki has no first page yet: create one on GitHub, then run this again."; exit 0; }
           find wiki-repo -maxdepth 1 -name '*.md' -delete
           cp wiki/*.md wiki-repo/
           cd wiki-repo

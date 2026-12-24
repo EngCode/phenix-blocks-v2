@@ -39,7 +39,7 @@ studio wp language core install ar --activate --path ~/Studio/my-phenix-site
 
 ## 3. Put the skill next to the site
 
-Download the [phenix-blocks skill](https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks) and copy the `phenix-blocks` folder into the site folder (`~/Studio/my-phenix-site/phenix-blocks/`). Studio Code reads it when you ask it to.
+Download the [phenix-blocks skill](https://github.com/EngCode/phenix-blocks-v2/tree/main/skills/phenix-blocks) and copy the `phenix-blocks` folder into the site folder (`~/Studio/my-phenix-site/phenix-blocks/`). Studio Code reads it when you ask it to.
 
 ## 4. Start Studio Code in the site folder
 

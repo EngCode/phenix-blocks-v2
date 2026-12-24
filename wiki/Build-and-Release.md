@@ -39,7 +39,7 @@ Node 20 or newer, then `npm install`. `.npmrc` sets `engine-strict=false`; don't
 
 ## CI (`.github/workflows/ci.yml`)
 
-CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
+CI runs on pushes to `main`, and on pull requests:
 
 1. `php -l` on every PHP file with PHP 8.0, 8.3 and 8.4.
 2. `npm ci`, then `tsc --noEmit` on `src/scripts`.
@@ -49,18 +49,11 @@ CI runs on pushes to `main`, `v1.x` and `v2*`, and on pull requests:
 
 ## Docs site
 
-The site is built twice from the same source:
+**`https://design.phenixthemes.com`** is a Cloudflare Worker named `phenix-blocks`, connected to this repository. Cloudflare builds it on every push to `main` with `DOCS_BASE=/ DOCS_URL=https://design.phenixthemes.com npm run docs:build`. `wrangler.jsonc` holds the folder to publish and the 404 page; the build command and the domain are set in the Cloudflare dashboard.
 
-- **`https://design.phenixthemes.com`**, the main address: a Cloudflare Worker named `phenix-blocks`, connected to this repository. Cloudflare builds it on every push to `main` with `DOCS_BASE=/ DOCS_URL=https://design.phenixthemes.com npm run docs:build`. `wrangler.jsonc` holds the folder to publish and the 404 page; the build command and the domain are set in the Cloudflare dashboard.
-- **`https://engcode.github.io/phenix-blocks/`**, the older address, kept for existing links: GitHub Pages, from `.github/workflows/docs.yml`.
+`DOCS_BASE` is the path the site is served from. `DOCS_URL` is the address in the canonical links, the sitemap and `llms.txt`. Playground links read the blueprint from `raw.githubusercontent.com`, so they work whatever the docs address is.
 
-`DOCS_BASE` is the path the site is served from. `DOCS_URL` is the address in the canonical links, the sitemap and `llms.txt`; both builds use the main one, so search engines list one site. Playground links read the blueprint from `raw.githubusercontent.com`, so they work whatever the docs address is.
-
-### GitHub Pages (`.github/workflows/docs.yml`)
-
-On pushes to `v2.0.0-alpha` and `main`, the workflow runs `npm run docs:build` and deploys the built site to GitHub Pages. Pushing both branches at once starts two runs; the `pages` concurrency group cancels one of them, and the other deploys the same commit. After the VitePress build, `scripts/docs/llms.mjs` writes `llms.txt` (every page with its first paragraph, for AI agents) and `llms-full.txt` (every page's Markdown) into the built site.
-
-Settings → Pages → Source must be **GitHub Actions**. With "Deploy from a branch", GitHub runs Jekyll on the raw Markdown in `docs/` and serves that instead (a plain page with `::: info` as text).
+After the VitePress build, `scripts/docs/llms.mjs` writes `llms.txt` (every page with its first paragraph, for AI agents) and `llms-full.txt` (every page's Markdown) into the built site.
 
 ### Page order
 
@@ -84,7 +77,7 @@ Every picture is taken by `npm run docs:screenshots [-- name …]` from a fresh 
 
 The site's theme is in `docs/.vitepress/theme/`: it extends the default VitePress theme with `style.css` (brand colours, the fluid layout that lets doc pages use the window's width, tables, code blocks) and `HomePage.vue`, the landing page that `docs/index.md` shows. Links in the landing page go through `withBase()`, so they work under `/phenix-blocks/` and with `DOCS_BASE=/` locally.
 
-CI also runs `npx vitepress build docs`, so a page that breaks the build fails CI, not only the Pages run. VitePress compiles Markdown as Vue templates and stops on dead links. `docs/changelog.md` includes the root `changelog.md`, so in the changelog:
+CI also runs `npx vitepress build docs`, so a page that breaks the build fails CI, not only the Cloudflare build. VitePress compiles Markdown as Vue templates and stops on dead links. `docs/changelog.md` includes the root `changelog.md`, so in the changelog:
 
 - put text such as `<Name>` in backticks: a bare `<Name>` is read as an unclosed HTML element;
 - link to a docs page by its site URL (`https://design.phenixthemes.com/blocks/query`), not by its path in the repository (`docs/blocks/query.md`), which is a dead link on the site.

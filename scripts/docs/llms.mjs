@@ -56,7 +56,7 @@ const readPage = ({ page, inside = [] }) => {
 
 /*====> Write llms.txt and llms-full.txt <====*/
 let index = ['# Phenix Blocks', '', '> A WordPress plugin: a utility-first CSS framework, a Gutenberg block library, editor controls, a Data Manager for post types, taxonomies and custom fields, and abilities for AI agents. Supports RTL.', '',
-             'Agents building with Phenix should read the phenix-blocks skill first: https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks', ''],
+             'Agents building with Phenix should read the phenix-blocks skill first: https://github.com/EngCode/phenix-blocks-v2/tree/main/skills/phenix-blocks', ''],
     full  = [...index];
 
 sections.forEach(folder => {

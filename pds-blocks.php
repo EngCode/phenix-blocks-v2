@@ -1,8 +1,8 @@
 <?php
 /**
   * Plugin Name: Phenix Design System - Blocks
-  * Plugin URI: https://github.com/EngCode/phenix-blocks
-  * Update URI: https://github.com/EngCode/phenix-blocks
+  * Plugin URI: https://github.com/EngCode/phenix-blocks-v2
+  * Update URI: https://github.com/EngCode/phenix-blocks-v2
   * Description: Phenix Design System - Blocks Ecosystem for WordPress v7.0+ and block based themes designed for phenix themes.
   * Version: 2.0.0-alpha.2
   * Requires at least: 7.0

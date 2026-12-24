@@ -6,7 +6,7 @@
   "license": "GPL-2.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/EngCode/pds-blocks-pro.git"
+    "url": "git+https://github.com/EngCode/phenix-blocks-v2.git"
   },
   "main": "/assets/css/phenix.css",
   "scripts": {

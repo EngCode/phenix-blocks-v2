@@ -17,7 +17,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { utilityPages } from './utilities.mjs';
 import { phpReference, jsReference } from './code-reference.mjs';
@@ -268,10 +267,6 @@ if (check) {
             if (!tracked.has(candidate)) problems.push(`wiki/${name}: \`${code}\` is not a file or folder in the repository`);
         }
     }
-
-    //===> Frozen for Old Installs: 1.3–1.5.x read this file from jsDelivr @latest and crash without its pds_core object (AGENTS.md, Gotchas) <===//
-    const legacyDefaults = createHash('sha256').update(fs.readFileSync(path.join(root, 'assets/json/default-options.json'))).digest('hex');
-    if (legacyDefaults !== '1763ae843f8dbef46d4803d68a9bd1ef943decb9d3acb51a6a16a0d0376a7d4a') problems.push('assets/json/default-options.json changed: it is frozen for old installs that read it from jsDelivr; restore it and change assets/json/pds-defaults.json instead');
 
     if (problems.length) { console.error(`docs:check — ${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }
     console.log(`docs:check — OK: ${blocks.length} blocks, ${options.length} options, ${own.length} hooks, ${controls.length} controls, ${utilities.length} utility tables documented and up to date, ${schemas.count} object attributes in the block schema; wiki reference: ${php.total} PHP functions (${php.missing} without a description), ${js.total} JS methods`);

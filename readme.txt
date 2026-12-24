@@ -55,7 +55,7 @@ Theme support, product query and cart helpers, and a separate WooCommerce script
 = Documentation and source =
 
 * Documentation: https://design.phenixthemes.com/
-* Source code (TypeScript, Sass and block sources, build scripts): https://github.com/EngCode/phenix-blocks
+* Source code (TypeScript, Sass and block sources, build scripts): https://github.com/EngCode/phenix-blocks-v2
 * Build from source: `npm install`, then `npm run build`.
 
 == External services ==
@@ -110,7 +110,7 @@ Static blocks keep their saved HTML, but their styles and scripts stop loading, 
 
 = Where do I report a bug? =
 
-In the support forum here, or on GitHub: https://github.com/EngCode/phenix-blocks/issues
+In the support forum here, or on GitHub: https://github.com/EngCode/phenix-blocks-v2/issues
 
 == Screenshots ==
 
@@ -122,7 +122,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 == Changelog ==
 
 = 2.0.0-alpha.2 =
-* See the full changelog: https://github.com/EngCode/phenix-blocks/blob/main/changelog.md
+* See the full changelog: https://github.com/EngCode/phenix-blocks-v2/blob/main/changelog.md
 
 == Upgrade Notice ==
 

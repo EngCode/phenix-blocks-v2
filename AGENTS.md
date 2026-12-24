@@ -7,9 +7,8 @@
 - **Last updated:** 2026-12-23
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
-  - `v2.0.0-alpha` is the v2 line (current version 2.0.0-alpha.2).
-  - `main` is kept equal to it until 2.0.0 ships.
-  - `v1.x` carries every 1.x release. Since 1.7.0 each release is the v2.0.0-alpha code merged into v1.x (one merge commit, version files and changelog kept on v1.x), with Requires at least 6.8 / PHP 8.0, so 1.x sites get v2 work through the updater. Latest: 1.9.2 (2026-12-23: tabs, accordion, timer, progress, languages and maps blocks, settings fix). From here releases are slower: 1.9.x up to 1.9.15 if needed, then 2.0.0 (owner, 2026-12-20).
+  - `main` is the v2 line (current version 2.0.0-alpha.2).
+  - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks), branch `v1.x`: security fixes and bugs that affect running sites, up to 1.9.15 (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -91,7 +90,7 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 - When code and docs disagree, the code is right: fix the docs.
 
 **v1 and PHP**
-- Every v2 bug fix is ported to `v1.x` and released as a 1.x patch, unless that breaks something important. v1 sites run PHP 8 and WordPress 6.8+, and start from 1.3–1.5.x. See `wiki/Contributing.md`.
+- 1.x (repository phenix-blocks, branch `v1.x`) gets security fixes and bugs that affect running sites only. Those sites run PHP 8 and WordPress 6.8+. See `wiki/Contributing.md`.
 - No PHP 8.1+ syntax while v2 requires PHP 8.0.
 
 **What to avoid**
@@ -146,7 +145,6 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
-- **`assets/json/default-options.json` is frozen.** 1.3–1.5.x sites fetch it from jsDelivr `@latest` (the newest release tag) and set `pds_core->pds_core_woo`; without the `pds_core` object they crash (1.7.0 to 1.8.6 did, fixed in 1.8.7). The plugin reads `assets/json/pds-defaults.json` instead. Never edit, move or remove the frozen file; `npm run docs:check` checks its hash. See `wiki/Admin-and-Data.md`.
 - **Option names.** Every option, function, AJAX action and handle starts with `pds_` / `phenix_`. The names without a prefix (up to 1.9.0) live only in `inc/pds-options.php` (moved once per site) and `inc/pds-legacy.php` (GitHub package). Don't add code that uses an old name.
 - **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php` and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
@@ -162,7 +160,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ## 6. Work queue (Axiom, open only)
 
-v2 work happens on `v2.0.0-alpha` and is pushed to `main` too. v1 fixes go to `v1.x`. Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
+v2 work happens on `main`. 1.x fixes go to `v1.x` in [phenix-blocks](https://github.com/EngCode/phenix-blocks). Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
 
 - **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:

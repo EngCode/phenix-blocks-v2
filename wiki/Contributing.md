@@ -4,20 +4,18 @@
 
 | Branch | Holds | Releases |
 |---|---|---|
-| `v2.0.0-alpha` | The v2 work in progress (2.0.0-alpha.x) | pre-release tags `v2.0.0-alpha.N` |
-| `main` | Kept equal to `v2.0.0-alpha` (fast-forwarded) until 2.0.0 ships; then the latest v2.x stable | `v2.x.y` |
-| `v1.x` | Every 1.x release (it replaced `v1.5-stable`) | `v1.5.N` |
+| `main` | The v2 work: 2.0.0-alpha.x now, then the latest v2.x stable | `v2.0.0-alpha.N`, then `v2.x.y` |
 
-- **v2 work.** Commit to `v2.0.0-alpha`, then push the same commit to `main`: `git push origin v2.0.0-alpha:main`.
-- **v1 work.** Fixes only.
+- **v2 work.** Commit to `main`.
+- **1.x work.** In [phenix-blocks](https://github.com/EngCode/phenix-blocks), branch `v1.x`.
 
 ## The v1 rule
 
-**Every v2 bug fix is ported to `v1.x` and released as a 1.x patch**, unless the port would break something important. To port one:
+**1.x gets security fixes and bugs that affect running sites, up to 1.9.15.** To port one from here:
 
-1. Apply the v2 diff to `v1.x`. `git diff <before> <after> -- <paths> > fix.patch`, then `git apply --3way fix.patch` in a `v1.x` worktree, usually applies cleanly.
+1. Apply the v2 diff to `v1.x`. `git diff <before> <after> -- <paths> > fix.patch`, then `git apply --3way fix.patch` in a checkout of phenix-blocks on `v1.x`, usually applies cleanly.
 2. Keep the code PHP 8 / WordPress 6.8 compatible, since that is what v1 sites run.
-3. Bump to the next `1.5.N`, add a changelog section that names the v2 commit and the Axiom task, push `v1.x`, then tag `v1.5.N` and push the tag.
+3. Bump to the next `1.9.N`, add a changelog section that names the v2 commit and the Axiom task, push `v1.x`, then follow that repository's release steps.
 
 ## Commits
 

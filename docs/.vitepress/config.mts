@@ -43,8 +43,8 @@ export default defineConfig({
         //===> Order and nesting of the pages: structure.json <===//
         sidebar,
         search: { provider: 'local' },
-        socialLinks: [{ icon: 'github', link: 'https://github.com/EngCode/phenix-blocks' }],
-        editLink: { pattern: 'https://github.com/EngCode/phenix-blocks/edit/v2.0.0-alpha/docs/:path', text: 'Edit this page on GitHub' },
+        socialLinks: [{ icon: 'github', link: 'https://github.com/EngCode/phenix-blocks-v2' }],
+        editLink: { pattern: 'https://github.com/EngCode/phenix-blocks-v2/edit/main/docs/:path', text: 'Edit this page on GitHub' },
         outline: { level: [2, 3] },
         footer: { message: 'Phenix Blocks, the WordPress plugin of the Phenix Design System.', copyright: 'By <a href="https://phenixthemes.com" target="_blank" rel="noopener">Phenix Themes</a>' },
     },

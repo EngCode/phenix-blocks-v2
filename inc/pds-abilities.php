@@ -200,7 +200,7 @@ if (!function_exists('pds_abilities_design_tokens')) :
 			'icon_font'    => get_option('pds_icon_font') ?: 'fa6',
 			'direction'    => is_rtl() ? 'rtl' : 'ltr',
 			'locale'       => get_locale(),
-			'class_reference' => 'https://github.com/EngCode/phenix-blocks/blob/main/skills/phenix-blocks/references/classes.md',
+			'class_reference' => 'https://github.com/EngCode/phenix-blocks-v2/blob/main/skills/phenix-blocks/references/classes.md',
 		);
 	}
 endif;

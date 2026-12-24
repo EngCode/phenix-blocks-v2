@@ -39,14 +39,14 @@ A name that is already in use (a post type, taxonomy or field group) is refused.
 
 ## Building a whole site
 
-An agent finishes a site in this order: read the site (`get-site`, `list-templates`, `get-design-tokens`, `list-patterns`), upload images, create the pages from patterns with the business's own text, add the Data Manager items and their entries, then set the home page and post-name permalinks (`update-site-settings`), build the main menu at the header's location (`set-menu`) and replace the demo content of the header and footer (`update-template`). The [phenix-blocks skill](https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks) has this workflow and the design rules to check the result against (sections 9 and 10).
+An agent finishes a site in this order: read the site (`get-site`, `list-templates`, `get-design-tokens`, `list-patterns`), upload images, create the pages from patterns with the business's own text, add the Data Manager items and their entries, then set the home page and post-name permalinks (`update-site-settings`), build the main menu at the header's location (`set-menu`) and replace the demo content of the header and footer (`update-template`). The [phenix-blocks skill](https://github.com/EngCode/phenix-blocks-v2/tree/main/skills/phenix-blocks) has this workflow and the design rules to check the result against (sections 9 and 10).
 
 ## What the markup check covers
 
 `check-markup` and `create-content` check what the server can check. They do **not** run each static block's `save()`, so they cannot see HTML that differs from what the block would save (the editor's "This block contains unexpected or invalid content"). Two ways to get markup the editor accepts:
 
 - **Start from patterns.** `create-content` with `patterns` builds the content from the registered pattern markup, which is valid. Read a pattern with `list-patterns` to change it.
-- **Serialize with the block's own `save()`.** The [phenix-blocks agent skill](https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks) does this with `scripts/check.mjs` on a local test site.
+- **Serialize with the block's own `save()`.** The [phenix-blocks agent skill](https://github.com/EngCode/phenix-blocks-v2/tree/main/skills/phenix-blocks) does this with `scripts/check.mjs` on a local test site.
 
 ## Running an ability
 

@@ -19,7 +19,7 @@ claude mcp add --transport stdio --scope user wordpress-playground -- npx -y @wp
 
 ## 2. Install the skill
 
-Copy the `phenix-blocks` folder of [skills/phenix-blocks](https://github.com/EngCode/phenix-blocks/tree/main/skills/phenix-blocks) to `~/.claude/skills/phenix-blocks/` (all projects) or to `.claude/skills/phenix-blocks/` in a project. Claude Code loads it when a task uses Phenix blocks.
+Copy the `phenix-blocks` folder of [skills/phenix-blocks](https://github.com/EngCode/phenix-blocks-v2/tree/main/skills/phenix-blocks) to `~/.claude/skills/phenix-blocks/` (all projects) or to `.claude/skills/phenix-blocks/` in a project. Claude Code loads it when a task uses Phenix blocks.
 
 ## 3. Install Phenix Blocks in the Playground site
 
@@ -67,7 +67,7 @@ Open each page in the editor and tell me if any block is invalid.
 Patterns cover the common sections. For a new section, the skill's workflow serializes a block tree with the blocks' own `save()`, so the editor accepts it. It runs from a plugin checkout with a local Playground site:
 
 ```bash
-git clone https://github.com/EngCode/phenix-blocks.git && cd phenix-blocks
+git clone https://github.com/EngCode/phenix-blocks-v2.git && cd phenix-blocks-v2
 npm ci
 npm run test:server        # WordPress Playground with the plugin, port 9400
 node skills/phenix-blocks/scripts/check.mjs my-section.json --out build/

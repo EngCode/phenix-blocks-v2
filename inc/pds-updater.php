@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin updates from GitHub Releases (EngCode/phenix-blocks)
+ * Plugin updates from GitHub Releases (EngCode/phenix-blocks-v2)
  *
- * The plugin header has "Update URI: https://github.com/EngCode/phenix-blocks", so WordPress never matches
+ * The plugin header has "Update URI: https://github.com/EngCode/phenix-blocks-v2", so WordPress never matches
  * it against wordpress.org and asks the update_plugins_github.com filter instead. The latest release is read
  * from the public GitHub API without a token and cached for 12 hours. The package is the ZIP the release
  * workflow attaches (pds-blocks-<version>.zip), not GitHub's source zipball.
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 
 if (!class_exists('PDS_Updater')) :
     class PDS_Updater {
-        const REPO = 'EngCode/phenix-blocks';
+        const REPO = 'EngCode/phenix-blocks-v2';
         const CACHE = 'pds_updater_release';
         const CACHE_TIME = 12 * HOUR_IN_SECONDS;
         const RETRY_TIME = HOUR_IN_SECONDS;
