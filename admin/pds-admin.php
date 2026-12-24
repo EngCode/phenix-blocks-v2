@@ -305,23 +305,23 @@
     //====> Set Menu Locations <====//
     if (get_option("pds_menu_locations")) {
         //===> Get Current Locations
-        $current_locations = get_option("pds_menu_locations");
+        $pds_current_locations = get_option("pds_menu_locations");
 
         //===> Menu Locations Fallback <===//
-        if (!$current_locations[0]) {
+        if (!$pds_current_locations[0]) {
             //===> Create new Menu Format <====//
-            $menu_locations = array();
+            $pds_menu_locations = array();
             //===> Add the Previous Menu Data <===//
-            foreach ($current_locations as $key => $value) {
-                array_push($menu_locations, array('title' => $value, 'name'  => $key));
+            foreach ($pds_current_locations as $pds_key => $pds_value) {
+                array_push($pds_menu_locations, array('title' => $pds_value, 'name'  => $pds_key));
             }
             //===> Update the Menu Locations <===//
-            update_option("pds_menu_locations", $menu_locations);
+            update_option("pds_menu_locations", $pds_menu_locations);
         } else {
             //====> Set Menu Locations <====//
-            foreach ($current_locations as $location) {
-                $location = (array) $location;
-                register_nav_menu($location['name'], $location['title']);
+            foreach ($pds_current_locations as $pds_location) {
+                $pds_location = (array) $pds_location;
+                register_nav_menu($pds_location['name'], $pds_location['title']);
             }
         }
     }
@@ -333,32 +333,32 @@
         global $pds_gb_cpt;
 
         //===> Get Post-Types <===//
-        foreach(get_option('pds_types') as $post_type) {
-            $post_type = (array) $post_type;
+        foreach(get_option('pds_types') as $pds_post_type) {
+            $pds_post_type = (array) $pds_post_type;
             //===> if is Posts Disable Core <===//
-            if ($post_type["name"] == "post") {
+            if ($pds_post_type["name"] == "post") {
                 add_action('admin_menu', function() {
                     remove_menu_page('edit.php'); 
                 });
             }
 
             //===> if the Post-Type is Enabled <===//
-            if(isset($post_type['enable']) && $post_type['enable'] == true) {
-                pds_cpt_create($post_type);
+            if(isset($pds_post_type['enable']) && $pds_post_type['enable'] == true) {
+                pds_cpt_create($pds_post_type);
             }
 
             //===> Disable Gutenberg for the Post-Type <===//
-            if (isset($post_type['disable-editor']) && $post_type['disable-editor'] === true) {
-                $pds_gb_cpt[$post_type["name"]] = $post_type['disable-editor'];
+            if (isset($pds_post_type['disable-editor']) && $pds_post_type['disable-editor'] === true) {
+                $pds_gb_cpt[$pds_post_type["name"]] = $pds_post_type['disable-editor'];
             }
 
             //===> Register Strings for Translation <===//
             if (function_exists('pll_register_string')) {
-                pll_register_string("pds-blocks", $post_type["label"]);
-                if (pds_data_label_singular($post_type)) pll_register_string("pds-blocks", pds_data_label_singular($post_type));
+                pll_register_string("pds-blocks", $pds_post_type["label"]);
+                if (pds_data_label_singular($pds_post_type)) pll_register_string("pds-blocks", pds_data_label_singular($pds_post_type));
 
-                if (isset($post_type["rewrite"])) {
-                    pll_register_string("pds-blocks", $post_type["rewrite"]);
+                if (isset($pds_post_type["rewrite"])) {
+                    pll_register_string("pds-blocks", $pds_post_type["rewrite"]);
                 }
             }
         }
@@ -374,14 +374,14 @@
 
     //===> Set Taxonomies <===//
     if (get_option('pds_taxonomies')) :
-        foreach(get_option('pds_taxonomies') as $taxonomy) {
-            $taxonomy = (array) $taxonomy;
+        foreach(get_option('pds_taxonomies') as $pds_taxonomy) {
+            $pds_taxonomy = (array) $pds_taxonomy;
             //===> if the Taxonomy is Enabled <===//
-            if(isset($taxonomy['enable']) && $taxonomy['enable'] == true) { pds_tax_create($taxonomy); }
+            if(isset($pds_taxonomy['enable']) && $pds_taxonomy['enable'] == true) { pds_tax_create($pds_taxonomy); }
             //===> Register String for Translation <===//
             if (function_exists('pll_register_string')) {
-                pll_register_string("pds-blocks", $taxonomy["label"]);
-                if (pds_data_label_singular($taxonomy)) pll_register_string("pds-blocks", pds_data_label_singular($taxonomy));
+                pll_register_string("pds-blocks", $pds_taxonomy["label"]);
+                if (pds_data_label_singular($pds_taxonomy)) pll_register_string("pds-blocks", pds_data_label_singular($pds_taxonomy));
             }
         }
     endif;
@@ -493,8 +493,8 @@
     endif;
 
     //====> Set Custom Metaboxes <====//
-    $metaboxes = get_option('pds_metabox');
-    if ($metaboxes && is_array($metaboxes) && count($metaboxes) > 0): 
-        pds_metabox_create($metaboxes); 
+    $pds_metaboxes = get_option('pds_metabox');
+    if ($pds_metaboxes && is_array($pds_metaboxes) && count($pds_metaboxes) > 0): 
+        pds_metabox_create($pds_metaboxes); 
     endif;
 ?>

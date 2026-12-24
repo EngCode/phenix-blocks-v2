@@ -15,7 +15,6 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 |---|---|
 | `pds-blocks.php` | Plugin header, constants (`PDS_BLOCKS_VERSION`, `PDS_BLOCKS_URL`, `PDS_BLOCKS_PATH`), the `require_once` list, WooCommerce loading, pattern categories, `pds_is_editor_context()` |
 | `inc/pds-options.php` | Loaded first: the old option names and their one-time move to `pds_` names, and the cleaning of saved values |
-| `inc/pds-legacy.php` | Old option, function, AJAX and style handle names for existing sites and themes (GitHub package only) |
 | `admin/pds-admin.php` | Admin menu, the options list (`pds_get_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
 | `admin/pds-default.php` | Default options (`assets/json/pds-defaults.json`), the theme-parts scan, `pds_reset` |
 | `admin/main.php`, `admin/data-collection.php`, `admin/panels/` | The **Design System** and **Data Manager** screens |
@@ -57,9 +56,9 @@ flowchart TD
     L -- wp_head / wp_footer --> M[custom spacing CSS]
 ```
 
-1. **`plugins_loaded`**: the text domain loads, the loader option migrates (`pds_loader_migrate`), and the WooCommerce files load if they are enabled.
+1. **`plugins_loaded`**: the text domain loads, and the WooCommerce files load if they are enabled.
 2. **`init`**: the plugin registers its blocks (`pds_blocks_register()`), the Data Manager post types and taxonomies, the menu locations, the user roles list and the pattern categories. Defaults are added if the version changed.
-3. **`wp_enqueue_scripts`** (front end) and **`enqueue_block_assets`** (editor shell and canvas): `phenix_core()` and `pds_optimized_asset()` load the framework and the fonts.
+3. **`wp_enqueue_scripts`** (front end) and **`enqueue_block_assets`** (editor shell and canvas): `pds_core()` and `pds_optimized_asset()` load the framework and the fonts.
 4. **Rendering**: static blocks print their saved HTML. Dynamic blocks call their render callback, which calls `pds_blocks_options_render()`. For every `phenix/*` block, `render_block` hands the attributes to the spacing collector. On the front end `pds_blocks_front_alignfull()` also drops their `alignfull` class.
 5. **`wp_head`** prints the collected spacing CSS. **`wp_footer`** prints it again for blocks rendered after the head, and also prints the lightbox.
 

@@ -54,8 +54,9 @@ endif;
 //====> Copy the Old Options Once <====//
 if (!function_exists('pds_options_migrate')) :
     /**
-     * Copy the values saved under the old names to the pds_ names, once per site and only on sites that already ran Phenix
-     * Blocks. The old rows stay (a rollback still finds them) but are no longer autoloaded.
+     * Bring a site from 1.9.0 or older up to date, once per site and only on sites that already ran Phenix Blocks: copy the
+     * values saved under the old names to the pds_ names (the old rows stay but are no longer autoloaded), keep the page
+     * loader on where 1.x printed it, and give back the core image sizes 1.x set to 0. Sites from 1.9.1 or later did this.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
@@ -73,6 +74,23 @@ if (!function_exists('pds_options_migrate')) :
                 $moved[$old] = false;
             }
             if ($moved && function_exists('wp_set_option_autoload_values')) wp_set_option_autoload_values($moved);
+
+            //===> Page Loader: 1.x printed it everywhere and had no switch <===//
+            if (is_array(get_option('pds_loading'))) add_option('pds_loading_enable', 'on');
+
+            //===> Core Image Sizes: 1.x (before 1.7.0) zeroed all four together; anything else is the site's own choice <===//
+            $core_sizes = array('thumbnail' => array(150, 150), 'medium' => array(300, 300), 'medium_large' => array(768, 0), 'large' => array(1024, 1024));
+            $zeroed = true;
+            foreach ($core_sizes as $size => $dimensions) {
+                if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) $zeroed = false;
+            }
+            if ($zeroed) {
+                foreach ($core_sizes as $size => $dimensions) {
+                    update_option("{$size}_size_w", $dimensions[0]);
+                    update_option("{$size}_size_h", $dimensions[1]);
+                }
+                add_option('pds_keep_original_images', 'on');
+            }
 
             //===> Requests can arrive together: when another one saved a new name first, add_option() writes nothing and this
             //     request still remembers the option as missing. Forget that, so it reads the saved value, and the default

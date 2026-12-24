@@ -4,8 +4,8 @@
  * GitHub release also leaves out, plus the GitHub updater, the "Update URI" header and source maps
  * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own), and the
  * PDS_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
- * Also left out: the Custom Code block (WordPress.org does not allow saving arbitrary code), the old names in
- * inc/pds-legacy.php, the bundled translations (translate.wordpress.org delivers them), the sample post template
+ * Also left out: the Custom Code block (WordPress.org does not allow saving arbitrary code), the import of posts of
+ * unregistered types, the bundled translations (translate.wordpress.org delivers them), the sample post template
  * of the default options, and Google Fonts as a default (off until chosen).
  * Usage: npm run dist:wporg
  */
@@ -20,7 +20,7 @@ const excluded = [
     'docs/', 'scripts/', 'skills/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
     'package.json', 'wrangler.jsonc', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
     'AGENTS.md', 'README.md', 'src/scripts/', 'src/sass/', 'src/animations/',
-    'inc/pds-updater.php', 'inc/pds-legacy.php', 'languages/',
+    'inc/pds-updater.php', 'languages/',
     'src/blocks/custom-code/', 'assets/js/blocks/custom-code/',
 ];
 
@@ -49,6 +49,7 @@ const changes = {
     'pds-blocks.php': text => {
         text = strip(text, /^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, 'The Update URI header');
         text = strip(text, /^[ \t]*\*?[ \t]*Domain Path:.*\r?\n/m, 'The Domain Path header');
+        text = strip(text, /^\/\/===> Import: .*\r?\nadd_filter\('pds_import_unregistered_types'.*\r?\n/m, 'The import filter line');
         return strip(text, /^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, 'The flags URL line');
     },
     'src/blocks/blocks.php': text => strip(text, /^[ \t]*'custom-code'\s*=>.*\r?\n/m, 'The Custom Code block entry'),

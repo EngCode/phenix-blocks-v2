@@ -30,17 +30,6 @@
         }
     endif;
 
-    //====> Remove the Cached Remote Defaults (v1.x) <====//
-    if (!function_exists('pds_remove_remote_defaults_cache')) :
-        function pds_remove_remote_defaults_cache() {
-            if (get_option('pds_cdn') === false && get_transient('pds_default_options') === false) return;
-            delete_transient('pds_default_options');
-            delete_option('pds_cdn');
-        }
-
-        add_action('admin_init', 'pds_remove_remote_defaults_cache');
-    endif;
-
     //====> Set Default Options <====//
     if (!function_exists('pds_blocks_default_values') && function_exists('pds_get_default_options')) :
         /**

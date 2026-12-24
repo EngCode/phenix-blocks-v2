@@ -30,7 +30,7 @@
 - **`allowed_image_sizes()`** returns the sizes to generate. That is the saved `pds_image_sizes` list. Until the list is saved, it is `medium`, `large` and the theme and plugin sizes, without core's `1536x1536` and `2048x2048`.
 - **`filter_image_sizes()`** limits `intermediate_image_sizes_advanced` to that list, unless **Generate all image sizes** is on.
 - **`pds_keep_original_images`** turns `big_image_size_threshold` off.
-- **`pds_restore_image_sizes()`** (`inc/pds-legacy.php`, GitHub package only) runs on every `init`; it reads four autoloaded options. v1 set the four core sizes to 0, so when all four are 0, it restores them (150, 300, 768, 1024), adds `pds_keep_original_images = on` and sets `pds_image_sizes_migrated`. Because it checks every time, a site that ran 1.x again is repaired too.
+- **Core sizes of old sites.** 1.x before 1.7.0 set the four core sizes to 0. `pds_options_migrate()` (`inc/pds-options.php`) restores them (150, 300, 768, 1024) and adds `pds_keep_original_images = on`, once, when a site updates from 1.9.0 or older with all four at 0.
 
 ## `PDS_Spacing_Collector` (`inc/pds-spacing-collector.php`)
 
@@ -55,7 +55,7 @@ Limits:
 The page loader code is in `inc/pds-assets.php`, and its markup in `inc/loading.php`.
 
 - **`pds_loader_enabled()`**: `pds_loading_enable === 'on'`, and not the admin, AJAX, JSON/REST, a feed, an embed, the Customizer preview or the editor (`pds_is_editor_context()`).
-- **`pds_loader_migrate()`** (`plugins_loaded`, once): sets `pds_loading_enable` to `on` if the site has `pds_loading` settings, which v1 sites always have.
+- **Sites from 1.9.0 or older.** `pds_options_migrate()` sets `pds_loading_enable` to `on`, once, if the site has `pds_loading` settings and never saved the switch: v1 printed the loader everywhere.
 - **`pds_loader_template()`** (`wp_body_open`): prints the theme's `template-parts/loading.php` when **Custom Loading** is on, or `inc/loading.php` otherwise. `pds_loader_failsafe()` enqueues its CSS and script.
 - **`pds_loader_failsafe()`** (`wp_enqueue_scripts`): inline CSS and a small script on the `pds-loader` handles, both in the head, once per page:
   - The CSS fades the overlay out after 2.5s even without JavaScript.

@@ -56,7 +56,7 @@ if (!function_exists('pds_wp_key_data')) :
 endif;
 
 //====> Phenix Core <====//
-if (!function_exists('phenix_core')) :
+if (!function_exists('pds_core')) :
 	/**
 	 * Setup Core Phenix Design Assets
 	 * @since Phenix Blocks 1.0
@@ -69,7 +69,7 @@ if (!function_exists('phenix_core')) :
      * @since Phenix Blocks 1.0
      * @return void
     */
-    function phenix_core () {
+    function pds_core () {
         //====> define props <====//
         $version = PDS_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
@@ -109,8 +109,8 @@ if (!function_exists('phenix_core')) :
         wp_set_script_translations('phenix', 'pds-blocks');
     }
 
-    add_action('wp_enqueue_scripts', 'phenix_core');
-    add_action('enqueue_block_assets', 'phenix_core');
+    add_action('wp_enqueue_scripts', 'pds_core');
+    add_action('enqueue_block_assets', 'pds_core');
 endif;
 
 //=====> Theme Fonts <=====//
@@ -193,14 +193,14 @@ if (!function_exists('pds_sanitize_custom_fonts')) :
 endif;
 
 //=====> Phenix Assets <=====//
-if (!function_exists('phenix_assets')) :
+if (!function_exists('pds_assets')) :
 	/**
 	 * Font files and names for the chosen text and icon fonts (bundled, Google Fonts or none), with old icon font names migrated
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
 
-    function phenix_assets () {
+    function pds_assets () {
         //====> define props <====//
         $prim_font; $sec_font; $style_font;
         $final_files = array();
@@ -306,7 +306,7 @@ if (!function_exists('phenix_assets')) :
     function pds_optimized_asset () {
         //====> Get the Assets Files <====//
         $version = PDS_BLOCKS_VERSION;
-        $assets_files = phenix_assets();
+        $assets_files = pds_assets();
 
         //===> Editor shell: only the icon font (the icon picker previews it); text fonts belong to the canvas <===//
         if (pds_is_editor_shell()) {
@@ -388,7 +388,7 @@ if (!function_exists('pds_phenix_admin_ui')) :
 		wp_enqueue_style('pds-phenix-ui', PDS_BLOCKS_URL . 'assets/css/pds-phenix-ui' . $rtl . '.css', array(), $version);
 		wp_enqueue_style('pds-admin-ui', PDS_BLOCKS_URL . 'assets/css/pds-admin' . $rtl . '.css', array('pds-phenix-ui'), $version);
 		if (!$with_js) return;
-		phenix_core();
+		pds_core();
 		wp_dequeue_style('phenix-utils');
 		wp_dequeue_style('phenix');
 	}
@@ -438,21 +438,21 @@ if (!function_exists('pds_admin_style') && is_admin()) :
         if ($is_editor) return;
 
         //===> Plugin admin pages (?page=pds-*): page tabs, modals, notices and fixes next to phenix.js (selects, uploaders, repeater) <===//
-        wp_enqueue_script('phenix-admin-pages-script', $url.'admin/scripts.js', array('phenix'), $version, true);
+        wp_enqueue_script('pds-admin-pages', $url.'admin/scripts.js', array('phenix'), $version, true);
 
         $screen = get_current_screen();
 
         //===> Design System: loading screen preview <===//
-        if ($screen && str_ends_with($screen->id, 'pds-admin')) wp_enqueue_script('pds-loading-options', $url.'admin/loading-options.js', array('phenix-admin-pages-script'), $version, true);
+        if ($screen && str_ends_with($screen->id, 'pds-admin')) wp_enqueue_script('pds-loading-options', $url.'admin/loading-options.js', array('pds-admin-pages'), $version, true);
 
         //===> Data Manager <===//
         if ($screen && str_contains($screen->id, 'pds-data-collection')) {
-            wp_enqueue_script('pds-parts-options', $url.'admin/parts-options.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_enqueue_script('pds-parts-options', $url.'admin/parts-options.js', array('pds-admin-pages', 'wp-i18n'), $version, true);
             wp_set_script_translations('pds-parts-options', 'pds-blocks');
-            wp_enqueue_script('pds-field-builder', $url.'admin/field-builder.js', array('phenix-admin-pages-script', 'wp-i18n'), $version, true);
+            wp_enqueue_script('pds-field-builder', $url.'admin/field-builder.js', array('pds-admin-pages', 'wp-i18n'), $version, true);
             wp_set_script_translations('pds-field-builder', 'pds-blocks');
-            wp_enqueue_script('phenix-data-collection', $url.'admin/data-collection.js', array('phenix-admin-pages-script', 'wp-i18n', 'pds-field-builder'), $version, true);
-            wp_set_script_translations('phenix-data-collection', 'pds-blocks');
+            wp_enqueue_script('pds-data-collection', $url.'admin/data-collection.js', array('pds-admin-pages', 'wp-i18n', 'pds-field-builder'), $version, true);
+            wp_set_script_translations('pds-data-collection', 'pds-blocks');
         }
     }
 
@@ -599,13 +599,6 @@ if (!function_exists('pds_loader_enabled')) :
 		return true;
 	}
 
-	//===> One-time: keep the loader on for sites that already had one (v1 printed it everywhere) <===//
-	function pds_loader_migrate() {
-		if (get_option('pds_loading_enable', null) !== null) return;
-		add_option('pds_loading_enable', is_array(get_option('pds_loading')) ? 'on' : '');
-	}
-
-	add_action('plugins_loaded', 'pds_loader_migrate', 5);
 endif;
 
 if (!function_exists('pds_loader_failsafe')) :

@@ -98,11 +98,46 @@ The design-system features that are gone are in the [table below](#removed-in-v2
 - **New filter:** `pds_three_utils_url`, for the 3D add-on. See [Hooks](/developer/hooks).
 - **Removed functions:** `pds_duplicate_post()`, `pds_add_duplicate_button()`, `pds_login_admin()`, `pds_dash_page()`, `pds_blocks_panel()` and the `px_*_block()` registration functions.
 
+## Old names
+
+Since 1.9.1 every function, option, AJAX action and handle of the plugin starts with `pds_` or `pds-`. The GitHub releases of 1.9.x still answered to the old names; 2.0.0 does not. Your saved settings are copied to the new names, so only code that uses an old name has to change: a theme, a child theme or a small plugin of your own.
+
+**Check a theme before you update.** From a copy of the plugin's repository, with PHP on your computer:
+
+```bash
+php scripts/scan-old-names.php path/to/wp-content/themes
+```
+
+It only reads the files, and lists every old name with its file, line and new name. **CRASH** means PHP stops with an error when that line runs; **SILENT** means no error, but the feature stops working (an option reads as empty, a style is not loaded).
+
+| Old function | New function |
+|---|---|
+| `pagination()` | `pds_pagination()` |
+| `get_post_views()` | `pds_get_post_views()`; it only reads the counter and doesn't create an empty one |
+| `get_product_price_data()` | `pds_get_product_price_data()` |
+| `get_pds_options_list()` | `pds_get_options_list()` |
+| `create_pds_options()` | `pds_create_options()` |
+| `woo_scripts_optimize()` | `pds_woo_scripts_optimize()` |
+| `PxToREM()` | `pds_px_to_rem()` |
+| `isObjectVal()`, `isBooleanVal()`, `isNormalValue()` | `pds_is_object_val()`, `pds_is_boolean_val()`, `pds_is_normal_value()` |
+| `colsRender()` | `pds_cols_render()` |
+| `px_query_render()`, `px_query_render_legacy()` | `pds_query_render()`, `pds_query_render_legacy()` |
+| `px_navigation_render()`, `px_head_render()` | `pds_navigation_render()`, `pds_page_head_render()` |
+| `px_theme_part_render()`, `px_logical_block_render()` | `pds_theme_part_render()`, `pds_logical_block_render()` |
+| `px_users_query_render()`, `px_custom_code_render()` | `pds_users_query_render()`, `pds_custom_code_render()` |
+| `phenix_core()`, `phenix_assets()`, `phenix_blocks()` | `pds_core()`, `pds_assets()`, `pds_blocks()` |
+
+- **Options.** `menu_locations`, `block_patterns`, `users_roles`, `theme_parts`, `countries_list`, `theme_templates`, `templates_meta`, `head_cleaner`, `wpc7_cleaner`, `newsletter_css`, `jquery_remove`, `blocks_optimizer` and `excerpt_length` all got `pds_` in front of the same name.
+- **AJAX action.** `update_cart` is `pds_update_cart`.
+- **Handles.** The icon font style `fontawesome` is `pds-icon-font`. A theme style that lists `fontawesome` as a dependency is not loaded until the name is changed. The admin scripts `phenix-admin-pages-script` and `phenix-data-collection` are `pds-admin-pages` and `pds-data-collection`.
+
+These keep their names: the blocks (`phenix/…`), the CSS classes, the `phenix` and `phenix-utils` handles, `window.Phenix`, and the `post_views_count` field.
+
 ## Going back to 1.x
 
 - **Your content and settings stay usable.** v2 never deletes v1 options.
-- **Image sizes.** Running 1.x sets the core image sizes back to 0. v2 repairs them again the next time it runs.
-- **Which version to go back to.** Use 1.5.11 or later. It has the same Text block, import and security fixes as 2.x, so content saved under 2.x opens the same way.
+- **Image sizes.** Versions before 1.7.0 set the core image sizes back to 0. Going back to one of them and then to 2.x again leaves them at 0: set them in Settings → Media.
+- **Which version to go back to.** Use the last 1.x release: it has the same blocks and the same option names, so content and settings saved under 2.x open the same way.
 
 ## Removed in v2
 
