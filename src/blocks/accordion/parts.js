@@ -7,7 +7,7 @@
  * ===> 01 - Templates
  * ===> 02 - Accordion Tools: layout, Open on Hover, Add Item
  * ===> 03 - Item Tools: Open on Load, kept on the trigger and the content
- * ===> 04 - Conversions: the Accordion Group variation and the first Accordion blocks
+ * ===> 04 - Conversion: an Accordion built from Groups
 */
 
 //====> WP Modules <====//
@@ -44,9 +44,6 @@ export const accordionTemplate = () => [
 
 //===> The Styling Copy Style to All copies <===//
 export const TEXT_STYLE = ['tagName', 'typography', 'style', 'responsive'];
-
-//===> The Defaults of a Block's Current Attributes (a migrated block gets them too) <===//
-export const blockDefaults = (name) => Object.fromEntries(Object.entries(wp.blocks.getBlockType(name)?.attributes || {}).filter(([key, value]) => 'default' in value).map(([key, value]) => [key, JSON.parse(JSON.stringify(value.default))]));
 
 //===> A Grid Column for an item in the Grid layout: 12, 6 from tablets up <===//
 const itemColumn = (item, size = '12', responsive = {'size-md': '6'}) => createBlock('phenix/column', {size, responsive}, [item]);
@@ -119,10 +116,9 @@ export function ItemTools({attributes, setAttributes, clientId}) {
     </InspectorControls>);
 }
 
-/*====> Conversions <====*/
+/*====> Conversion <====*/
 const GROUP_KEYS = ['htmlAttributes', 'visibility', 'metadata', 'id', 'tagName', 'isFlexbox', 'flexbox', 'typography', 'style', 'responsive'];
 const TEXT_KEYS = ['htmlAttributes', 'metadata', 'id', 'tagName', 'content', 'setting', 'typography', 'style', 'responsive'];
-const objectOf = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 const pick = (attributes = {}, keys) => Object.fromEntries(keys.filter(key => attributes[key] !== undefined).map(key => [key, key === 'metadata' && Array.isArray(attributes[key]) ? {} : JSON.parse(JSON.stringify(attributes[key]))]));
 const hasClass = (attributes, name) => new RegExp(`(^|\\s)${name}(\\s|$)`).test(attributes?.className || '');
 const stripClasses = (className, names) => `${className || ''}`.split(/\s+/).filter(name => name && !names.includes(name)).join(' ');
@@ -153,34 +149,4 @@ export const convertGroupAccordion = (block) => {
     };
     const items = collect(block.innerBlocks);
     return createBlock('phenix/accordion', {...pick(block.attributes, GROUP_KEYS), layout: grid ? 'grid' : '', hover: hasClass(block.attributes, 'px-accordion-hover'), className: stripClasses(block.attributes.className, ['px-accordion', 'px-accordion-hover'])}, items);
-};
-
-//===> The First Accordion Item (2.0.0-alpha): title, open and the design copied from its Accordion (design, icon, tagName, size, weight) <===//
-const DESIGN_STYLES = () => ({
-    boxed: ITEM_STYLE(),
-    lined: {support: ['enable-border'], 'border-bottom': 1, 'border-style': 'border-solid', 'border-color': {type: 'color', value: 'border-alpha-10'}},
-    plain: {support: ['enable-margin'], mb: 10},
-});
-export const migrateFixedItem = (attributes, innerBlocks) => {
-    const design = {design: 'boxed', icon: 'fas fa-plus', tagName: 'h3', size: 'fs-16', weight: 'weight-medium', ...(Array.isArray(attributes.design) ? {} : attributes.design)},
-          padding = {boxed: [15, 20], lined: [15, 0], plain: [10, 0]}[design.design] || [15, 20],
-          open = !!attributes.open,
-          styles = DESIGN_STYLES();
-    const trigger = createBlock('phenix/accordion-trigger', {
-        content: attributes.title || '', tagName: design.tagName || 'h3', open,
-        typography: {size: design.size, weight: design.weight},
-        style: {...(design.icon ? {hasIcon: true, icon: design.icon} : {hasIcon: false}), support: ['enable-padding', 'enable-margin'], pdt: padding[0], pdb: padding[0], ...(padding[1] ? {pds: padding[1], pde: padding[1]} : {}), mb: 0},
-    });
-    const content = createBlock('phenix/accordion-content', {open, style: {support: ['enable-padding'], pdb: padding[0] + 5, ...(padding[1] ? {pds: padding[1], pde: padding[1]} : {})}}, innerBlocks);
-    return [{...blockDefaults('phenix/accordion-item'), metadata: objectOf(attributes.metadata), open, style: styles[design.design] || styles.boxed}, [trigger, content]];
-};
-
-//===> The First Accordion (2.0.0-alpha): setting (hover, grid, item, item-sm … item-xl, design keys) and its items (already migrated) <===//
-const columnSize = (value) => /^\d+$/.test(`${value}`) ? `${value}` : undefined;
-export const migrateFixedAccordion = (attributes, innerBlocks) => {
-    const setting = attributes.setting || {}, grid = !!setting.grid;
-    const responsive = {};
-    ['sm', 'md', 'lg', 'xl'].forEach(screen => { const size = columnSize(setting[`item-${screen}`]); if (size) responsive[`size-${screen}`] = size; });
-    const items = grid ? innerBlocks.map(item => itemColumn(item, columnSize(setting.item) || '12', responsive)) : innerBlocks;
-    return [{...blockDefaults('phenix/accordion'), metadata: objectOf(attributes.metadata), htmlAttributes: attributes.htmlAttributes, layout: grid ? 'grid' : '', hover: !!setting.hover, style: attributes.style || {}, typography: attributes.typography || {}, responsive: attributes.responsive || {}}, items];
 };

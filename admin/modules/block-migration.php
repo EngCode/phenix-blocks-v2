@@ -109,7 +109,7 @@ if (!function_exists('pds_block_migration_page')) :
         <div class="wrap pds-ui pds-admin-page">
             <h1 class="pds-admin-title"><?php esc_html_e('Block Migration', 'pds-blocks'); ?></h1>
             <div class="pds-admin-body">
-                <p><?php esc_html_e('Posts Query and Taxonomies blocks saved before Phenix Blocks 1.7.0 / 2.0.0-alpha.2, and Breadcrumbs saved without their wrapper, are still drawn by the old PHP options renderer, which is removed in 2.0.0. Convert them here, or open and save each page in the editor. Each converted item keeps a revision.', 'pds-blocks'); ?></p>
+                <p><?php esc_html_e('Posts Query and Taxonomies blocks saved before Phenix Blocks 1.7.0 / 2.0.0-alpha.2, and Breadcrumbs saved without their wrapper, are still drawn by the old PHP options renderer. They keep working; converting them gives them the current options in the editor. Convert them here, or open and save each page in the editor. Each converted item keeps a revision.', 'pds-blocks'); ?></p>
                 <?php if (!$items) : ?>
                     <p><strong><?php esc_html_e('Nothing to convert: no old blocks were found.', 'pds-blocks'); ?></strong></p>
                 <?php else : ?>

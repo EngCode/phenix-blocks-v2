@@ -95,7 +95,7 @@ What the rules do today:
 
 ## PHP: `pds_blocks_options_render()` (deprecated)
 
-Deprecated in 2.0.0-alpha.2 and removed in 2.0.0 (PB-111). No current block uses it: blocks save their classes with `OptionsRenderer`. It runs only as the fallback for Posts Query and Taxonomies saved before PB-504/PB-505 and Breadcrumbs saved without their wrapper, which call it with `$internal = true` (no notice). Any other call raises `_deprecated_function()`. **Design System → Block Migration** (`admin/modules/block-migration.php`, `admin/block-migration.js`) converts those blocks with their own deprecations and saves them through the REST API; see the migration guide in `docs/migration/`.
+Deprecated in 2.0.0-alpha.2 for new code, and kept in 2.x (owner, 2026-12-24): old pages and theme files still hold blocks only it can draw. No current block uses it: blocks save their classes with `OptionsRenderer`. It runs only as the fallback for Posts Query and Taxonomies saved before PB-504/PB-505 and Breadcrumbs saved without their wrapper, which call it with `$internal = true` (no notice). Any other call raises `_deprecated_function()`. **Design System → Block Migration** (`admin/modules/block-migration.php`, `admin/block-migration.js`) converts those blocks with their own deprecations and saves them through the REST API; see the migration guide in `docs/migration/`.
 
 ```php
 $rendered = pds_blocks_options_render($block_attributes, '', '');

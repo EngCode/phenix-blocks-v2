@@ -40,7 +40,6 @@ A stopwatch counts up to its **Stop At** time and shows only the units of that t
 ## Older timers
 
 - Timers built with the **Countdown Timer** Group variation (2.0.0-alpha) keep counting; select the Group and press **Convert to Countdown Timer Blocks** in its toolbar. The variation is no longer in the inserter.
-- The first Countdown Timer block of 2.0.0-alpha converts by itself when the page is opened in the editor; save the page to keep it.
 
 ## Output
 
