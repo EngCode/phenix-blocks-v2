@@ -30,7 +30,7 @@ The plugin is the engine, the theme is the paint. Logic, CSS and scripts live in
 | **Data Manager** | Post types, taxonomies, custom fields, theme parts and menu locations from one admin screen, JSON import and export between sites, and one-click demo content you can remove again. |
 | **Optimization** | Optional clean-up of head tags, scripts, styles, images and core features, a page loader, and a spacing collector that turns custom spacing values into one small stylesheet. |
 | **WooCommerce** | Theme support, product query and cart helpers, and a separate WooCommerce script, loaded only when WooCommerce is active. |
-| **Languages** | The interface is in English and translation-ready (`pds-blocks` text domain). Layouts work in right-to-left languages. |
+| **Languages** | English and translation-ready (`pds-blocks` text domain). In Arabic: the ready sections, demo content, help texts, messages and plain buttons; block names, option labels and design terms stay in English. Layouts work in right-to-left languages. |
 
 ## Install
 

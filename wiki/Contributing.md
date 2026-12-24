@@ -4,18 +4,18 @@
 
 | Branch | Holds | Releases |
 |---|---|---|
-| `main` | The v2 work: 2.0.0-alpha.x now, then the latest v2.x stable | `v2.0.0-alpha.N`, then `v2.x.y` |
+| `main` | The v2 work, then the latest v2.x stable | `v2.x.y`, from 2.0.0 on |
 
 - **v2 work.** Commit to `main`.
-- **1.x work.** In [phenix-blocks](https://github.com/EngCode/phenix-blocks), branch `v1.x`.
+- **1.x work.** In [phenix-blocks](https://github.com/EngCode/phenix-blocks), only for a must-fix problem on running sites.
 
 ## The v1 rule
 
-**1.x gets security fixes and bugs that affect running sites, up to 1.9.15.** To port one from here:
+**1.9.3 is the last planned 1.x release.** Only a must-fix problem on running sites gets another one, when the maintainer asks for it. To port one from here:
 
-1. Apply the v2 diff to `v1.x`. `git diff <before> <after> -- <paths> > fix.patch`, then `git apply --3way fix.patch` in a checkout of phenix-blocks on `v1.x`, usually applies cleanly.
+1. In a checkout of phenix-blocks, start a branch from the last 1.x tag: `git switch -c fix-1.x v1.9.3`. Apply the v2 diff there: `git diff <before> <after> -- <paths> > fix.patch`, then `git apply --3way fix.patch`.
 2. Keep the code PHP 8 / WordPress 6.8 compatible, since that is what v1 sites run.
-3. Bump to the next `1.9.N`, add a changelog section that names the v2 commit and the Axiom task, push `v1.x`, then follow that repository's release steps.
+3. Bump to the next `1.9.N`, add a changelog section that names the v2 commit and the Axiom task, then follow that repository's release steps and delete the branch after the tag.
 
 ## Commits
 
@@ -33,8 +33,6 @@ A change that adds or alters a block, option, hook or editor control updates its
 The work queue lives in Axiom Core, under project **Phenix Blocks (PB)**. Agents use its Local API (the `axiom-core` agent skill): set a task to `in_progress` when work starts, and add a note on what changed, the commits and how it was verified.
 
 A finished fix the maintainer has to test goes to the custom status **Testing QA**, not `done`; only the maintainer closes it. The agent that moves it there adds a QA note linked to the task (title `QA PB-xxx : how to test`, tag `qa`) with three parts: **What changed** (with the v2 and v1 commits), **How to test** (numbered steps naming the exact screen, block, class or markup, a few minutes at most) and **Expected** (what should be seen, and how it looked before).
-
-v1 ports wait under "Unreleased" on `v1.x` until the maintainer asks for a release.
 
 A bug found while working on something else gets its own task, and a "Known issue" box on its docs page until it is fixed.
 

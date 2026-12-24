@@ -397,11 +397,23 @@ PhenixElements.prototype.utilities = function (options?:string|{
                         marquee.appendChild(marquee_slider);
             
                         //===> Initialize Marquee <===//
-                        initMarqueeSlider(marquee_id, {
+                        const start_marquee = () => initMarqueeSlider(marquee_id, {
                             allowPointEvent:true,
                             dir: marquee.classList.contains('px-marquee-reverse') ? 'left' : 'right',
                             stopOnHover: marquee.getAttribute('data-hover') && marquee.getAttribute('data-hover') === 'false' ? false : true,
                         });
+
+                        //===> The library copies the slides until they fill the marquee: slides with no width (images not loaded yet, a hidden
+                        //     marquee) would never fill it, and the endless copying froze the page. Wait until they have a width. <===//
+                        if (marquee_slides.offsetWidth > 0) start_marquee();
+                        else {
+                            const width_observer = new ResizeObserver(() => {
+                                if (marquee_slides.offsetWidth < 1) return;
+                                width_observer.disconnect();
+                                start_marquee();
+                            });
+                            width_observer.observe(marquee_slides);
+                        }
                     });
                 }, { integrated: true });
             }
