@@ -136,7 +136,7 @@ The Text block (`src/blocks/text/`) is the example:
 
 The static blocks get their classes, `data-*` attributes and styles from the shared `OptionsRenderer`, so most changes to saved markup come from the renderer, not from a block's `save()`. A copy of an old `save()` would still call today's renderer, so the old renderers are kept too:
 
-- `scripts/legacy/build-legacy-saves.mjs` reads the release tags (1.0.0 to 1.3.0) from git and writes two files. Don't edit them by hand.
+- `scripts/legacy/build-legacy-saves.mjs` reads the release tags (1.0.0 to 1.3.0) from git and writes two files. This repository has no 1.x tags, so run it in a checkout of [phenix-blocks](https://github.com/EngCode/phenix-blocks) and copy the two files here; never push 1.x tags to this repository. Don't edit them by hand.
   - `src/blocks/pds-legacy-renderers.js`: `PhenixBlocks.LegacyRenderers`, one entry per distinct renderer, unchanged, named by the first release that shipped it (`'1.0.0'` … `'1.3.0'`). It loads after `pds-helpers.js` as `pds-blocks-legacy`, a dependency of every block editor script.
   - `src/blocks/legacy-saves.js`: per block, each distinct pair of a released `save()` and its release's renderer, newest first.
 - `OptionsRenderer({ …, legacy: '<id>' })` hands the call to that entry.

@@ -35,10 +35,10 @@ For theme and plugin developers who build on Phenix Blocks.
 
 ## How the plugin works
 
-The internals (architecture, the build, the block registration, the renderers, assets, Sass, the TypeScript runtime, the admin data, security, testing and contributing) are on the [GitHub wiki](https://github.com/EngCode/phenix-blocks/wiki). Its source is the `wiki/` folder of the repository.
+The internals (architecture, the build, the block registration, the renderers, assets, Sass, the TypeScript runtime, the admin data, security, testing and contributing) are on the [GitHub wiki](https://github.com/EngCode/phenix-blocks-v2/wiki). Its source is the `wiki/` folder of the repository.
 
 ## Keeping these docs current
 
 Run `npm run docs:ref` after changing a block's `block.json`, the options list, a hook or an editor control. It rewrites only the generated part of each page (between the `generated:start` and `generated:end` markers); the rest is hand-written. On block pages the notes come first and the generated **Reference** last. `npm run docs:check` (run in CI) fails when something is missing or out of date.
 
-The live examples and the screenshots are made by scripts too (`npm run docs:examples` and `npm run docs:screenshots`); the wiki's [Build and Release](https://github.com/EngCode/phenix-blocks/wiki/Build-and-Release#docs-site) page has the steps.
+The live examples and the screenshots are made by scripts too (`npm run docs:examples` and `npm run docs:screenshots`); the wiki's [Build and Release](https://github.com/EngCode/phenix-blocks-v2/wiki/Build-and-Release#docs-site) page has the steps.

@@ -1,7 +1,7 @@
 # AGENTS.md — Phenix Blocks Agent Handbook
 
 > **Read this file before changing anything.** It has the rules and the current state of the project.
-> How the code works is in the internals pages in `wiki/` (published as the GitHub wiki). Read the page
+> How the code works is in the internals pages in `wiki/` (published as the [GitHub wiki](https://github.com/EngCode/phenix-blocks-v2/wiki)). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
 - **Last updated:** 2026-12-23

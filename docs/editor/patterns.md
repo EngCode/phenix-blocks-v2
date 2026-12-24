@@ -127,4 +127,4 @@ The title of the page being viewed and a breadcrumb.
 
 ## For developers
 
-The patterns are registered in `inc/pds-patterns.php` with the slugs `pds-blocks/<name>`. Their markup is generated from block trees in `scripts/patterns/` by `npm run patterns`; see the [Blocks](https://github.com/EngCode/phenix-blocks/wiki/Blocks#patterns) wiki page.
+The patterns are registered in `inc/pds-patterns.php` with the slugs `pds-blocks/<name>`. Their markup is generated from block trees in `scripts/patterns/` by `npm run patterns`; see the [Blocks](https://github.com/EngCode/phenix-blocks-v2/wiki/Blocks#patterns) wiki page.

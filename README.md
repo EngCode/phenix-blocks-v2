@@ -149,7 +149,7 @@ pds-blocks/
 
 ## Contributing
 
-Read [AGENTS.md](AGENTS.md) first: it holds the rules, the current state and the verification checklist, for people and AI agents alike. The [wiki](wiki/Home.md) explains how each part of the code works.
+Read [AGENTS.md](AGENTS.md) first: it holds the rules, the current state and the verification checklist, for people and AI agents alike. The [wiki](https://github.com/EngCode/phenix-blocks-v2/wiki) explains how each part of the code works.
 
 Open an issue before you change the spacing scale, breakpoint names, class, option or block names, the renderer's matching logic, backward compatibility or the PHP and WordPress minimums.
 

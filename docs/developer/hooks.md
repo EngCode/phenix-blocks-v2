@@ -73,4 +73,4 @@ The plugin also hooks into WordPress itself, and a theme can unhook those callba
 - `script_loader_tag` (deferring `phenix`);
 - `wpcf7_form_tag` (Contact Form 7 dynamic selects).
 
-For example, `remove_action('wp_footer', 'pds_lightbox_template')` removes the lightbox markup. The full map is in the [internals wiki](https://github.com/EngCode/phenix-blocks/wiki/Architecture).
+For example, `remove_action('wp_footer', 'pds_lightbox_template')` removes the lightbox markup. The full map is in the [internals wiki](https://github.com/EngCode/phenix-blocks-v2/wiki/Architecture).

@@ -19,7 +19,7 @@ import faq from '../../examples/pattern-faq.out.html?raw';
 import english from '../../examples/home-english.out.html?raw';
 import arabic from '../../examples/home-arabic.out.html?raw';
 
-const playground = 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/EngCode/phenix-blocks/main/docs/public/blueprint.json',
+const playground = 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/EngCode/phenix-blocks-v2/main/docs/public/blueprint.json',
       github     = 'https://github.com/EngCode/phenix-blocks-v2';
 const href = (link: string) => link.startsWith('http') ? link : withBase(link);
 
