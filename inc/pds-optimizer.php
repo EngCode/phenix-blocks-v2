@@ -34,6 +34,7 @@ if (!class_exists('PDS_Optimizer')) :
             //====> Front + Admin <====//
             self::gutenberg_optimizer();
             self::layout_optimizer();
+            self::full_width_sections();
             self::image_metadata_optimizer();
             self::thumbnail_optimizer();
             self::cdn_optimizer();
@@ -178,7 +179,8 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
-            if (!self::is_on('pds_remove_layout_support')) return;
+            //===> Not stored yet: on for a site that ran Phenix Blocks before, off for a new site on its first request <===//
+            if (get_option('pds_remove_layout_support', pds_site_ran_before() ? 'on' : '') !== 'on') return;
 
             //===> After the theme loads: a theme built on core layouts (Phenix Starter) keeps them with add_theme_support('pds-core-layout') <===//
             add_action('after_setup_theme', function() {
@@ -189,6 +191,31 @@ if (!class_exists('PDS_Optimizer')) :
                 remove_filter('render_block', 'wp_render_elements_support', 10, 2);
                 remove_filter('render_block', 'gutenberg_render_elements_support', 10, 2);
             }, 99);
+        }
+
+        //=====> Full-Width Phenix Sections <=====//
+        /**
+         * A theme's constrained layout limits its children to the content width. Phenix sections (Containers) placed directly in
+         * one span its full width, and the theme's root padding, like today where the core layouts are removed. Alignments,
+         * container sizes and margin utilities set on the block win. Not for themes without layout styles (Phenix themes),
+         * or built on the core layouts (Phenix Starter).
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return void
+        */
+        private static function full_width_sections() {
+            //===> Only where it is stored: existing sites keep it off until they turn it on <===//
+            if (get_option('pds_full_width_sections', '') !== 'on') return;
+
+            add_action('wp_enqueue_scripts', function() {
+                if (current_theme_supports('disable-layout-styles') || current_theme_supports('pds-core-layout')) return;
+
+                $section = '.wp-block-phenix-container:not(.alignwide,.alignleft,.alignright,.container,.container-xl,.container-lg,.container-md,.container-sm)';
+                wp_add_inline_style('phenix-utils',
+                    ".is-layout-constrained>{$section}{max-width:none;margin-inline:0!important}"
+                    .".has-global-padding.is-layout-constrained>{$section}{margin-left:calc(var(--wp--style--root--padding-left,0px)*-1)!important;margin-right:calc(var(--wp--style--root--padding-right,0px)*-1)!important}"
+                    .":is(.is-layout-constrained,.is-layout-flow)>{$section}:not([class*='mt-'],[class*='mb-'],[class*='my-']){margin-block:0}"
+                );
+            }, 50);
         }
 
         //=====> Image Metadata Optimizer <=====//

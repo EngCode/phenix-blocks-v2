@@ -26,6 +26,11 @@
                     "value" => PDS_Optimizer::is_on('pds_remove_layout_support'),
                 ),
                 array(
+                    "name"  => 'pds_full_width_sections',
+                    "title" => __('Full-Width Phenix Sections', 'pds-blocks'),
+                    "value" => get_option('pds_full_width_sections', '') === 'on',
+                ),
+                array(
                     "name"  => 'pds_remove_adminbar_spacing',
                     "title" => __('Remove Admin Bar Top Spacing', 'pds-blocks'),
                     "value" => PDS_Optimizer::is_on('pds_remove_adminbar_spacing'),

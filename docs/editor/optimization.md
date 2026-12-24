@@ -10,8 +10,12 @@ These settings are on the **Design System → Optimization** page (the loading s
 
 ## Core optimization
 
+::: tip New and existing sites
+Remove jQuery, GB Blocks Optimizer and Remove Core Layout Styles are off on a new site and Full-Width Phenix Sections is on. A site that already ran Phenix Blocks keeps the three removals it had, and Full-Width Phenix Sections off. Your saved choices are never changed.
+:::
+
 ### Remove jQuery
-`pds_jquery_remove`, on by default. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery. While WooCommerce is active, jQuery is kept (WooCommerce needs it) and the screen says so.
+`pds_jquery_remove`, off on new sites. Removes jQuery and jQuery Migrate from front-end pages; Phenix does not need jQuery. While WooCommerce is active, jQuery is kept (WooCommerce needs it) and the screen says so.
 
 Turn it off if a plugin or the theme needs jQuery on the front end, for example a slider or a form plugin. Its scripts would fail with `jQuery is not defined`.
 
@@ -26,7 +30,7 @@ Turn it off if a plugin or the theme needs jQuery on the front end, for example 
 Turn it off if you use emoji images, or need other sites to embed your posts.
 
 ### GB Blocks Optimizer
-`pds_blocks_optimizer`, on by default. Dequeues WordPress's core block styles on the front end:
+`pds_blocks_optimizer`, off on new sites. Dequeues WordPress's core block styles on the front end:
 - `wp-block-library` and `wp-block-library-theme`
 - the list, image, heading, paragraph and template-part block styles
 
@@ -35,9 +39,14 @@ Phenix styles its own blocks, and the theme styles the core content.
 Turn it off if you use core blocks (Columns, Cover, Gallery …) and they show up unstyled.
 
 ### Remove Core Layout Styles
-`pds_remove_layout_support`, on by default (it was always on in v1). Stops WordPress from adding its layout and elements classes and inline styles to blocks (`is-layout-flex`, `wp-container-*`, link colour rules …), so they don't clash with Phenix layouts: inline styles are hard to change from a stylesheet, and Phenix has its own layout blocks (Container, Grid Row, Grid Column, Group). A theme whose templates use the core layouts (Group, Row, Stack, Grid), such as Phenix Starter, declares `add_theme_support('pds-core-layout')` and keeps them whatever this switch says.
+`pds_remove_layout_support`, off on new sites (it was always on in v1). Stops WordPress from adding its layout and elements classes and inline styles to blocks (`is-layout-flex`, `wp-container-*`, link colour rules …), so they don't clash with Phenix layouts: inline styles are hard to change from a stylesheet, and Phenix has its own layout blocks (Container, Grid Row, Grid Column, Group). A theme whose templates use the core layouts (Group, Row, Stack, Grid), such as Phenix Starter, declares `add_theme_support('pds-core-layout')` and keeps them whatever this switch says.
 
-Keep it on when you build with Phenix blocks. Turn it off only if you rely on core blocks' layout settings: Group/Row/Stack layouts, block gap, content width.
+Phenix themes don't need this switch: they turn the layout styles off with WordPress's own `add_theme_support('disable-layout-styles')`. In another block theme, leave it off: the theme's header, menu, columns and content width need the layout styles.
+
+### Full-Width Phenix Sections
+`pds_full_width_sections`, on for new sites. In a theme that limits the content width, a Phenix Container placed directly in the content spans the full width, as it does in a Phenix theme. A container size, an alignment (wide, left, right) or a vertical margin set on the Container is kept. Other Phenix blocks placed directly in the content (accordion, tabs, timer) take the theme's content width; put them in a Container for full width.
+
+It adds nothing in themes that declare `disable-layout-styles` or `pds-core-layout`. Turn it off if you want the theme to limit the width of Containers too.
 
 ### Remove Admin Bar Top Spacing
 `pds_remove_adminbar_spacing`, on by default. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.

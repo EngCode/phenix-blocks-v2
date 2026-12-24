@@ -130,6 +130,7 @@
             array('pds_jquery_remove', 'pds-optimization', true),
             array('pds_blocks_optimizer', 'pds-optimization', true),
             array('pds_remove_layout_support', 'pds-optimization', true),
+            array('pds_full_width_sections', 'pds-optimization', true),
             array('pds_excerpt_length', 'pds-optimization', true),
             array('pds_woo_css', 'pds-optimization', true),
             array('pds_woo_js', 'pds-optimization', true),

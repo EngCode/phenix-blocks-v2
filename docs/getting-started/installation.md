@@ -32,11 +32,11 @@ A **Design System** menu appears in the dashboard. Choose your fonts and icons t
 
 ## Layout styles and your theme
 
-Phenix turns off WordPress's own layout styles on purpose (**Remove Core Layout Styles**, on by default). WordPress adds many of them inside the page itself, as inline styles and generated classes, where a stylesheet can't easily change them, so they get in the way of the design system. Phenix has its own blocks for the same work: [Container](/blocks/container), [Grid Row](/blocks/grid-row), [Grid Column](/blocks/grid-column) and [Group](/blocks/group).
+Phenix themes turn off WordPress's own layout styles on purpose, with WordPress's `disable-layout-styles` theme support. WordPress adds many of them inside the page itself, as inline styles and generated classes, where a stylesheet can't easily change them, so they get in the way of the design system. Phenix has its own blocks for the same work: [Container](/blocks/container), [Grid Row](/blocks/grid-row), [Grid Column](/blocks/grid-column) and [Group](/blocks/group).
 
-**Keep it on** when you build your pages, header and footer with Phenix blocks. This is the recommended setup.
+**In a Phenix theme** there is nothing to set.
 
-**Turn it off** only if your theme's templates are built with WordPress's own layout blocks and you want to keep them as they are. With the default WordPress theme, for example, page titles move to the edge of the screen and menu links lose the space between them. The switch is in **Design System → Optimization**; see [Optimization Settings](/editor/optimization#remove-core-layout-styles).
+**In another block theme** (the default WordPress theme, for example) a new site keeps the theme's layout styles, so its header, menu, columns and content width work, and **Full-Width Phenix Sections** keeps your Containers full width. A site that already ran Phenix Blocks keeps **Remove Core Layout Styles** on, as before; if page titles sit at the edge of the screen or menu links lose the space between them, turn it off and turn on Full-Width Phenix Sections. Both are in **Design System → Optimization**; see [Optimization Settings](/editor/optimization#remove-core-layout-styles).
 
 ## Updates
 

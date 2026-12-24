@@ -61,7 +61,7 @@ On the maintainer's sites, 222 sections on 22 of 23 sites are this exact shape (
 - `tagName`: `div` (default), `section`, `header`, `footer`, `main`, `aside`, `article`.
 - `isFlexbox: true` makes the inner element a flex box, so `flexbox.align` places the content (a header row: logo, menu, buttons).
 
-**Full width in a theme.** A Phenix section is full width because its parent doesn't limit it. That holds in Phenix themes: the optimizer option **Remove Core Layout Styles** (on by default) stops WordPress from adding its constrained-layout CSS. A theme that keeps the core layouts with `add_theme_support('pds-core-layout')` (Phenix Starter does) limits every child of a constrained Group or Post Content to the content width. In such a theme, put Phenix sections where the layout is `default`, not `constrained`. Don't add CSS that strips `alignfull` or widens blocks to fight this.
+**Full width in a theme.** A Phenix section is full width because its parent doesn't limit it. That holds in Phenix themes, which declare `disable-layout-styles`, and on existing sites, where the optimizer option **Remove Core Layout Styles** is on. In other block themes the option **Full-Width Phenix Sections** (on for new sites) keeps a Container that sits directly in the content full width; other Phenix blocks there take the theme's content width, so put them in a Container. A theme that keeps the core layouts with `add_theme_support('pds-core-layout')` (Phenix Starter does) limits every child of a constrained Group or Post Content to the content width. In such a theme, put Phenix sections where the layout is `default`, not `constrained`. Don't add CSS that strips `alignfull` or widens blocks to fight this.
 
 ### Row and Column
 
