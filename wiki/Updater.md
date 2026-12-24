@@ -31,9 +31,9 @@
 | `checkNow()` | `admin_post_pds_check_updates` | Clears the caches and `update_plugins` (nonce `pds_check_updates`), then redirects back |
 | `clearCache()` | — | Deletes both release transients |
 
-## v1.x
+## 1.x
 
-`v1.x` has the same class from 1.5.9 on. Sites on 1.3–1.5.8 have no updater: they need one manual ZIP install of a current 1.5.x, and after that updates show in wp-admin.
+1.x has the same class from 1.5.9 on, and reads the release list of phenix-blocks. Sites on 1.3–1.5.8 have no updater: they need one manual ZIP install of a current 1.5.x, and after that updates show in wp-admin.
 
 ## Releasing
 

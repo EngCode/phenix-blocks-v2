@@ -8,7 +8,7 @@
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
   - `main` is the v2 line (current version 2.0.0-alpha.2).
-  - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks), branch `v1.x`: security fixes and bugs that affect running sites, up to 1.9.15 (owner, 2026-12-24).
+  - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks). 1.9.3 is its last planned release; only a must-fix problem on running sites gets another one (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
 ---
@@ -90,7 +90,7 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 - When code and docs disagree, the code is right: fix the docs.
 
 **v1 and PHP**
-- 1.x (repository phenix-blocks, branch `v1.x`) gets security fixes and bugs that affect running sites only. Those sites run PHP 8 and WordPress 6.8+. See `wiki/Contributing.md`.
+- 1.x (repository phenix-blocks) gets must-fix problems on running sites only, from the `v1.9.3` tag. Those sites run PHP 8 and WordPress 6.8+. See `wiki/Contributing.md`.
 - No PHP 8.1+ syntax while v2 requires PHP 8.0.
 
 **What to avoid**
@@ -160,7 +160,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ## 6. Work queue (Axiom, open only)
 
-v2 work happens on `main`. 1.x fixes go to `v1.x` in [phenix-blocks](https://github.com/EngCode/phenix-blocks). Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
+v2 work happens on `main`. A must-fix for 1.x starts from the `v1.9.3` tag in [phenix-blocks](https://github.com/EngCode/phenix-blocks). Releases: bump the version, update the changelog, push the tag `v<version>`. `wiki/Build-and-Release.md` has the steps.
 
 - **Phase 3 — Separate Phenix from the backend.** Done. The editor shell and admin screens take the Phenix components they need from the scoped `pds-phenix-ui.css`, plus `phenix.js` where a screen needs it. The px-controls stay Phenix-based: rebuilding them on `@wordpress/components` (PB-105 to PB-107) was dropped by the maintainer on 2026-12-01.
 - **Phase 4 — Modernise blocks:** dynamic values (`phenix/data`), Card and query blocks saved by the editor, Users Query, Taxonomies, post parts, Visibility option, Custom Code (Print In), Page Head as blocks (Page Title, Breadcrumb), Dynamic Menu Custom Items with saved links, editor grid and slider views: released in 1.7.0. Open:
@@ -184,7 +184,7 @@ Tasks are read and updated through the Axiom Core Local API (the `axiom-core` ag
 - **How to test**: numbered steps with the exact screen, block, class or markup to use, short enough to do in a few minutes;
 - **Expected**: what the maintainer should see, and what it looked like before.
 
-v1 ports stay under "Unreleased" on `v1.x` until the maintainer asks for a release; don't tag a 1.x patch for each fix.
+Don't port a fix to 1.x or tag a 1.x release unless the maintainer asks for it.
 
 ## 7. Ask the maintainer first
 
