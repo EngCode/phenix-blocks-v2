@@ -24,7 +24,7 @@ echo esc_html($countries['eg']['name']);      // Egypt
 echo esc_html($countries['eg']['dial_code']); // +20
 ```
 
-Up to version 1.9.0 the option was named `countries_list`. The old name stopped working in 2.0.0: see [Old names](/migration/#old-names).
+Up to version 1.9.0 the option was named `countries_list`. The GitHub version still answers to the old name, the WordPress.org version doesn't: see [Old names](/migration/#old-names).
 
 Each entry is keyed by the lower-case country code:
 
