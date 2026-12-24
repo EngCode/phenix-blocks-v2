@@ -19,4 +19,4 @@ foreach ($roles as $slug => $role) {
 
 Each entry is keyed by the role slug (`administrator`, `editor`, `author` …) and holds the role's `name` and its `capabilities` array, as in `$wp_roles->roles`. The option is also returned by the [options endpoint](./api-end-point-creator#the-plugin-s-own-endpoint).
 
-Up to version 1.9.0 the option was named `users_roles`. A theme that has to work with both can read `get_option('pds_users_roles', get_option('users_roles'))`.
+Up to version 1.9.0 the option was named `users_roles`. The GitHub version still answers to the old name, the WordPress.org version doesn't: see [Old names](/migration/#old-names).

@@ -1,7 +1,8 @@
 <?php
 /**
- * Old names for sites and themes made for Phenix Blocks 1.9.0 and older: options, functions, the cart action and the
- * icon font handle keep working under the names they had before they got the pds_ prefix.
+ * Old names for themes and small plugins made for older versions of Phenix Blocks: options, functions, the cart action
+ * and the icon font handle keep working under the names they had before they got the pds_ prefix. Only stand-ins: each
+ * one hands over to the pds_ name, and the plugin itself never uses an old name.
  * GitHub package only: npm run dist:wporg leaves this file out.
  *
  * @package WordPress
@@ -49,6 +50,22 @@ endif;
 if (!function_exists('create_pds_options')) :
     /** @deprecated 1.9.1 Use pds_create_options() */
     function create_pds_options() { pds_create_options(); }
+endif;
+
+//====> Old Asset Functions <====//
+if (!function_exists('phenix_core')) :
+    /** @deprecated 2.0.0 Use pds_core() */
+    function phenix_core() { pds_core(); }
+endif;
+
+if (!function_exists('phenix_assets')) :
+    /** @deprecated 2.0.0 Use pds_assets() */
+    function phenix_assets() { return pds_assets(); }
+endif;
+
+if (!function_exists('phenix_blocks')) :
+    /** @deprecated 2.0.0 Use pds_blocks() */
+    function phenix_blocks() { pds_blocks(); }
 endif;
 
 //====> Old Renderer Helpers <====//
@@ -104,9 +121,6 @@ if (!function_exists('px_query_render')) :
     function px_custom_code_render($block_attributes, $content = '') { return pds_custom_code_render($block_attributes, $content); }
 endif;
 
-//====> Import: site admins may import posts of a type that is not registered yet, as before <====//
-add_filter('pds_import_unregistered_types', '__return_true');
-
 //====> WooCommerce: the old product data function and cart action <====//
 add_action('plugins_loaded', function () {
     if (!function_exists('pds_woo_enabled') || !pds_woo_enabled()) return;
@@ -137,33 +151,4 @@ if (!function_exists('pds_legacy_style_handles')) :
     }
 
     add_action('wp_enqueue_scripts', 'pds_legacy_style_handles', 11);
-endif;
-
-//====> Core Image Sizes <====//
-if (!function_exists('pds_restore_image_sizes')) :
-    /**
-     * Phenix Blocks 1.x (before 1.7.0) set the four core image sizes to 0. A site that still has all four at 0 gets the
-     * WordPress sizes back. Checked on every init (four autoloaded reads), so a site that ran 1.x again is repaired too.
-     * @since Phenix Blocks 2.0.0 (was PDS_Optimizer::migrate_image_sizes())
-     * @return void
-    */
-    function pds_restore_image_sizes() {
-        $core_sizes = array('thumbnail' => array(150, 150), 'medium' => array(300, 300), 'medium_large' => array(768, 0), 'large' => array(1024, 1024));
-
-        //===> v1 zeroes all four together; anything else is the site's own choice <===//
-        foreach ($core_sizes as $size => $dimensions) {
-            if ((int) get_option("{$size}_size_w") > 0 || (int) get_option("{$size}_size_h") > 0) return;
-        }
-
-        foreach ($core_sizes as $size => $dimensions) {
-            update_option("{$size}_size_w", $dimensions[0]);
-            update_option("{$size}_size_h", $dimensions[1]);
-        }
-
-        //===> v1 always kept originals; keep that unless the site says otherwise <===//
-        add_option('pds_keep_original_images', 'on');
-        update_option('pds_image_sizes_migrated', '1');
-    }
-
-    add_action('init', 'pds_restore_image_sizes');
 endif;

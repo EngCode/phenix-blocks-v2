@@ -49,8 +49,10 @@ require_once(PDS_BLOCKS_PATH . 'inc/pds-optimizer.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-spacing-collector.php');
 //===> GitHub updater: left out of the WordPress.org package <===//
 if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-updater.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-updater.php');
-//===> Old names for existing sites and themes: left out of the WordPress.org package <===//
+//===> Old names for themes made for older versions: left out of the WordPress.org package <===//
 if (file_exists(PDS_BLOCKS_PATH . 'inc/pds-legacy.php')) require_once(PDS_BLOCKS_PATH . 'inc/pds-legacy.php');
+//===> Import: site admins may import posts of a type that is not registered yet <===//
+add_filter('pds_import_unregistered_types', '__return_true'); // GitHub package only: npm run dist:wporg removes this line
 //====> Assets and Blocks <====//
 require_once(PDS_BLOCKS_PATH . 'inc/pds-assets.php');
 require_once(PDS_BLOCKS_PATH . 'inc/pds-theme-json.php');

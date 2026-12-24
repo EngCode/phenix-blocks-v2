@@ -10,7 +10,7 @@
  * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own), and the
  * PDS_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
  * Also left out: the Custom Code block (WordPress.org does not allow saving arbitrary code), the old names in
- * inc/pds-legacy.php, the bundled translations (translate.wordpress.org delivers them), the sample post template
+ * inc/pds-legacy.php, the import of posts of unregistered types, the bundled translations (translate.wordpress.org delivers them), the sample post template
  * of the default options, and Google Fonts as a default (off until chosen).
  * Usage: npm run dist:wporg
  */
@@ -84,6 +84,7 @@ const changes = {
     'pds-blocks.php': text => {
         text = strip(text, /^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, 'The Update URI header');
         text = strip(text, /^[ \t]*\*?[ \t]*Domain Path:.*\r?\n/m, 'The Domain Path header');
+        text = strip(text, /^\/\/===> Import: .*\r?\nadd_filter\('pds_import_unregistered_types'.*\r?\n/m, 'The import filter line');
         text = strip(text, /^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, 'The flags URL line');
         text = swap(text, /^([ \t]*\*?[ \t]*Plugin Name:[ \t]*).*$/m, `$1${pluginName}`, 'The Plugin Name header');
         text = swap(text, /^([ \t]*\*?[ \t]*Author:[ \t]*).*$/m, `$1${author}`, 'The Author header');

@@ -70,7 +70,7 @@ Most of the plugin's global PHP functions are wrapped in `if (!function_exists(.
 
 ```php
 // wp-content/mu-plugins/my-overrides.php
-function pagination($query, $options = array()) {
+function pds_pagination($query, $options = array()) {
     // your own markup
 }
 ```

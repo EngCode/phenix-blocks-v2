@@ -4,7 +4,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 ## Framework assets
 
-`phenix_core()` runs on `wp_enqueue_scripts` (front end) and on `enqueue_block_assets` (editor shell and canvas):
+`pds_core()` runs on `wp_enqueue_scripts` (front end) and on `enqueue_block_assets` (editor shell and canvas):
 
 - **Stylesheets.** It registers `phenix` and `phenix-utils`, using the `-rtl` builds when `is_rtl()`. It enqueues them everywhere except the editor shell (`pds_is_editor_shell()`). In the shell `phenix` is an empty handle (no file), so a theme style that depends on `phenix` still loads there without bringing `phenix.css` with it.
 - **Script.** It enqueues `phenix` (`assets/js/phenix.js`) and attaches `PDS_WP_KEY` to it with `wp_localize_script`.
@@ -30,7 +30,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 ## Text fonts
 
-`phenix_assets()` reads `pds_fonts`:
+`pds_assets()` reads `pds_fonts`:
 
 - Each font has a `primary`, `secondary` and `style` value, plus an `_rtl` version of each.
 - The RTL values apply when `is_rtl()`.
@@ -59,7 +59,7 @@ Font names are taken from the slug: dashes become spaces and words are capitalis
 **Adding a bundled font:**
 
 1. Put the woff2 files and a `<slug>.css` in `assets/webfonts/`.
-2. Add the slug to `$custom_fonts` in `phenix_assets()`.
+2. Add the slug to `$custom_fonts` in `pds_assets()`.
 3. Add it to the font list in `admin/panels/fonts-settings.php`.
 4. Check its licence first: since PB-207 only fonts the plugin may redistribute are bundled (Somar Sans and Somar Rounded). Licensed fonts belong in the theme's `fonts/` folder.
 
@@ -87,7 +87,7 @@ Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour 
 - `ui-icons-rounded` or `ui-icons-straight`
 - `none`
 
-`phenix_assets()`:
+`pds_assets()`:
 
 - **Migrates old values.** `fontawesome-6` and every `*-pro` value map to `-free`; every Font Awesome 5 value maps to `fontawesome-6-free` (Font Awesome 5 was removed in 1.8.5); `ui-icons` maps to `ui-icons-straight`.
 - **Falls back.** An empty value becomes `fontawesome-7-free`. New sites get `fontawesome-6` from the bundled defaults, and that maps to Font Awesome 6 Free.
@@ -102,7 +102,7 @@ Icon font rules (ask the maintainer before changing them):
 
 ## Other loaders in the same file
 
-- **Page loader.** `pds_loader_enabled()`, `pds_loader_migrate()`, `pds_loader_failsafe()` (the `pds-loader` style and script handles) and `pds_loader_template()` on `wp_body_open`. See [Optimizer and Spacing](Optimizer-and-Spacing#page-loader).
+- **Page loader.** `pds_loader_enabled()`, `pds_loader_failsafe()` (the `pds-loader` style and script handles) and `pds_loader_template()` on `wp_body_open`. See [Optimizer and Spacing](Optimizer-and-Spacing#page-loader).
 - **Lightbox markup.** `inc/lightbox.php`, printed in the footer on every front-end page.
 - **Media library.** `wp_enqueue_media()` loads on the plugin's admin pages and on post and term screens, for the uploaders.
 - **Custom-field screens.** `pds_metabox_screen_assets()` loads the admin UI on post and term screens when Data Manager meta boxes exist.

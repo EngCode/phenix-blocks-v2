@@ -31,7 +31,7 @@ Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships
 |---|---|
 | Plugin file | `pds-blocks.php` |
 | Text domain | `pds-blocks` |
-| Prefixes | classes `PDS_`; functions `pds_`, `phenix_`, `px_` |
+| Prefixes | classes `PDS_`; functions `pds_` |
 | JS globals | `window.Phenix`, `window.PhenixBlocks`, `PDS_WP_KEY`, `window.PdsAdmin` |
 | Requires (v2) | WordPress 7.0+, PHP 8.0+, Node 20+ for builds |
 
@@ -145,15 +145,15 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
-- **Option names.** Every option, function, AJAX action and handle starts with `pds_` / `phenix_`. The names without a prefix (up to 1.9.0) live only in `inc/pds-options.php` (moved once per site) and `inc/pds-legacy.php` (GitHub package). Don't add code that uses an old name.
-- **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php` and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
+- **Names.** Every option, function, AJAX action and hook starts with `pds_`, every handle with `pds-` (the `phenix` and `phenix-utils` handles stay: themes depend on them). The names without a prefix (up to 1.9.0) live only in `pds_option_renames()` (`inc/pds-options.php`), which copies old settings once per site, and in `inc/pds-legacy.php` (GitHub package), whose stand-ins keep older themes working. Don't use an old name in the plugin, and add a stand-in there when a public name changes. `scripts/scan-old-names.php` finds old names in a theme.
+- **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php`, no import of unregistered post types and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
 - **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close uses the Phenix menu script, and stays on it (see Front end in §3).
 
 - **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
 - **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
-- **Image sizes after a rollback.** Running 1.x on a site zeroes the core image sizes; v2 repairs them on the next request.
+- **Image sizes after a rollback.** Running 1.x before 1.7.0 zeroes the core image sizes. v2 repairs them once, on the first update from 1.9.0 or older, not after a later rollback.
 - **Settings groups.** Each settings page (`pds-admin`, `pds-optimization`, `pds-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`pds_get_options_list()`).
 - **MixItUp.** `assets/lib/mixitup.min.js` needs a commercial licence for commercial use, and nothing loads it. Filtering uses Phenix `gridFilter()` (PB-124).
 - **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).

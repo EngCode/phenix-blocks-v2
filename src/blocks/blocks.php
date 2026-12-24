@@ -373,18 +373,18 @@ if (!function_exists('pds_blocks_front_alignfull')) :
 endif;
 
 //=====> Enqueue Phenix Blocks Editor Helpers <=====//
-if (!function_exists('phenix_blocks')) :
+if (!function_exists('pds_blocks')) :
     /**
      * Enqueue the shared editor helper scripts in the block editor
      * @since Phenix Blocks 1.0
      * @return void
     */
-    function phenix_blocks() {
+    function pds_blocks() {
         wp_enqueue_script('pds-blocks-logic');
         wp_enqueue_script('pds-blocks-data');
     }
 
-    add_action('enqueue_block_editor_assets', 'phenix_blocks');
+    add_action('enqueue_block_editor_assets', 'pds_blocks');
 endif;
 
 //====> Media Element: let core add width/height/srcset to library images <====//
@@ -470,8 +470,9 @@ if (!function_exists('pds_block_placeholder')) :
 endif;
 
 //====> Dynamic Blocks Render Callbacks <====//
-foreach (pds_blocks_list() as $folder => $render_callback) {
-    if ($render_callback) {
-        require_once dirname(__FILE__).'/'.$folder.'/index.php';
+foreach (pds_blocks_list() as $pds_block_folder => $pds_block_render) {
+    if ($pds_block_render) {
+        require_once dirname(__FILE__).'/'.$pds_block_folder.'/index.php';
     }
 }
+unset($pds_block_folder, $pds_block_render);

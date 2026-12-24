@@ -138,7 +138,8 @@ Phase 3: separate the editor and admin from the Phenix front-end design system.
 - **Old Data Manager patterns** are copied to editor patterns with WordPress's own filtering on.
 - **Logo block**: a custom mobile logo was lost when the page was opened again.
 - **`pds_get_post_views()`** only reads the counter; it no longer writes `post_views_count`. The old `get_post_views()` still does.
-- **Old names keep working in the GitHub version**: the old block and helper functions (`px_query_render()`, `colsRender()` and the others) have aliases, a theme that saves an old option name saves the new one, and site admins can import posts whose post type is not registered yet, as in 1.9.0.
+- **Old names keep working in the GitHub version**: `inc/pds-legacy.php` holds a stand-in for every old option, function, the `update_cart` AJAX action and the `fontawesome` style handle, so older themes need no change. `phenix_core()`, `phenix_assets()` and `phenix_blocks()` are now `pds_core()`, `pds_assets()` and `pds_blocks()`, with stand-ins too; only a `remove_action()` on one of them needs the new name. The WordPress.org package has the new names only. The docs list them under Migration → Old names, and `php scripts/scan-old-names.php <themes folder>` finds the old ones in a theme.
+- **Import in the GitHub version**: site admins can import posts whose post type is not registered yet, as in 1.9.0.
 - **Popup** covers the whole screen on sites with WordPress layout styles: it is printed without `alignfull`, which moved it sideways by the page padding, and a constrained layout no longer caps its width.
 - **Breadcrumb** labels are escaped when printed. AJAX calls use the site's real admin address, so sites with WordPress in another folder work.
 - **Defaults come from a local file**: the plugin reads its defaults from `assets/json/pds-defaults.json`. `default-options.json` belongs to 1.x and is not part of 2.x.

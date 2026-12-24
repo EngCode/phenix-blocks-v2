@@ -32,7 +32,7 @@ There is one registration path, in `src/blocks/blocks.php`:
    - loads `assets/js/blocks/blocks-manifest.php` with `wp_register_block_metadata_collection()`, so WordPress reads all metadata from one PHP file instead of 19 JSON files;
    - calls `register_block_type()` on each built folder `assets/js/blocks/<folder>`, with the render callback;
    - makes every block's editor script depend on the two shared scripts, so `window.PhenixBlocks` exists before a block registers (`pds_blocks_add_editor_deps()`).
-3. **`phenix_blocks()`** enqueues the two shared scripts on `enqueue_block_editor_assets`.
+3. **`pds_blocks()`** enqueues the two shared scripts on `enqueue_block_editor_assets`.
 4. **The render callbacks.** At the bottom of `blocks.php`, every folder with a render callback gets its `index.php` included with `require_once`.
 
 Blocks are always registered. There is no per-block on/off option; users hide blocks under **Preferences → Blocks**. Don't add `wp_enqueue_script()` or `register_block_type()` calls anywhere else.

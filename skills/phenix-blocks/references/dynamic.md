@@ -21,7 +21,7 @@ The `query` attribute holds the `WP_Query` arguments, with a few of its own (`pd
 | `per_page` | a number as text: `"6"` |
 | `order`, `orderby` | `DESC`/`ASC`; `date`, `title`, `menu_order`, `rand`, `meta_value`, `meta_value_num` … |
 | `meta_key` | the field to sort by, with a Meta Value order only |
-| `pagination` | `true` prints the theme's `pagination()` after the posts; `pagination_container`, `pagination_buttons`, `pagination_normal_btn`, `pagination_active_btn`, `pagination_next_icon`, `pagination_prev_icon` set its classes |
+| `pagination` | `true` prints page links (`pds_pagination()`) after the posts; `pagination_container`, `pagination_buttons`, `pagination_normal_btn`, `pagination_active_btn`, `pagination_next_icon`, `pagination_prev_icon` set its classes |
 | `taxonomies-types`, `<taxonomy>-terms` | filter by terms: `"taxonomies-types": ["category"], "category-terms": ["7"]` (term IDs) |
 | `s` | `true` on a search page: the keywords and taxonomy filters come from the URL |
 | `filter_taxonomy` … | the Filter Bar: buttons above the posts that filter by term without reloading (`filter_all`, `filter_bar`, `filter_button`, `filter_normal`, `filter_active` set its text and classes). Not on a slider |
