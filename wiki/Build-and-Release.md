@@ -95,7 +95,7 @@ A release is published when a tag `v<version>` is pushed. Pushing a branch publi
    - the `Version:` header of `pds-blocks.php`
    - `PDS_BLOCKS_VERSION`
    - `package.json` and `package-lock.json`
-   - `readme.txt` (`Version:` and `Stable tag:`)
+   - `readme.txt` (`Stable tag:`, and its changelog and upgrade notice)
 2. Add a `## [<version>] — <date>` section to `changelog.md`.
 3. Point `docs/public/blueprint.json` (the Playground blueprint in the AI agents guides) at the new release ZIP, and the ZIP address in `docs/agents/claude-code-playground.md`.
 4. Commit and push, then `git tag v<version>` and `git push origin v<version>`.

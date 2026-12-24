@@ -7,11 +7,11 @@ source_modified: 2025-03-31
 
 # Installation
 
-Phenix Blocks is the WordPress plugin of the Phenix Design System: a block library, the Phenix CSS/JS framework, and tools for content types, fields and patterns. It needs **WordPress 6.8 and PHP 8.0** or newer. (The 2.0.0 pre-releases need WordPress 7.0.)
+Phenix Blocks is the WordPress plugin of the Phenix Design System: a block library, the Phenix CSS/JS framework, and tools for content types, fields and patterns. It needs **WordPress 7.0 and PHP 8.0** or newer. (On WordPress 6.8 and 6.9, use [1.9.3](https://github.com/EngCode/phenix-blocks/releases).)
 
 ## Download
 
-- The plugin: the latest ZIP (`pds-blocks-{version}.zip`) from [GitHub releases](https://github.com/EngCode/phenix-blocks/releases).
+- The plugin: the latest ZIP (`pds-blocks-{version}.zip`) from [GitHub releases](https://github.com/EngCode/phenix-blocks-v2/releases).
 - A theme is optional. Phenix Blocks works with other themes too; if yours is built with WordPress's own layout blocks, read [Layout styles and your theme](#layout-styles-and-your-theme). For a theme built for it, use the [starter theme](https://github.com/EngCode/pds-starter-free) or a theme from Phenix Themes.
 
 ## Install
@@ -40,7 +40,7 @@ Phenix themes turn off WordPress's own layout styles on purpose, with WordPress'
 
 ## Updates
 
-The plugin updates itself from its GitHub releases: new versions show on the **Plugins** screen like any other update. A 1.x site is only offered 1.x releases; 2.x pre-releases are offered only when "Include pre-releases" is on under Design System → Optimization.
+The plugin updates itself from its GitHub releases: new versions show on the **Plugins** screen like any other update. A site is only offered releases of the major version it runs, so a 1.x site stays on 1.x until you install 2.x yourself: see [Migration from v1 to v2](/migration/). Pre-releases are offered only when "Include pre-releases" is on under Design System → Optimization.
 
 ## Import demo data
 

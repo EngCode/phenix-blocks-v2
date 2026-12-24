@@ -130,12 +130,16 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
-= 2.0.0-alpha.2 =
+= 2.0.0 =
+* WordPress's own styles stay on new sites, with a switch that keeps Phenix sections full width. Existing sites keep their settings.
+* Every function, option and hook has one name, starting with pds_.
+* Fixed: a Posts Query inside a page of a classic theme could keep the page loading without end.
+* Fixed: a marquee slider froze the page while its images were loading.
 * See the full changelog: https://github.com/EngCode/phenix-blocks-v2/blob/main/changelog.md
 
 == Upgrade Notice ==
 
-= 2.0.0-alpha.2 =
+= 2.0.0 =
 Requires WordPress 7.0 and PHP 8.0.
 
 == Credits ==
