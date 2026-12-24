@@ -100,15 +100,18 @@ The design-system features that are gone are in the [table below](#removed-in-v2
 
 ## Old names
 
-Since 1.9.1 every function, option, AJAX action and handle of the plugin starts with `pds_` or `pds-`. The GitHub releases of 1.9.x still answered to the old names; 2.0.0 does not. Your saved settings are copied to the new names, so only code that uses an old name has to change: a theme, a child theme or a small plugin of your own.
+Since 1.9.1 every function, option, AJAX action and handle of the plugin starts with `pds_` or `pds-`. The **GitHub version** still answers to the old names below, so a theme made for an older version keeps working without a change. The **WordPress.org version** has only the new names: before you use it with an older theme, change the old names in the theme. Your saved settings are copied to the new names in both.
 
-**Check a theme before you update.** From a copy of the plugin's repository, with PHP on your computer:
+Use the new names in new code.
+
+**Check a theme.** From a copy of the plugin's repository, with PHP on your computer:
 
 ```bash
-php scripts/scan-old-names.php path/to/wp-content/themes
+php scripts/scan-old-names.php path/to/wp-content/themes          # with the GitHub version
+php scripts/scan-old-names.php path/to/wp-content/themes --wporg  # with the WordPress.org version
 ```
 
-It only reads the files, and lists every old name with its file, line and new name. **CRASH** means PHP stops with an error when that line runs; **SILENT** means no error, but the feature stops working (an option reads as empty, a style is not loaded).
+It only reads the files, and lists every old name with its file, line and new name. **CRASH** means PHP stops with an error when that line runs; **SILENT** means no error, but the feature stops working (an option reads as empty, a style is not loaded); **OLD** means the name still works.
 
 | Old function | New function |
 |---|---|
@@ -129,7 +132,8 @@ It only reads the files, and lists every old name with its file, line and new na
 
 - **Options.** `menu_locations`, `block_patterns`, `users_roles`, `theme_parts`, `countries_list`, `theme_templates`, `templates_meta`, `head_cleaner`, `wpc7_cleaner`, `newsletter_css`, `jquery_remove`, `blocks_optimizer` and `excerpt_length` all got `pds_` in front of the same name.
 - **AJAX action.** `update_cart` is `pds_update_cart`.
-- **Handles.** The icon font style `fontawesome` is `pds-icon-font`. A theme style that lists `fontawesome` as a dependency is not loaded until the name is changed. The admin scripts `phenix-admin-pages-script` and `phenix-data-collection` are `pds-admin-pages` and `pds-data-collection`.
+- **Handles.** The icon font style `fontawesome` is `pds-icon-font`. In the WordPress.org version, a theme style that lists `fontawesome` as a dependency is not loaded until the name is changed. The admin scripts `phenix-admin-pages-script` and `phenix-data-collection` are `pds-admin-pages` and `pds-data-collection`; these two have no stand-in in either version.
+- **Hooks.** `remove_action()` needs the new function name in both versions: `remove_action('wp_enqueue_scripts', 'phenix_core')` no longer finds anything, `'pds_core'` does.
 
 These keep their names: the blocks (`phenix/…`), the CSS classes, the `phenix` and `phenix-utils` handles, `window.Phenix`, and the `post_views_count` field.
 

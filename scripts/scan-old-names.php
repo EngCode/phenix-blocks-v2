@@ -1,15 +1,17 @@
 <?php
 /**
- * Finds the old Phenix Blocks names a theme or plugin still uses: functions, options, the cart action and style handles
- * that 2.0.0 no longer answers to. It only reads files, and needs no WordPress.
+ * Finds the old Phenix Blocks names a theme or plugin still uses: functions, options, the cart action and style handles.
+ * It only reads files, and needs no WordPress.
  *
- * Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--json]
+ * Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--wporg] [--json]
+ * --wporg reports what happens with the WordPress.org package, which has no inc/pds-legacy.php.
  * A folder that holds several themes (wp-content/themes) is reported theme by theme.
  *
  * Each result is one of:
  * - CRASH    PHP stops with a fatal error when the line runs
  * - SILENT   no error, but the feature stops working (an option reads as empty, a hook or a style is skipped)
- * Exit code: 0 nothing found, 1 something found, 2 wrong usage.
+ * - OLD      keeps working: inc/pds-legacy.php still has the name. Use the new one when you next edit the theme
+ * Exit code: 0 nothing to fix (OLD does not count), 1 something found, 2 wrong usage.
  *
  * @package WordPress
  * @subpackage pds-blocks
@@ -18,7 +20,7 @@
 
 if (PHP_SAPI !== 'cli') exit;
 
-//====> Names Removed in 2.0.0: they worked in the GitHub package up to 1.9.3 <====//
+//====> Old Names with a New One: inc/pds-legacy.php keeps them in the GitHub package <====//
 const PDS_SCAN_FUNCTIONS = array(
     'pagination'             => 'pds_pagination',
     'get_post_views'         => 'pds_get_post_views',
@@ -231,7 +233,7 @@ function pds_scan_is_colon_if($tokens, $index) {
  * Scan one theme or plugin folder
  * @return array of array(level, file, line, old, new, note)
 */
-function pds_scan_folder($folder, $options, $plugin) {
+function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
     $results   = array();
     $php_files = pds_scan_files($folder, array('php'));
     $own       = pds_scan_definitions($php_files, $plugin);
@@ -242,6 +244,7 @@ function pds_scan_folder($folder, $options, $plugin) {
     };
 
     //===> A theme with its own handler for the update_cart action keeps it <===//
+    $kept     = function ($level) use ($legacy) { return $legacy ? 'OLD' : $level; };
     $own_cart = false;
     foreach ($php_files as $file) {
         if (preg_match('/add_action\(\s*[\'"]wp_ajax_(nopriv_)?update_cart[\'"]/', (string) file_get_contents($file))) $own_cart = true;
@@ -273,8 +276,9 @@ function pds_scan_folder($folder, $options, $plugin) {
 
             //====> Function Calls <====//
             if (isset($names[$call]) && !isset($own[$call])) {
-                if (isset($checked[$call])) $add('SILENT', $file, $token[2], $token[1], $names[$call], 'behind function_exists(): it is skipped');
-                else $add('CRASH', $file, $token[2], $token[1], $names[$call]);
+                $has_new = $names[$call] !== '';
+                if (isset($checked[$call])) $add($has_new ? $kept('SILENT') : 'SILENT', $file, $token[2], $token[1], $names[$call], $has_new && $legacy ? '' : 'behind function_exists(): it is skipped');
+                else $add($has_new ? $kept('CRASH') : 'CRASH', $file, $token[2], $token[1], $names[$call]);
             }
 
             //====> Function Names Passed as Text <====//
@@ -284,7 +288,7 @@ function pds_scan_folder($folder, $options, $plugin) {
                     $name = strtolower($string[0]);
                     //===> The first argument of a hook function is the hook <===//
                     if (isset($names[$name]) && !isset($own[$name]) && ($string[2] > 1 || strpos($call, 'c') === 0 || $call === 'array_map')) {
-                        $add($hooking ? 'CRASH' : 'SILENT', $file, $string[1], $string[0], $names[$name], $hooking ? 'called by name' : 'the hook is no longer removed or found');
+                        $add($hooking ? ($names[$name] !== '' ? $kept('CRASH') : 'CRASH') : 'SILENT', $file, $string[1], $string[0], $names[$name], $hooking ? 'called by name' : 'the hook is no longer removed or found');
                     }
                     if (!$hooking && $string[2] === 1 && preg_match('/^wp_ajax_(nopriv_)?update_cart$/', $name)) $add('SILENT', $file, $string[1], $string[0], str_replace('update_cart', 'pds_update_cart', $string[0]));
                     //===> Filters on an Old Option <===//
@@ -297,7 +301,10 @@ function pds_scan_folder($folder, $options, $plugin) {
             //====> Options: the first argument <====//
             if (preg_match(PDS_SCAN_OPTIONS, $call)) {
                 foreach (pds_scan_call_strings($tokens, $i) as $string) {
-                    if ($string[2] === 1 && isset($options[$string[0]])) $add('SILENT', $file, $string[1], $string[0], $options[$string[0]], $call === 'get_option' ? 'reads as empty' : 'the plugin no longer sees it');
+                    if ($string[2] === 1 && isset($options[$string[0]])) {
+                        $old_works = $legacy && $call !== 'delete_option';
+                        $add($old_works ? 'OLD' : 'SILENT', $file, $string[1], $string[0], $options[$string[0]], $old_works ? '' : ($call === 'get_option' ? 'reads as empty' : 'the plugin no longer sees it'));
+                    }
                 }
             }
 
@@ -308,7 +315,9 @@ function pds_scan_folder($folder, $options, $plugin) {
                 foreach ($strings as $string) {
                     if (!isset(PDS_SCAN_HANDLES[$string[0]])) continue;
                     $own_file = $string[2] === 1 && preg_match('/^wp_(enqueue|register)_/', $call) && ($tokens[$i + 3][1] ?? ')') === ',';
-                    if (!$own_file) $add('SILENT', $file, $string[1], $string[0], PDS_SCAN_HANDLES[$string[0]], $string[2] > 1 ? 'a dependency: the file that needs it is not loaded' : '');
+                    //===> inc/pds-legacy.php registers "fontawesome", so it can be loaded or listed as a dependency, not taken away <===//
+                    $old_works = $legacy && $string[0] === 'fontawesome' && !preg_match('/^wp_(dequeue|deregister|add_inline)_/', $call);
+                    if (!$own_file) $add($old_works ? 'OLD' : 'SILENT', $file, $string[1], $string[0], PDS_SCAN_HANDLES[$string[0]], $string[2] > 1 && !$old_works ? 'a dependency: the file that needs it is not loaded' : '');
                 }
             }
         }
@@ -320,7 +329,7 @@ function pds_scan_folder($folder, $options, $plugin) {
         $endpoint = strpos(implode("\n", $lines), 'pds-blocks/v2/options') !== false;
         foreach ($lines as $number => $line) {
             //===> The action in an object, in append() or in an address (not WooCommerce's button, which has it as its name) <===//
-            if (!$own_cart && preg_match('/\baction[\'"]?\s*[:=,]\s*(>\s*)?[\'"`]?update_cart\b/', $line)) $add('SILENT', $file, $number + 1, 'update_cart', 'pds_update_cart', 'the AJAX action answers 0');
+            if (!$own_cart && preg_match('/\baction[\'"]?\s*[:=,]\s*(>\s*)?[\'"`]?update_cart\b/', $line)) $add($kept('SILENT'), $file, $number + 1, 'update_cart', 'pds_update_cart', $legacy ? '' : 'the AJAX action answers 0');
             //===> Old Keys of the Options Endpoint <===//
             if (!$endpoint || substr($file, -4) === '.php') continue;
             foreach ($options as $old => $new) {
@@ -335,31 +344,34 @@ function pds_scan_folder($folder, $options, $plugin) {
 //====> Arguments <====//
 $pds_scan_arguments = array_slice($argv, 1);
 $pds_scan_json      = in_array('--json', $pds_scan_arguments, true);
+$pds_scan_legacy    = !in_array('--wporg', $pds_scan_arguments, true);
 $pds_scan_folders   = array();
-foreach (array_diff($pds_scan_arguments, array('--json')) as $pds_scan_argument) {
+foreach (array_diff($pds_scan_arguments, array('--json', '--wporg')) as $pds_scan_argument) {
     if (!is_dir($pds_scan_argument)) { fwrite(STDERR, "Not a folder: {$pds_scan_argument}\n"); exit(2); }
     //===> A folder of themes: each folder with a style.css is its own theme <===//
     $pds_scan_themes  = is_file("{$pds_scan_argument}/style.css") ? array() : array_map('dirname', (array) glob(rtrim($pds_scan_argument, '/\\') . '/*/style.css'));
     $pds_scan_folders = array_merge($pds_scan_folders, $pds_scan_themes ?: array($pds_scan_argument));
 }
-if (!$pds_scan_folders) { fwrite(STDERR, "Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--json]\n"); exit(2); }
+if (!$pds_scan_folders) { fwrite(STDERR, "Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--wporg] [--json]\n"); exit(2); }
 
 //====> Scan and Report <====//
 $pds_scan_root    = dirname(__DIR__);
 $pds_scan_plugin  = pds_scan_definitions(array_merge(pds_scan_files("{$pds_scan_root}/inc", array('php')), pds_scan_files("{$pds_scan_root}/admin", array('php')), pds_scan_files("{$pds_scan_root}/src/blocks", array('php')), array("{$pds_scan_root}/pds-blocks.php")));
+//===> The WordPress.org package has no inc/pds-legacy.php <===//
+if (!$pds_scan_legacy) $pds_scan_plugin = array_filter($pds_scan_plugin, function ($function) { return basename($function[0]) !== 'pds-legacy.php'; });
 $pds_scan_options = pds_scan_option_names();
 $pds_scan_report  = array();
 foreach ($pds_scan_folders as $pds_scan_folder) {
     $pds_scan_self = realpath($pds_scan_folder) === realpath($pds_scan_root);
-    $pds_scan_report[$pds_scan_folder] = pds_scan_folder($pds_scan_folder, $pds_scan_options, $pds_scan_self ? array() : $pds_scan_plugin);
+    $pds_scan_report[$pds_scan_folder] = pds_scan_folder($pds_scan_folder, $pds_scan_options, $pds_scan_self ? array() : $pds_scan_plugin, $pds_scan_legacy);
 }
 
 if ($pds_scan_json) {
     echo json_encode($pds_scan_report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), "\n";
 } else {
     foreach ($pds_scan_report as $pds_scan_folder => $pds_scan_results) {
-        $pds_scan_crashes = count(array_filter($pds_scan_results, function ($result) { return $result['level'] === 'CRASH'; }));
-        echo "\n", basename($pds_scan_folder), ': ', $pds_scan_results ? "{$pds_scan_crashes} crash, " . (count($pds_scan_results) - $pds_scan_crashes) . ' silent' : 'nothing to change', "\n";
+        $pds_scan_levels = array_count_values(array_column($pds_scan_results, 'level')) + array('CRASH' => 0, 'SILENT' => 0, 'OLD' => 0);
+        echo "\n", basename($pds_scan_folder), ': ', $pds_scan_results ? "{$pds_scan_levels['CRASH']} crash, {$pds_scan_levels['SILENT']} silent, {$pds_scan_levels['OLD']} old but working" : 'nothing to change', "\n";
         foreach ($pds_scan_results as $pds_scan_result) {
             echo '  ', str_pad($pds_scan_result['level'], 7), "{$pds_scan_result['file']}:{$pds_scan_result['line']}  {$pds_scan_result['old']}",
                 $pds_scan_result['new'] !== '' ? " -> {$pds_scan_result['new']}" : ($pds_scan_result['note'] === '' ? ' (removed, no new name)' : ''),
@@ -367,4 +379,7 @@ if ($pds_scan_json) {
         }
     }
 }
-exit(array_filter($pds_scan_report) ? 1 : 0);
+foreach ($pds_scan_report as $pds_scan_results) {
+    if (array_diff(array_column($pds_scan_results, 'level'), array('OLD'))) exit(1);
+}
+exit(0);
