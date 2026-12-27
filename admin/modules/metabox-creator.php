@@ -251,12 +251,14 @@ if (!function_exists('pds_metabox_create')) :
     //===> Clean a Field Value Before Saving (post and term meta) <===//
     if (!function_exists('pds_metabox_clean_value')) :
         /**
-         * Sanitise a posted custom-field value by its field type
+         * Sanitise a custom-field value (unslashed) by its field type; a list of choices comes back as a plain list of text
          * @since Phenix Blocks 2.0.0
          * @return mixed
         */
         function pds_metabox_clean_value($type, $raw_value) {
-            if (is_array($raw_value)) return array_map('sanitize_text_field', $raw_value);
+            //===> Multiple Choices: a new list, without the posted keys and anything that is not a single value <===//
+            if (is_array($raw_value)) return array_values(array_map('sanitize_text_field', array_filter($raw_value, 'is_scalar')));
+            if (!is_scalar($raw_value)) return '';
             switch ($type) {
                 case "textarea":
                 case "editor":   return sanitize_textarea_field($raw_value);
@@ -309,7 +311,7 @@ if (!function_exists('pds_metabox_create')) :
          * @return void
         */
         function pds_metabox_save_field($meta_type, $object_id, $field) {
-            // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- the callers verify the group nonce and capability; values go through pds_metabox_clean_value()/pds_metabox_clean_rows(), and stay slashed because update_metadata() unslashes them
+            // phpcs:disable WordPress.Security.NonceVerification.Missing -- the callers verify the group nonce and the capability
             $field = (array) $field;
             $name  = $field["name"] ?? '';
             $type  = $field["type"] ?? 'text';
@@ -318,15 +320,17 @@ if (!function_exists('pds_metabox_create')) :
             //===> Repeater: the rows, or nothing when the form had the repeater and no rows <===//
             if ($type === "repeater") {
                 if (!isset($_POST[$name]) && !isset($_POST[$name.'_pds_rows'])) return;
-                $rows = pds_metabox_clean_rows($field["sub_fields"] ?? array(), $_POST[$name] ?? array());
-                if ($rows) update_metadata($meta_type, $object_id, $name, $rows);
+                $rows = pds_metabox_clean_rows($field["sub_fields"] ?? array(), isset($_POST[$name]) ? wp_unslash($_POST[$name]) : array()); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- pds_metabox_clean_rows() cleans each value by its field type
+                //===> Slashed again: update_metadata() unslashes what it saves <===//
+                if ($rows) update_metadata($meta_type, $object_id, $name, wp_slash($rows));
                 else delete_metadata($meta_type, $object_id, $name);
                 return;
             }
 
             //===> Other Fields <===//
             if (isset($_POST[$name])) {
-                update_metadata($meta_type, $object_id, $name, pds_metabox_clean_value($type, $_POST[$name]));
+                $value = pds_metabox_clean_value($type, wp_unslash($_POST[$name])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- pds_metabox_clean_value() cleans it by the field type
+                update_metadata($meta_type, $object_id, $name, wp_slash($value));
             } else if (pds_metabox_clears_when_empty($type)) {
                 //===> Unchecked switch or checkbox, no radio or multi-select choice: a field with a default keeps an empty value <===//
                 if (isset($field["default"]) && $field["default"] !== '') update_metadata($meta_type, $object_id, $name, '');
@@ -378,8 +382,7 @@ if (!function_exists('pds_metabox_create')) :
             $field = (array) $field;
             $type  = $field["type"] ?? 'text';
             if ($type === 'repeater') return pds_metabox_clean_rows($field["sub_fields"] ?? array(), is_array($value) ? $value : array());
-            if (is_array($value)) return array_values(array_map('sanitize_text_field', array_filter($value, 'is_scalar')));
-            return pds_metabox_clean_value($type, is_scalar($value) ? (string) $value : '');
+            return pds_metabox_clean_value($type, is_scalar($value) ? (string) $value : $value);
         }
     endif;
 
