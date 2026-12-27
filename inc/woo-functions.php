@@ -224,6 +224,12 @@ endif;
 
 //====> Cart Table Updater <====//
 if (!function_exists('pds_woocommerce_update_cart')):
+    /**
+     * The visitor's own cart total, calculated again: it takes no input and changes no saved data, so it has no nonce
+     * (cached shop pages must keep working)
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
     function pds_woocommerce_update_cart() {
         //====> Check for Cart <====//
         if (WC()->cart) {
@@ -422,9 +428,10 @@ if (!function_exists('pds_get_product_callback')) :
             wp_send_json_error('No product ID');
         }
 
-        //===> Get the Product: published products only, so drafts and private posts are never rendered <===//
+        //===> Get the Product: published products a visitor can see, so drafts, private, password-protected and hidden ones are never rendered <===//
         $product = get_post($product_id);
-        if (!$product || $product->post_type !== 'product' || !is_post_publicly_viewable($product)) { wp_send_json_error('Invalid product ID'); }
+        $details = $product && $product->post_type === 'product' ? wc_get_product($product) : null;
+        if (!$details || !is_post_publicly_viewable($product) || post_password_required($product) || $details->get_catalog_visibility() === 'hidden') { wp_send_json_error('Invalid product ID'); }
 
         //====> Load the Template Part with Product Data <===//
         ob_start(); get_template_part('template-parts/woo/quick-view', null, $product);
