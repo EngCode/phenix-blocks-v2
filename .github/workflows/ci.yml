@@ -79,6 +79,8 @@ jobs:
           node-version: 24  # WordPress Playground needs Node 24.18+
           cache: npm
       - run: npm ci
+      - name: PHP checks on new and existing sites (Playground)
+        run: npm run test:php
       - name: Start WordPress with the plugin (Playground)
         run: |
           npm run test:server > playground.log 2>&1 &
