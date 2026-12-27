@@ -5,6 +5,20 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] — Unreleased
+
+### Changed
+- **A new site keeps the output of WordPress, the theme and other plugins as it is.** Header Optimizer, Contact Form 7, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name and Post Title as Missing Image Alt are off until you turn them on, and all image sizes are generated. A site that already ran Phenix Blocks keeps everything it had, also the switches it never saved.
+- **New switch: Excerpts, Archive Titles and Widgets Clean-up** (`pds_output_cleaner`) for what ran on every site without one: the excerpt length and its `...`, archive titles without "Category:", the Recent Comments widget style, the CDN attributes on assets of the theme and other plugins, and the Comments and Updates shortcuts in the admin menu. On for existing sites, off for new ones.
+
+### Fixed
+- **Posts Query and the URL**: `?post_type=` and taxonomy parameters only reach public post types and taxonomies, in the blocks built in the editor and in the older ones.
+- **Custom fields**: a list value is saved as a clean list, and backslashes and quotes are kept in normal, repeater and private fields.
+- **Import**: a posts file is cleaned as soon as it is read, and only the fields an export holds are kept. Block markup and custom fields come back unchanged.
+- **Settings**: every setting is registered with its type and its own cleaning. The font list and the loading screen skip damaged rows instead of printing a PHP warning.
+- **Quick view** no longer opens products with a password or hidden from the catalog.
+- **readme.txt**: links that moved or stopped working.
+
 ## [2.0.0] — 2026-12-24
 
 The first release of version 2, from its own repository. It holds everything the 1.7 to 1.9 releases brought, a cleaner code base with one name for every function and option, and WordPress's own styles left alone on new sites. Saved pages and settings from 1.9.x stay as they are.
