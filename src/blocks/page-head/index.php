@@ -68,7 +68,7 @@ function pds_page_head_render($block_attributes, $content) {
     <h1 class="color-inherit">
         <?php
             if (is_archive() || is_category()) {
-                echo wp_kses_post(get_the_archive_title());
+                echo wp_kses_post(PDS_Optimizer::archive_title());
             }
             //===> Get Single Title <===//
             elseif (is_single() || is_page()) {

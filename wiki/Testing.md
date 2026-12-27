@@ -56,6 +56,8 @@ It does not click through the controls in the sidebar, and it does not check how
 
 ## Renderer golden tests
 
+`npm run test:php` runs PHP checks on fresh WordPress Playground sites (no server needed, under a minute): a new site and an existing site (what the optimizer changes, the stored switches), Posts Query URL parameters, custom field saving (lists, repeaters, private fields, backslashes), an import/export round trip and the settings cleaning. `-- --old <folder of an older version>` adds an update from that version, `-- --only new` runs one site, `-- --plugin <folder>` checks another build. Scripts: `scripts/tests/php-checks.mjs` and `php-checks.php`; any PHP warning fails a run.
+
 `npm run test:renderer` runs the JavaScript `OptionsRenderer` in Node (no WordPress, no browser, under a second) and compares its output with stored results. CI runs it in the **Build and checks** job.
 
 - `tests/renderer/cases.json` holds every distinct attribute set of the saved-block fixtures (block.json defaults included) and the classes, container classes, `data-*` attributes and inline styles that `save()` gets for it today. Any change in output fails. When the change is intended, run `npm run test:renderer -- --update` and read the diff of `cases.json` before committing: each changed case is a change in saved markup, which may need a deprecation.

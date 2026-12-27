@@ -92,7 +92,7 @@ if (!function_exists('pds_page_title')) :
      * @return string
     */
     function pds_page_title() {
-        if (is_archive() || is_category()) $title = wp_kses_post(get_the_archive_title());
+        if (is_archive() || is_category()) $title = wp_kses_post(PDS_Optimizer::archive_title());
         elseif (is_singular()) $title = wp_kses_post(get_the_title(get_queried_object_id()));
         else $title = esc_html(wp_get_document_title());
         return (string) apply_filters('pds_page_title', $title);

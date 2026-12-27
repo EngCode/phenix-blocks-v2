@@ -10,7 +10,7 @@
     //=====> Phenix Blocks Admin <=====//
     if (!function_exists('pds_admin_menu')) :
         /**
-         * Add the Design System, Data Manager and Optimization admin pages, and move Comments and Core Updates in the admin menu
+         * Add the Design System, Data Manager and Optimization admin pages; with pds_output_cleaner on, also copy Comments and Core Updates in the admin menu
          * @since Phenix Blocks 1.0
          * @return void
         */
@@ -45,7 +45,9 @@
                 'pds_optimization_page'
             );
 
-            
+            //===> Changes to Other Menus: only with the output switch on, so a new site keeps its menus as they are <===//
+            if (!PDS_Optimizer::is_on('pds_output_cleaner')) return;
+
             //===> Remove Menu Items <===//
             // $removable = ['edit-comments.php'];
             // foreach ($removable as $item) { remove_menu_page($item); }
@@ -84,10 +86,11 @@
     /**===> Options List { properties by order }
      *** option_name,
      *** option_page,
-     *** show_in_rest
+     *** show_in_rest,
+     *** type (register_setting)
     <===*/
     /**
-     * The plugin options: array(name, settings group, readable/writable through the /options endpoint)
+     * The plugin options: array(name, settings group, readable/writable through the /options endpoint, value type)
      * @since Phenix Blocks 1.0
      * @return array
     */
@@ -95,54 +98,55 @@
         //===> .... <===//
         $pds_options = array(
             //===> Data Collection <===//
-            array('pds_types', 'pds-data-collection', true),
-            array('pds_metabox', 'pds-data-collection', true),
-            array('pds_taxonomies', 'pds-data-collection', true),
-            array('pds_menu_locations', 'pds-data-collection', true),
+            array('pds_types', 'pds-data-collection', true, 'array'),
+            array('pds_metabox', 'pds-data-collection', true, 'array'),
+            array('pds_taxonomies', 'pds-data-collection', true, 'array'),
+            array('pds_menu_locations', 'pds-data-collection', true, 'array'),
             //===> Old Data Manager patterns: no screen since PB-315; kept so imports of older data are copied to editor patterns <===//
-            array('pds_block_patterns', 'pds-data-collection', true),
-            array('pds_users_roles', 'pds-data-collection', true),
-            array('pds_theme_parts', 'pds-data-collection', true),
-            array('pds_countries_list', 'pds-data-collection', true),
-            array('pds_theme_templates', 'pds-data-collection', true),
-            array('pds_templates_meta', 'pds-data-collection', true),
-            array('pds_parts_meta', 'pds-data-collection', true),
-            array('pds_custom_pallete', 'pds-data-collection', true),
+            array('pds_block_patterns', 'pds-data-collection', true, 'array'),
+            array('pds_users_roles', 'pds-data-collection', true, 'array'),
+            array('pds_theme_parts', 'pds-data-collection', true, 'array'),
+            array('pds_countries_list', 'pds-data-collection', true, 'array'),
+            array('pds_theme_templates', 'pds-data-collection', true, 'string'),
+            array('pds_templates_meta', 'pds-data-collection', true, 'array'),
+            array('pds_parts_meta', 'pds-data-collection', true, 'array'),
+            array('pds_custom_pallete', 'pds-data-collection', true, 'string'),
     
             //===> General Settings <===//
-            array('pds_gfonts', 'pds-admin', true),
-            array('pds_template_parts', 'pds-general', true),
-            array('pds_fonts', 'pds-admin', true),
-            array('pds_custom_fonts', 'pds-admin', true, array('type' => 'array', 'default' => array())),
-            array('pds_icon_font', 'pds-admin', true),
-            array('pds_icon_font_key', 'pds-admin', true),
-            array('pds_gfonts_api_key', 'pds-admin', true),
-            array('pds_reset', 'pds-data-collection', true),
+            array('pds_gfonts', 'pds-admin', true, 'string'),
+            array('pds_template_parts', 'pds-general', true, 'string'),
+            array('pds_fonts', 'pds-admin', true, 'array'),
+            array('pds_custom_fonts', 'pds-admin', true, 'array'),
+            array('pds_icon_font', 'pds-admin', true, 'string'),
+            array('pds_icon_font_key', 'pds-admin', true, 'string'),
+            array('pds_gfonts_api_key', 'pds-admin', true, 'string'),
+            array('pds_reset', 'pds-data-collection', true, 'string'),
 
             //===> Loading Screen (Design System page) <===//
-            array('pds_loading', 'pds-admin', true),
-            array('pds_loading_enable', 'pds-admin', true),
+            array('pds_loading', 'pds-admin', true, 'array'),
+            array('pds_loading_enable', 'pds-admin', true, 'string'),
     
             //===> Optimization (Optimization page, its own form: a save on one page leaves the other page's options alone) <===//
-            array('pds_head_cleaner', 'pds-optimization', true),
-            array('pds_wpc7_cleaner', 'pds-optimization', true),
-            array('pds_newsletter_css', 'pds-optimization', true),
-            array('pds_jquery_remove', 'pds-optimization', true),
-            array('pds_blocks_optimizer', 'pds-optimization', true),
-            array('pds_remove_layout_support', 'pds-optimization', true),
-            array('pds_full_width_sections', 'pds-optimization', true),
-            array('pds_excerpt_length', 'pds-optimization', true),
-            array('pds_woo_css', 'pds-optimization', true),
-            array('pds_woo_js', 'pds-optimization', true),
-            array('pds_woo_status', 'pds-optimization', true),
-            array('pds_enable_thumbnails_sizes', 'pds-optimization', true),
-            array('pds_image_sizes', 'pds-optimization', true),
-            array('pds_keep_original_images', 'pds-optimization', true),
-            array('pds_remove_adminbar_spacing', 'pds-optimization', true),
-            array('pds_image_metadata', 'pds-optimization', true),
-            array('pds_remove_menu_ids', 'pds-optimization', true),
-            array('pds_missing_image_alt', 'pds-optimization', true),
-            array('pds_update_prerelease', 'pds-optimization', true),
+            array('pds_head_cleaner', 'pds-optimization', true, 'string'),
+            array('pds_output_cleaner', 'pds-optimization', true, 'string'),
+            array('pds_wpc7_cleaner', 'pds-optimization', true, 'string'),
+            array('pds_newsletter_css', 'pds-optimization', true, 'string'),
+            array('pds_jquery_remove', 'pds-optimization', true, 'string'),
+            array('pds_blocks_optimizer', 'pds-optimization', true, 'string'),
+            array('pds_remove_layout_support', 'pds-optimization', true, 'string'),
+            array('pds_full_width_sections', 'pds-optimization', true, 'string'),
+            array('pds_excerpt_length', 'pds-optimization', true, 'integer'),
+            array('pds_woo_css', 'pds-optimization', true, 'string'),
+            array('pds_woo_js', 'pds-optimization', true, 'string'),
+            array('pds_woo_status', 'pds-optimization', true, 'string'),
+            array('pds_enable_thumbnails_sizes', 'pds-optimization', true, 'string'),
+            array('pds_image_sizes', 'pds-optimization', true, 'array'),
+            array('pds_keep_original_images', 'pds-optimization', true, 'string'),
+            array('pds_remove_adminbar_spacing', 'pds-optimization', true, 'string'),
+            array('pds_image_metadata', 'pds-optimization', true, 'string'),
+            array('pds_remove_menu_ids', 'pds-optimization', true, 'string'),
+            array('pds_missing_image_alt', 'pds-optimization', true, 'string'),
+            array('pds_update_prerelease', 'pds-optimization', true, 'string'),
         );
 
         //===> Return Options <===//
@@ -166,10 +170,7 @@
         //===> Register Options <===//
         foreach ($pds_options_list as $option) {
             //===> Register the Option: every value is cleaned before it is saved (inc/pds-options.php) <===//
-            $option_name = $option[0];
-            register_setting($option[1], $option_name, array_merge($option[3] ?? array(), array(
-                'sanitize_callback' => function ($value) use ($option_name) { return pds_sanitize_option_value($option_name, $value); },
-            )));
+            register_setting($option[1], $option[0], array('type' => $option[3], 'sanitize_callback' => 'pds_sanitize_setting'));
         }
     }
 

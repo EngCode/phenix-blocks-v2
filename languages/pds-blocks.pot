@@ -490,6 +490,10 @@ msgid "Header Optimizer"
 msgstr ""
 
 #: admin/panels/optimization.php
+msgid "Excerpts, Archive Titles and Widgets Clean-up"
+msgstr ""
+
+#: admin/panels/optimization.php
 msgid "GB Blocks Optimizer"
 msgstr ""
 
@@ -571,6 +575,10 @@ msgstr ""
 
 #: admin/panels/optimization.php
 msgid "Post Excerpt Length"
+msgstr ""
+
+#: admin/panels/optimization.php
+msgid "The number of words, used while Excerpts, Archive Titles and Widgets Clean-up is on. When it is off, WordPress and the theme decide."
 msgstr ""
 
 #: admin/panels/post-types.php

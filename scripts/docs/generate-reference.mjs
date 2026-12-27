@@ -115,7 +115,7 @@ writeGenerated('blocks/index.md', 'Blocks', [
 //====> Options <====//
 const adminPhp = read('admin/pds-admin.php');
 const listBody = adminPhp.slice(adminPhp.indexOf('function pds_get_options_list'), adminPhp.indexOf('return $pds_options;'));
-const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
+const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?(?:,\s*'[a-z]+')?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
 const defaults = JSON.parse(read('assets/json/pds-defaults.json'));
 const screens = { 'pds-admin': 'Design System', 'pds-data-collection': 'Data Manager', 'pds-optimization': 'Optimization', 'pds-general': '—' };
 writeGenerated('developer/options.md', 'Options', [

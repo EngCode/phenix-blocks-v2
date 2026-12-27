@@ -158,6 +158,36 @@ if (!function_exists('pds_clean_value')) :
     }
 endif;
 
+//====> On/Off Options <====//
+if (!function_exists('pds_switch_options')) :
+    /**
+     * The options that are a switch: saved as "on", or empty for off
+     * @since Phenix Blocks 2.0.1
+     * @return array
+    */
+    function pds_switch_options() {
+        return array(
+            'pds_gfonts', 'pds_loading_enable', 'pds_head_cleaner', 'pds_output_cleaner', 'pds_wpc7_cleaner', 'pds_newsletter_css',
+            'pds_jquery_remove', 'pds_blocks_optimizer', 'pds_remove_layout_support', 'pds_full_width_sections', 'pds_woo_css',
+            'pds_woo_js', 'pds_woo_status', 'pds_enable_thumbnails_sizes', 'pds_keep_original_images', 'pds_remove_adminbar_spacing',
+            'pds_image_metadata', 'pds_remove_menu_ids', 'pds_missing_image_alt', 'pds_update_prerelease',
+        );
+    }
+endif;
+
+//====> Clean a Setting from a Settings Form <====//
+if (!function_exists('pds_sanitize_setting')) :
+    /**
+     * The sanitize_callback of every register_setting(): the option being saved is the one its sanitize_option_{name} filter
+     * runs for, and pds_sanitize_option_value() cleans the value for that option
+     * @since Phenix Blocks 2.0.1
+     * @return mixed
+    */
+    function pds_sanitize_setting($value) {
+        return pds_sanitize_option_value(preg_replace('/^sanitize_option_/', '', (string) current_filter()), $value);
+    }
+endif;
+
 if (!function_exists('pds_sanitize_option_value')) :
     /**
      * Clean the value of a plugin option before it is saved: the settings forms (register_setting) and the /options endpoint use it
@@ -165,6 +195,9 @@ if (!function_exists('pds_sanitize_option_value')) :
      * @return mixed
     */
     function pds_sanitize_option_value($option, $value) {
+        //===> Switches: "on" or empty; never saved (an export has false) stays that way <===//
+        if (in_array($option, pds_switch_options(), true)) return $value === 'on' || $value === true ? 'on' : ($value === false ? false : '');
+
         switch ($option) {
             case 'pds_custom_fonts':
                 return pds_sanitize_custom_fonts($value);
@@ -173,9 +206,14 @@ if (!function_exists('pds_sanitize_option_value')) :
             case 'pds_excerpt_length':
                 return $value === null || $value === '' ? '' : absint($value);
 
-            //===> A font file name <===//
+            //===> A font file name, and the name of an option to reset (or "off") <===//
             case 'pds_icon_font':
+            case 'pds_reset':
                 return is_string($value) ? sanitize_key($value) : '';
+
+            //===> A Google API key: letters, numbers, hyphens and underscores <===//
+            case 'pds_gfonts_api_key':
+                return is_scalar($value) ? (string) preg_replace('/[^A-Za-z0-9_-]/', '', (string) $value) : '';
 
             //===> Font names are printed in the font CSS <===//
             case 'pds_fonts':
@@ -187,8 +225,8 @@ if (!function_exists('pds_sanitize_option_value')) :
             case 'pds_loading':
                 $value = (array) $value;
                 $clean = pds_clean_value($value);
-                if (isset($value['code'])) $clean['code'] = trim(wp_kses_post((string) $value['code']));
-                if (isset($value['image'])) $clean['image'] = esc_url_raw((string) $value['image']);
+                if (isset($value['code'])) $clean['code'] = trim(wp_kses_post(is_scalar($value['code']) ? (string) $value['code'] : ''));
+                if (isset($value['image'])) $clean['image'] = is_scalar($value['image']) ? esc_url_raw((string) $value['image']) : '';
                 return $clean;
 
             //===> Old Data Manager patterns: block markup, filtered unless the user may post any HTML <===//

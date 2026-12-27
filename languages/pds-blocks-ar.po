@@ -492,6 +492,10 @@ msgid "Header Optimizer"
 msgstr "Header Optimizer"
 
 #: admin/panels/optimization.php
+msgid "Excerpts, Archive Titles and Widgets Clean-up"
+msgstr "تنظيف المقتطفات وعناوين الأرشيف والودجات"
+
+#: admin/panels/optimization.php
 msgid "GB Blocks Optimizer"
 msgstr "GB Blocks Optimizer"
 
@@ -574,6 +578,10 @@ msgstr "Other Options"
 #: admin/panels/optimization.php
 msgid "Post Excerpt Length"
 msgstr "Post Excerpt Length"
+
+#: admin/panels/optimization.php
+msgid "The number of words, used while Excerpts, Archive Titles and Widgets Clean-up is on. When it is off, WordPress and the theme decide."
+msgstr "عدد الكلمات، ويعمل عند تفعيل «تنظيف المقتطفات وعناوين الأرشيف والودجات». عند إيقافه يحدد ووردبريس والقالب الطول."
 
 #: admin/panels/post-types.php
 msgid "Post types registered by Phenix Blocks. Turn one off to stop registering it; its posts stay in the database."

@@ -8,28 +8,28 @@
 |---|---|---|
 | `head_optimizer` | front end | `pds_head_cleaner`: RSD/WLW links, comments feed, emoji, oEmbed discovery, `wp-embed`, duotone SVG |
 | `scripts_optimizer` | front end | `pds_jquery_remove` (skipped while WooCommerce is active): jQuery and jQuery Migrate. `pds_wpc7_cleaner`: the CF7 script |
-| `styles_optimizer` | front end | `pds_newsletter_css`, `pds_wpc7_cleaner`; also always dequeues `wp-reset-editor-styles` |
-| `comments_optimizer` | front end | **always**: the Recent Comments widget CSS |
-| `adminbar_optimizer` | front end | `pds_remove_adminbar_spacing` (on by default): the admin-bar bump CSS |
+| `styles_optimizer` | front end | `pds_newsletter_css`, `pds_wpc7_cleaner`; `pds_output_cleaner` dequeues `wp-reset-editor-styles` |
+| `comments_optimizer` | front end | `pds_output_cleaner`: the Recent Comments widget CSS |
+| `adminbar_optimizer` | front end | `pds_remove_adminbar_spacing`: the admin-bar bump CSS |
 | `cf7_optimizer` | front end | `pds_wpc7_cleaner`, and only when `WPCF7_VERSION` is defined (checked on `plugins_loaded`): unwraps fields, no autop, no enum validation for selects/checkboxes |
-| `navigation_optimizer` | front end | `pds_remove_menu_ids` (on by default): strips `id` attributes from menus and menu items |
+| `navigation_optimizer` | front end | `pds_remove_menu_ids`: strips `id` attributes from menus and menu items |
 | `gutenberg_optimizer` | front end (hooked on `wp_enqueue_scripts`) | `pds_blocks_optimizer`: core block library and block styles |
 | `layout_optimizer` | everywhere | `pds_remove_layout_support` (off on new sites; on where it was never stored and the site ran Phenix before): removes the core layout and elements `render_block` filters on `after_setup_theme`, unless the theme declares `add_theme_support('pds-core-layout')` (Phenix Starter does) |
 | `full_width_sections` | front end (hooked on `wp_enqueue_scripts`) | `pds_full_width_sections` (stored `on` for new sites only): a small rule after `phenix-utils` that keeps a Container placed directly in a constrained layout full width. Not in themes with `disable-layout-styles` or `pds-core-layout` |
-| `image_metadata_optimizer` | everywhere | `pds_image_metadata` (on by default): on upload, cleans the image title and copies it to alt, caption and description |
+| `image_metadata_optimizer` | everywhere | `pds_image_metadata`: on upload, cleans the image title and copies it to alt, caption and description |
 | `thumbnail_optimizer` | everywhere | `pds_image_sizes`, `pds_enable_thumbnails_sizes`, `pds_keep_original_images`, and the v1 size repair (below) |
-| `cdn_optimizer` | everywhere | **always**: `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs |
-| `image_alt_optimizer` | everywhere | `pds_missing_image_alt` (on by default): images in `the_content` without `alt` get the post title |
-| `archive_optimizer` | everywhere | **always**: `get_the_archive_title_prefix` returns `''` on category, tag, taxonomy and post type archives |
-| `excerpt_optimizer` | everywhere | `pds_excerpt_length` (default 175); no `wpautop` on excerpts; `...` as the "more" text |
+| `cdn_optimizer` | everywhere | `crossorigin` / `referrerpolicy` on assets from `cdn.`, `fonts.` and Cloudflare URLs: always on the plugin's own handles (`pds-`), on the others with `pds_output_cleaner` |
+| `image_alt_optimizer` | everywhere | `pds_missing_image_alt`: images in `the_content` without `alt` get the post title |
+| `archive_optimizer` | everywhere | `pds_output_cleaner`: `get_the_archive_title_prefix` returns `''` on category, tag, taxonomy and post type archives |
+| `excerpt_optimizer` | everywhere | `pds_output_cleaner`: `pds_excerpt_length` (default 175); no `wpautop` on excerpts; `...` as the "more" text |
 | `svg_optimizer` | everywhere | **always**: SVG uploads through `PDS_SVG_Sanitizer` (see [Security](Security)) |
 
-"On by default" switches use `PDS_Optimizer::is_on()` (`get_option($name, 'on') === 'on'`); an unchecked switch saves `''`. Give a new switch a new option name: options that were registered but missing from the form were saved as `''` on every save, so an old name would start out off (this is why `adminbar_css`, `comments_css` and `pds_seo_image_alt` were dropped rather than reused). Archive titles still have no switch, and defaults are unchanged (PB-197). The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
+**A new site changes nothing of WordPress, the theme or other plugins** until the owner turns a switch on; a site that ran Phenix before keeps what it had (2.0.1). `PDS_Optimizer::is_on()` reads the switches: a stored value wins, and a switch that was never stored is on only when `pds_site_ran_before()` is true. An unchecked switch saves `''`. The old values for existing sites are in `assets/json/pds-defaults-existing.json` (see [Admin and Data](Admin-and-Data)). The plugin's own blocks take archive titles without the prefix from `PDS_Optimizer::archive_title()`, whatever the switch says. A new clean-up needs a switch that is off for new sites. Give a new switch a new option name: options that were registered but missing from the form were saved as `''` on every save, so an old name would start out off (this is why `adminbar_css`, `comments_css` and `pds_seo_image_alt` were dropped rather than reused). The user-facing description is on the docs site: **Editor & admin → Optimization Settings**.
 
 ### Image sizes
 
 - **`allowed_image_sizes()`** returns the sizes to generate. That is the saved `pds_image_sizes` list. Until the list is saved, it is `medium`, `large` and the theme and plugin sizes, without core's `1536x1536` and `2048x2048`.
-- **`filter_image_sizes()`** limits `intermediate_image_sizes_advanced` to that list, unless **Generate all image sizes** is on.
+- **`filter_image_sizes()`** limits `intermediate_image_sizes_advanced` to that list, unless **Generate all image sizes** is on, which it is for new sites.
 - **`pds_keep_original_images`** turns `big_image_size_threshold` off.
 - **Core sizes of old sites.** 1.x before 1.7.0 set the four core sizes to 0. `pds_options_migrate()` (`inc/pds-options.php`) restores them (150, 300, 768, 1024) and adds `pds_keep_original_images = on`, once, when a site updates from 1.9.0 or older with all four at 0.
 

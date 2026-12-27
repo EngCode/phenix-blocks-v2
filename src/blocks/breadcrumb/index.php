@@ -27,7 +27,7 @@ if (!function_exists('pds_breadcrumb_items')) :
                 $type = get_post_type_object(get_post_type());
                 if ($type) $items[] = array('label' => esc_html($type->labels->name), 'url' => (string) get_post_type_archive_link(get_post_type()), 'link' => true);
             } else {
-                $items[] = array('label' => wp_kses_post(get_the_archive_title()), 'url' => '');
+                $items[] = array('label' => wp_kses_post(PDS_Optimizer::archive_title()), 'url' => '');
             }
         }
 

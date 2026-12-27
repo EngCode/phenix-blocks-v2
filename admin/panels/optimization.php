@@ -15,6 +15,12 @@
                 array(
                     "name"  => 'pds_head_cleaner',
                     "title" => __('Header Optimizer', 'pds-blocks'),
+                    "value" => get_option('pds_head_cleaner') === 'on',
+                ),
+                array(
+                    "name"  => 'pds_output_cleaner',
+                    "title" => __('Excerpts, Archive Titles and Widgets Clean-up', 'pds-blocks'),
+                    "value" => PDS_Optimizer::is_on('pds_output_cleaner'),
                 ),
                 array(
                     "name"  => 'pds_blocks_optimizer',
@@ -65,6 +71,7 @@
                 array(
                     "name"  => 'pds_wpc7_cleaner',
                     "title" => __('Contact Form 7', 'pds-blocks'),
+                    "value" => get_option('pds_wpc7_cleaner') === 'on',
                 ),
                 array(
                     "name"  => 'pds_newsletter_css',
@@ -110,6 +117,7 @@
         <h3 class="fs-16 mb-10 mt-30"><?php echo esc_html__("Other Options", "pds-blocks");?></h3>
         <label class="flexbox mb-10 weight-medium fs-14" for="pds_excerpt_length"><?php echo esc_html__("Post Excerpt Length", "pds-blocks"); ?></label>
         <input id="pds_excerpt_length" type="number" class="form-control radius-sm fs-13 w-max-200" name="pds_excerpt_length" value="<?php echo get_option("pds_excerpt_length") ? esc_attr(get_option("pds_excerpt_length")) : 175; ?>" />
+        <p class="fs-12 color-gray mt-5"><?php echo esc_html__("The number of words, used while Excerpts, Archive Titles and Widgets Clean-up is on. When it is off, WordPress and the theme decide.", "pds-blocks"); ?></p>
     </div>
     <!-- // Column -->
 </div>

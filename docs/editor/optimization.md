@@ -11,7 +11,7 @@ These settings are on the **Design System → Optimization** page (the loading s
 ## Core optimization
 
 ::: tip New and existing sites
-Remove jQuery, GB Blocks Optimizer and Remove Core Layout Styles are off on a new site and Full-Width Phenix Sections is on. A site that already ran Phenix Blocks keeps the three removals it had, and Full-Width Phenix Sections off. Your saved choices are never changed.
+On a new site every switch that changes the output of WordPress, the theme or other plugins is off, and all image sizes are generated. Full-Width Phenix Sections is on: it only touches Phenix blocks. A site that already ran Phenix Blocks keeps everything as it was, also the switches it never saved. Your saved choices are never changed.
 :::
 
 ### Remove jQuery
@@ -20,7 +20,7 @@ Remove jQuery, GB Blocks Optimizer and Remove Core Layout Styles are off on a ne
 Turn it off if a plugin or the theme needs jQuery on the front end, for example a slider or a form plugin. Its scripts would fail with `jQuery is not defined`.
 
 ### Header Optimizer
-`pds_head_cleaner`, on by default. Removes from the page `<head>`:
+`pds_head_cleaner`, off on new sites. Removes from the page `<head>`:
 - the RSD and Windows Live Writer links
 - the comments feed link
 - the emoji script, and emoji conversion in feeds and e-mails
@@ -49,21 +49,29 @@ Phenix themes don't need this switch: they turn the layout styles off with WordP
 It adds nothing in themes that declare `disable-layout-styles` or `pds-core-layout`. Turn it off if you want the theme to limit the width of Containers too.
 
 ### Remove Admin Bar Top Spacing
-`pds_remove_adminbar_spacing`, on by default. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.
+`pds_remove_adminbar_spacing`, off on new sites. Removes the CSS WordPress adds to push the page down for the admin bar (`html { margin-top: 32px }`); the theme handles that space. Turn it off if the admin bar covers your header.
 
 ### Remove Menu IDs
-`pds_remove_menu_ids`, on by default. Removes the `id` attributes from menus and menu items, so a menu shown twice on a page (header and footer, desktop and mobile) doesn't repeat IDs, and the markup stays smaller. Turn it off if your CSS or scripts target menu item IDs (`#menu-item-42`); the `menu-item-42` classes stay either way.
+`pds_remove_menu_ids`, off on new sites. Removes the `id` attributes from menus and menu items, so a menu shown twice on a page (header and footer, desktop and mobile) doesn't repeat IDs, and the markup stays smaller. Turn it off if your CSS or scripts target menu item IDs (`#menu-item-42`); the `menu-item-42` classes stay either way.
 
 ### Image Title, Alt and Caption from File Name
-`pds_image_metadata`, on by default. When an image is uploaded, its title is cleaned up ("my-photo_2" → "My Photo 2") and copied to its alt text, caption and description. Turn it off to keep WordPress's defaults (the file name as title, empty alt and caption).
+`pds_image_metadata`, off on new sites. When an image is uploaded, its title is cleaned up ("my-photo_2" → "My Photo 2") and copied to its alt text, caption and description. Turn it off to keep WordPress's defaults (the file name as title, empty alt and caption).
 
 ### Post Title as Missing Image Alt
-`pds_missing_image_alt`, on by default. Images in post content that have no `alt` attribute get the post title as their alt text. Turn it off if you write your own alt text and prefer images without it to stay empty.
+`pds_missing_image_alt`, off on new sites. Images in post content that have no `alt` attribute get the post title as their alt text. Turn it off if you write your own alt text and prefer images without it to stay empty.
+
+### Excerpts, Archive Titles and Widgets Clean-up
+`pds_output_cleaner`, off on new sites. Up to 2.0.0 these ran on every site without a switch:
+- **Excerpts**: automatic excerpts have the length set in **Post Excerpt Length**, end with `...` and are not wrapped in `<p>`.
+- **Archive titles**: category, tag, taxonomy and post type archive titles lose the "Category:" / "Archives:" prefix; date and author archives keep theirs. The Phenix Page Head, Breadcrumb and dynamic values show the title without the prefix either way.
+- **Recent Comments widget**: its inline CSS is removed.
+- **External assets**: stylesheets and scripts of the theme and other plugins loaded from CDN or font hosts get `crossorigin` and `referrerpolicy` attributes.
+- **Admin menu**: shortcuts to Comments and Updates are added to other menus.
 
 ## Plugins optimization
 
 ### Contact Form 7
-`pds_wpc7_cleaner`, on by default. When Contact Form 7 is active, on the front end:
+`pds_wpc7_cleaner`, off on new sites. When Contact Form 7 is active, on the front end:
 - removes Contact Form 7's own script and stylesheet
 - removes the `<span class="wpcf7-form-control-wrap">` around each field
 - stops CF7 adding `<p>` and `<br>` tags
@@ -110,14 +118,14 @@ See [Page Loader](/design-system/helpers/page-loader).
 
 ## Other options
 
-**Post Excerpt Length** (`pds_excerpt_length`, default 175) is the number of words in automatic excerpts. Excerpts end with `...` and are not wrapped in `<p>`.
+**Post Excerpt Length** (`pds_excerpt_length`, default 175) is the number of words in automatic excerpts. It works while **Excerpts, Archive Titles and Widgets Clean-up** is on.
 
 ## Image sizes
 
 - **Sizes list** (`pds_image_sizes`): only the checked sizes are generated when an image is uploaded, so unused copies don't fill the disk.
   - Until the list is first saved, it holds `medium`, `large` and the sizes added by the theme or plugins.
   - Images uploaded earlier keep the files they already have.
-- **Generate all image sizes** (`pds_enable_thumbnails_sizes`) ignores the list and lets WordPress generate every size.
+- **Generate all image sizes** (`pds_enable_thumbnails_sizes`) ignores the list and lets WordPress generate every size. It is on for new sites.
 - **Keep large originals as uploaded** (`pds_keep_original_images`) turns off WordPress's big-image threshold, so no `-scaled` copy is made.
   - v1 always behaved this way, so it is on for sites that come from v1.
 
@@ -128,6 +136,4 @@ v1 set the four core sizes (thumbnail, medium, medium_large, large) to 0. v2 res
 These run whatever the settings:
 
 - **Uploads**: SVG uploads are allowed for administrators only, and each file is sanitised.
-- **Comments widget**: the inline CSS of the Recent Comments widget is removed.
-- **Archives**: category, tag, taxonomy and post type archive titles have no "Category:" / "Archives:" prefix (the `get_the_archive_title_prefix` filter); date and author archives keep theirs.
-- **External assets**: stylesheets and scripts loaded from CDN or font hosts get `crossorigin` and `referrerpolicy` attributes.
+- **Phenix assets**: the plugin's own files loaded from a CDN or font host get `crossorigin` and `referrerpolicy` attributes.

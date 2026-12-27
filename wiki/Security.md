@@ -35,6 +35,7 @@ GitHub package only: the WordPress.org package is built without this block.
 | `GET /wp-json/pds-blocks/v2/options` | `edit_posts` (the Google Fonts key needs `manage_options`) | the REST cookie nonce |
 | `POST/PUT/PATCH /wp-json/pds-blocks/v2/options` | `manage_options`; only the API options in `pds_get_options_list()` are saved, cleaned by `pds_sanitize_option_value()` | `X-WP-Nonce` checked in `write_prem` |
 | Settings forms (`options.php`) | `manage_options` (the menu pages) | `settings_fields()` |
+| AJAX `pds_get_product` (quick view) | public: published, visible products without a password only | none: it reads public data |
 | AJAX `pds_import_posts` | `import`, and the post type's `create_posts` and `publish_posts` for each post; custom fields need `edit_post_meta` on the field (protected ones `manage_options`); content is filtered without `unfiltered_html`; serialized objects are never rebuilt | `_ajax_nonce` (`wp_rest`) |
 | AJAX `pds_posts_exporter` | `export` | the same |
 | AJAX `pds_posts_remover` | `manage_options`; post type validated; trash unless permanent | the same |
@@ -71,6 +72,9 @@ GitHub package only: the WordPress.org package is built without this block.
 ## Other rules
 
 - **Inputs.** Sanitise every `$_GET` and `$_POST` value: `sanitize_text_field()`, `sanitize_key()`, `absint()`, `wp_unslash()` …
+- **Posts Query and the URL.** `?post_type=` and taxonomy parameters reach a query only through `pds_query_url_post_type()` and `pds_query_url_taxonomies()` (`src/blocks/query/index.php`), which keep public types and taxonomies. Don't read them from `$_GET` elsewhere.
+- **Custom field values** go through `pds_metabox_clean_value()`, unslashed first and slashed again for `update_metadata()`.
+- **Imported JSON** is cleaned by `pds_import_clean_posts()` right after it is decoded: only the expected keys are kept.
 - **Database.** Use WordPress APIs, and `$wpdb->prepare()` if SQL is unavoidable.
 - **Writing posts and meta.** Pass content through `wp_slash()` before `wp_insert_post()` and `update_post_meta()`, or backslashes are lost (PB-211).
 - **No external calls with user data.** The updater sends only a generic User-Agent.

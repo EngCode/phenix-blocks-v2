@@ -104,22 +104,32 @@ if (!class_exists('PDS_Optimizer')) :
                 if (get_option('pds_wpc7_cleaner') === "on") {
                     wp_deregister_style('contact-form-7');
                 }
-                wp_dequeue_style('wp-reset-editor-styles');
-                wp_dequeue_style('wp-reset-editor-styles-rtl');
+                if (self::is_on('pds_output_cleaner')) {
+                    wp_dequeue_style('wp-reset-editor-styles');
+                    wp_dequeue_style('wp-reset-editor-styles-rtl');
+                }
             }, 999);
         }
 
-        //=====> Switches that are on unless the site turned them off (keeps the v1 behaviour by default) <=====//
-        //===> Use a new option name for a new switch: options registered earlier but missing from the form were saved as '' <===//
+        /**
+         * Whether a switch is on. A new site starts with every switch that changes the output of WordPress, the theme or other
+         * plugins off (pds-defaults.json). A site that already ran Phenix Blocks keeps the ones it never stored on:
+         * pds_options_keep_defaults() stores them on the first load of a new version, before this file reads them.
+         * Use a new option name for a new switch: options registered earlier but missing from the form were saved as ''.
+         * @since Phenix Blocks 2.0.0 (off on new sites since 2.0.1)
+         * @return bool
+        */
         public static function is_on($option) {
-            return get_option($option, 'on') === 'on';
+            return get_option($option, pds_site_ran_before() ? 'on' : '') === 'on';
         }
 
-        //=====> Comments CSS Optimizer (always on: the inline Recent Comments widget style) <=====//
+        //=====> Comments CSS Optimizer: the inline Recent Comments widget style <=====//
         private static function comments_optimizer() {
+            if (!self::is_on('pds_output_cleaner')) return;
+
             add_action('widgets_init', function() {
                 global $wp_widget_factory;
-                remove_action('wp_head', array($wp_widget_factory->widgets['WP_Widget_Recent_Comments'], 'recent_comments_style'));
+                if (isset($wp_widget_factory->widgets['WP_Widget_Recent_Comments'])) remove_action('wp_head', array($wp_widget_factory->widgets['WP_Widget_Recent_Comments'], 'recent_comments_style'));
             });
         }
 
@@ -152,7 +162,7 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Navigation Menu Optimizer <=====//
         private static function navigation_optimizer() {
-            //===> Menus repeated on a page would print the same IDs; on unless the site turned it off <===//
+            //===> Menus repeated on a page would print the same IDs <===//
             if (!self::is_on('pds_remove_menu_ids')) return;
 
             add_filter('nav_menu_item_id', function() { return ""; }, 10, 3);
@@ -179,8 +189,7 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Layout Support Optimizer <=====//
         private static function layout_optimizer() {
-            //===> Not stored yet: on for a site that ran Phenix Blocks before, off for a new site on its first request <===//
-            if (get_option('pds_remove_layout_support', pds_site_ran_before() ? 'on' : '') !== 'on') return;
+            if (!self::is_on('pds_remove_layout_support')) return;
 
             //===> After the theme loads: a theme built on core layouts (Phenix Starter) keeps them with add_theme_support('pds-core-layout') <===//
             add_action('after_setup_theme', function() {
@@ -246,8 +255,8 @@ if (!class_exists('PDS_Optimizer')) :
                 add_filter('big_image_size_threshold', '__return_false');
             }
 
-            //===> "Generate all image sizes" turns the size filter off <===//
-            if (get_option('pds_enable_thumbnails_sizes') === 'on') return;
+            //===> "Generate all image sizes" turns the size filter off: on for a new site, also on its first request <===//
+            if (get_option('pds_enable_thumbnails_sizes', pds_site_ran_before() ? '' : 'on') === 'on') return;
             add_filter('intermediate_image_sizes_advanced', [__CLASS__, 'filter_image_sizes']);
         }
 
@@ -277,11 +286,14 @@ if (!class_exists('PDS_Optimizer')) :
         }
 
         /**
-         * style_loader_tag / script_loader_tag: crossorigin and referrerpolicy for assets from CDN and font hosts
+         * style_loader_tag / script_loader_tag: crossorigin and referrerpolicy for assets from CDN and font hosts.
+         * Other code's assets only with the output switch on; the plugin's own fonts always.
          * @since Phenix Blocks 1.0
          * @return string
         */
         public static function cdn_cookies_style($tag, $handle, $src) {
+            if (strpos((string) $handle, 'pds-') !== 0 && !self::is_on('pds_output_cleaner')) return $tag;
+
             // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- detects host names in other code's asset URLs; loads nothing
             if (strpos($src, 'cdn.') !== false || strpos($src, 'fonts.') !== false || strpos($src, 'cloudflare.com')) {
                 if (strpos($tag, ' media=') === false) {
@@ -314,14 +326,37 @@ if (!class_exists('PDS_Optimizer')) :
 
         //=====> Archive Title Optimizer <=====//
         private static function archive_optimizer() {
-            //===> No "Category:" / "Archives:" prefix on term and post type archives (other titles are left to WordPress and other filters) <===//
-            add_filter('get_the_archive_title_prefix', function($prefix) {
-                return (is_category() || is_tag() || is_post_type_archive() || is_tax()) ? '' : $prefix;
-            });
+            if (!self::is_on('pds_output_cleaner')) return;
+            add_filter('get_the_archive_title_prefix', [__CLASS__, 'archive_title_prefix']);
+        }
+
+        /**
+         * No "Category:" / "Archives:" prefix on term and post type archives (other titles are left to WordPress and other filters)
+         * @since Phenix Blocks 2.0.1
+         * @return string
+        */
+        public static function archive_title_prefix($prefix) {
+            return (is_category() || is_tag() || is_post_type_archive() || is_tax()) ? '' : $prefix;
+        }
+
+        /**
+         * The archive title for the plugin's own blocks (Page Head, Breadcrumb, Page Title): without the prefix on every site
+         * @since Phenix Blocks 2.0.1
+         * @return string
+        */
+        public static function archive_title() {
+            $filter = [__CLASS__, 'archive_title_prefix'];
+            $is_own = has_filter('get_the_archive_title_prefix', $filter) === false;
+            if ($is_own) add_filter('get_the_archive_title_prefix', $filter);
+            $title = get_the_archive_title();
+            if ($is_own) remove_filter('get_the_archive_title_prefix', $filter);
+            return $title;
         }
 
         //=====> Excerpt Optimizer <=====//
         private static function excerpt_optimizer() {
+            if (!self::is_on('pds_output_cleaner')) return;
+
             remove_filter('the_excerpt', 'wpautop');
             add_filter('excerpt_length', function($length) {
                 $option_length = absint(get_option('pds_excerpt_length'));

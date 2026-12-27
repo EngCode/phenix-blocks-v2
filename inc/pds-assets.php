@@ -181,6 +181,7 @@ if (!function_exists('pds_sanitize_custom_fonts')) :
         $fonts = array();
         foreach ((array) $rows as $row) {
             //===> Name and URL <===//
+            if (!is_array($row) || !is_string($row['name'] ?? null) || !is_string($row['url'] ?? null)) continue;
             //===> The name is printed in the inline font CSS: keep letters, digits, spaces, hyphens and underscores <===//
             $name = isset($row['name']) ? trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', sanitize_text_field(wp_unslash($row['name'])))) : '';
             $url  = isset($row['url']) ? esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https')) : '';
@@ -695,11 +696,12 @@ if (!function_exists('pds_lightbox_template')) :
 	add_action('wp_footer', 'pds_lightbox_template');
 endif;
 
-//===> Loading Media Library Scripts (Phenix admin pages, post and term screens with uploaders) <===//
+//===> Loading Media Library Scripts: Phenix admin pages, and post and term screens that have Phenix custom fields (every one of them on sites with the output switch on, as before 2.0.1) <===//
 add_action('admin_enqueue_scripts', function ($hook) {
     // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
     $is_plugin_page = isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'pds-') === 0;
-    if ($is_plugin_page || in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) {
+    $has_fields = !empty(get_option('pds_metabox')) || PDS_Optimizer::is_on('pds_output_cleaner');
+    if ($is_plugin_page || $has_fields && in_array($hook, array('post.php', 'post-new.php', 'edit-tags.php', 'term.php'), true)) {
         wp_enqueue_media();
     }
 });
