@@ -2,7 +2,8 @@
  * Site checks (PB-265): the plugin running in WordPress, through the front end and the REST API.
  * Needs a site with the plugin active, an administrator logged in and WP_DEBUG on: `npm run test:server`.
  *
- *   node scripts/tests/site-checks.mjs [--url http://127.0.0.1:9400]
+ *   node scripts/tests/site-checks.mjs [--url http://127.0.0.1:9400] [--wporg]
+ * --wporg: the site runs the WordPress.org package, which has no Custom Code block and no old names; their checks are left out.
  *
  * 1. Activation: the /pds-blocks/v2/options endpoint answers with the bundled defaults, and refuses visitors.
  * 2. Rendering: each saved-block fixture is published as a page and opened as a visitor. The page must answer 200,
@@ -32,11 +33,12 @@
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
 const url = (args[args.indexOf('--url') + 1] && args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://127.0.0.1:9400').replace(/\/$/, '');
+const wporg = args.includes('--wporg');
 const phpProblems = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>:|(Fatal error|Warning|Notice|Deprecated): .* in \/wordpress\//;
 let failures = 0;
 const pass = text => console.log(`ok    ${text}`);
@@ -94,7 +96,7 @@ for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.ends
 }
 
 //===> Old Address of the Settings Page (GitHub package) <===//
-if (existsSync('inc/pds-legacy.php')) {
+if (!wporg) {
     await page.goto(`${url}/wp-admin/admin.php?page=pds-admin`);
     page.url().includes('page=phenix-admin') ? pass('the old address of the settings page opens the new one') : fail(`the old address of the settings page: ${page.url()}`);
 }
@@ -365,7 +367,7 @@ if (headPost.error) fail(`page head: could not publish (${headPost.error})`);
 else {
     await page.goto(`${url}/wp-admin/options-permalink.php`); //===> refresh the rewrite rules, then back to the editor for the next checks <===//
     await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: "domcontentloaded", timeout: 120000 });
-    await page.waitForFunction(() => window.wp?.blocks?.getBlockType("phenix/custom-code"), null, { timeout: 120000 });
+    await page.waitForFunction(() => window.wp?.blocks?.getBlockType("phenix/group"), null, { timeout: 120000 });
     const html = await (await visitor.get(headPost.data.link.replace(/^https?:\/\/[^/]+/, ''))).text();
     const problem = html.match(phpProblems);
     if (problem) fail(`page head: PHP ${problem[1] || problem[2]}`);
@@ -427,6 +429,7 @@ else {
 }
 
 //===> 13. Custom Code and the Core Blocks <===//
+if (!wporg) {
 const code = await page.evaluate(() => {
     const {createBlock, switchToBlockType, serialize} = wp.blocks;
     const round = (type, core, key) => {
@@ -462,6 +465,7 @@ else {
     const bodyAt = html.indexOf('pb524-body'), bodyStart = bodyAt > html.indexOf('<body') && bodyAt < html.indexOf('wp-skip-link') ? 'pb524-body' : html.slice(bodyAt - 200, bodyAt); //===> after <body> (and the admin bar), before the skip link and the page <===//
     (html.match(/pb524-body/g) || []).length === 1 && bodyStart.includes('pb524-body') ? pass('custom code: Print In Body Open prints once, at the top of <body>') : fail(`custom code: body code ${(html.match(/pb524-body/g) || []).length} times; top of body: ${bodyStart.slice(0, 300)}`);
     feet === 1 && footer.includes('pb524Footer') ? pass('custom code: Print In Page Footer prints once, after the content') : fail(`custom code: footer code found ${feet} times`);
+}
 }
 
 //===> 12. Visibility Option <===//

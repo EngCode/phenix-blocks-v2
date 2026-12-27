@@ -34,6 +34,8 @@ With **Responsive** and **Toggle Button** on, the menu becomes a button on phone
 
 With **Menu Type: Custom Items** the menu is built in the block from [Menu Item](./menu-item) blocks: type each label in place, and select an item for its link, icon, new tab and **Add a Dropdown**. The links are saved in the page, so they are in the HTML for search engines and without JavaScript.
 
+Posts List shows published posts only, and both lists take the post types and taxonomies [Posts Query](./query.md#what-the-query-can-list) can list.
+
 On a Classic, Taxonomies or Posts List menu, **Edit the Items Here** saves its items in the block as Custom Items: the menu of the chosen location with its dropdowns, the top terms (with their child terms as dropdowns when **With Terms** is on) or the latest posts, up to **Max Items**. Count badges are not copied. The WordPress menu, terms and posts are not changed.
 
 The block remembers the source (`items_source`): **Refresh from Menu** / **Terms** / **Posts** reads it again and replaces the items, including changes made in the block. Later changes to the source show on the site only after a refresh and a save; this keeps the links in the page HTML for search engines and without JavaScript.

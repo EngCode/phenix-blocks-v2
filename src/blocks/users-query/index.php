@@ -22,7 +22,7 @@ if (!function_exists('phenix_users_query_args')) :
 
         //===> Roles: any of the selected roles <===//
         if (!empty($query['role'])) {
-            $wanted = array_map('strval', (array) $query['role']);
+            $wanted = array_filter((array) $query['role'], 'is_string');
             $roles  = array();
             foreach (wp_roles()->roles as $slug => $role) {
                 if (in_array($slug, $wanted, true) || in_array($role['name'], $wanted, true)) $roles[] = $slug;
@@ -31,14 +31,14 @@ if (!function_exists('phenix_users_query_args')) :
             $args['role__in'] = $roles ? $roles : array('phenix-no-role');
         }
 
-        //===> Order <===//
-        $orderby = (string) ($query['orderby'] ?? '');
-        if (in_array($orderby, array('ID', 'login', 'email', 'url', 'registered', 'display_name'), true)) $args['orderby'] = $orderby;
-        $order = strtoupper((string) ($query['order'] ?? ''));
+        //===> Order: not by email address, since the place in the list would tell what the address is <===//
+        $orderby = $query['orderby'] ?? '';
+        if (in_array($orderby, array('ID', 'login', 'url', 'registered', 'display_name'), true)) $args['orderby'] = $orderby;
+        $order = is_string($query['order'] ?? null) ? strtoupper($query['order']) : '';
         if (in_array($order, array('ASC', 'DESC'), true)) $args['order'] = $order;
 
         //===> Max Items (empty: every matching user) <===//
-        if (!empty($query['number']) && absint($query['number']) > 0) $args['number'] = absint($query['number']);
+        if (is_scalar($query['number'] ?? null) && absint($query['number']) > 0) $args['number'] = absint($query['number']);
 
         //===> Only Users with Published Posts <===//
         if (!empty($query['has_published_posts'])) $args['has_published_posts'] = true;

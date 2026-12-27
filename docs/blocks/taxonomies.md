@@ -21,6 +21,8 @@ Lists the terms of a taxonomy (categories, tags or custom taxonomies). Since 1.7
   - **Taxonomies Query:** taxonomy, post type, order, order by, max items, **Card Template** (empty to design the card in the Card block), and the **Hide Empty**, **Sub Terms** and **Current Post** chips. **Current Post** lists only the terms of the current post (the post in context in a loop, else the page's post), for a "tags of this post" list.
 - **Canvas:** the Card shows the first term to edit and the other terms as previews (click one to edit with its values).
 
+The query uses only these options (`phenix_taxonomies_clean()`): `taxonomy`, `post_type`, `order`, `orderby`, `number`, `hide_empty`, `withTerms` and `current_post`. Any other key in the `query` attribute is ignored. A taxonomy can be listed when it has public pages or is registered with **Show in REST**; allow another one with [`phenix_query_taxonomy_allowed`](/developer/hooks#phenix_query_taxonomy_allowed).
+
 ## Blocks saved before 1.7.0
 
 A Taxonomies block saved before 1.7.0 has no inner blocks. On the front end it renders as before (`phenix_taxonomies_render_legacy()`) until someone opens the page in the editor and saves it. When it is opened, the editor converts it the same way as [Posts Query](./query.md#blocks-saved-before-1-7-0): the grid, slider, sizes, extra classes and HTML ID move to a **Grid Row** (or the **Card** goes straight into the block when there was no grid and no slider), and the query settings and the Card Template stay on the block.

@@ -34,6 +34,22 @@ The Grid Row inside the query can be a slider.
   - **Query by Taxonomies:** filter by terms.
 - **Canvas:** the Card shows the first post to edit and the other posts as previews (click one to edit with its values). The preview uses the first post type, the order and the count; taxonomy filters, search and the Random, Menu Order and Meta Value orders apply on the front end only.
 
+## What the query can list
+
+The query uses only the options above, each checked by its type (`phenix_posts_query_clean()`), and lists only published posts, for every visitor and in the editor preview. Any other key in the `query` attribute is ignored.
+
+| Key | Value |
+|---|---|
+| `post_type` | a post type or a list of them |
+| `order`, `orderby` | `ASC` or `DESC`; `date`, `ID`, `author`, `title`, `modified`, `rand`, `comment_count`, `menu_order`, `meta_value`, `meta_value_num`, `post__in`, `none` |
+| `meta_key` | a custom field, with the two Meta Value orders only |
+| `per_page` | a number; `-1` for all |
+| `taxonomies-types`, `{taxonomy}-terms` | a list of taxonomies, and a list of term IDs for each |
+| `s`, `pagination` | `true` or `false` |
+| `pagination_*`, `filter_*` | the texts and classes of the pagination and the Filter Bar |
+
+A post type can be listed when it has public pages, or when a plugin, a theme or the Data Manager registered it with **Show in REST**: the types the Post Type field offers. A type with neither is left out; allow it with [`phenix_query_type_allowed`](/developer/hooks#phenix_query_type_allowed). Taxonomies follow the same rule.
+
 ## Blocks saved before 1.7.0
 
 A Posts Query saved before 1.7.0 has no inner blocks. On the front end it renders as before (`phenix_query_render_legacy()`) until someone opens the page in the editor and saves it. When it is opened, the editor converts it:

@@ -74,6 +74,7 @@ GitHub package only: the WordPress.org package is built without this block.
 
 - **Inputs.** Sanitise every `$_GET` and `$_POST` value: `sanitize_text_field()`, `sanitize_key()`, `absint()`, `wp_unslash()` …
 - **Posts Query and the URL.** `?post_type=` and taxonomy parameters reach a query only through `phenix_query_url_post_type()` and `phenix_query_url_taxonomies()` (`src/blocks/query/index.php`), which keep public types and taxonomies. Don't read them from `$_GET` elsewhere.
+- **Queries built from block attributes.** Contributors write the attributes, and the `block-renderer` REST route renders them without a saved post. Never pass an attribute on as it is: `phenix_posts_query_clean()`, `phenix_taxonomies_clean()` and `phenix_users_query_args()` build the arguments from a fixed list. A new query option is added there. Post types and taxonomies go through `phenix_query_type_allowed()` and `phenix_query_taxonomy_allowed()` (`src/blocks/blocks.php`), and the statuses always come from `phenix_query_statuses()`.
 - **Custom field values** go through `phenix_metabox_clean_value()`, unslashed first and slashed again for `update_metadata()`.
 - **Imported JSON** is cleaned by `phenix_import_clean_posts()` right after it is decoded: only the expected keys are kept.
 - **Answers of other servers.** Check the response code, and keep only what you expect before `set_transient()`: `phenix_google_fonts_live()` (font names), `Phenix_Updater::pickRelease()` (a version number, and a file of this repository's releases). Clean the cached copy as it is read.

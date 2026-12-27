@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Loading screen**: Size is one CSS length and Background one color or gradient. A background with `url()` is no longer used; choose the image in the panel instead.
 
 ### Fixed
+- **Posts Query, Taxonomies, Users Query and Dynamic Menu** use only the query options the editor offers, and list published posts only, also in the editor preview. Other keys saved in the block are ignored. Post types and taxonomies must have public pages or be in the REST API; the filters `phenix_query_type_allowed` and `phenix_query_taxonomy_allowed` allow others.
+- **Users Query** no longer sorts by email address.
 - **Navigation block**: a color saved in the block can no longer add other CSS to the menu.
 - **Abilities for agents**: `upload-media` attaches an image only to a post the user can edit, parent pages, featured images and menu pages are checked, and media files, templates and global styles can't be changed through the content abilities.
 - **Google Fonts list**: only valid font names of a good answer are stored, and a failed request is not repeated on every visit of the page.

@@ -162,7 +162,7 @@ function phenix_navigation_render($block_attributes, $content) {
             //===> Create Menu <===//
             echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">';
                 //===> Get Categories List <===//
-                $categories = get_terms(array(
+                $categories = !phenix_query_taxonomy_allowed($block_attributes['menu_id']) ? array() : get_terms(array(
                     "parent" => 0,
                     'hide_empty' => false,
                     'taxonomy'   => $block_attributes['menu_id'],
@@ -213,7 +213,8 @@ function phenix_navigation_render($block_attributes, $content) {
 
             $menu_query = new WP_Query(array(
                 'paged' => $paged,
-                'post_type' => $block_attributes['menu_id'],
+                'post_type' => $block_attributes['menu_id'] === '' || phenix_query_type_allowed($block_attributes['menu_id']) ? $block_attributes['menu_id'] : 'phenix-none',
+                'post_status' => phenix_query_statuses(),
                 'per_page'  => $block_attributes['items_count'],
             ));
             

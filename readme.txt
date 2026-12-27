@@ -137,6 +137,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Custom fonts take the address of a font file; the plugin writes the font rule itself.
 * The loading screen, custom fonts and menu colors accept only one safe CSS value each.
 * Fixed: the abilities for AI agents check every post, image and page id they are given.
+* Fixed: the query blocks use only the options of the editor and list published content only.
 * Fixed: links with ?post_type= only show public content in a Posts Query.
 * Fixed: custom fields, imported posts and settings are cleaned more strictly, without losing quotes or backslashes.
 

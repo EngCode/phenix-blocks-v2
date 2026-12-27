@@ -26,7 +26,7 @@ Lists site users (for example a team page). As in [Posts Query](./query.md) and 
 
 The block saves its inner blocks (a Grid Row holding the Card) with no wrapper of its own. The Card renders the users on the server (or User Template in blocks saved before 1.7.0).
 
-The query only uses the options above (`phenix_users_query_args()`): roles, order, order by, max items and has posts. Any other key in the `query` attribute is ignored.
+The query only uses the options above (`phenix_users_query_args()`): roles, order, order by, max items and has posts. Any other key in the `query` attribute is ignored. Since 2.0.1 users can't be sorted by email address, because the place in the list would tell what the address is; a block saved with that order uses the default order (login).
 
 ## Older saved blocks
 

@@ -193,6 +193,101 @@ switch ($check) {
         $_GET = array();
         break;
 
+    //===> Query Arguments of Block Attributes: only the listed ones, and only public content (visitor and Contributor) <===//
+    case 'block arguments':
+        register_post_type('px_secret', array('public' => false, 'label' => 'Secret'));
+        register_post_type('px_listed', array('public' => false, 'show_in_rest' => true, 'label' => 'Listed'));
+        register_taxonomy('px_hidden', 'post', array('public' => false));
+        wp_mkdir_p(get_stylesheet_directory() . '/template-parts');
+        file_put_contents(get_stylesheet_directory() . '/template-parts/px-args.php', '<?php if (isset($args->user_login)) echo "[user {$args->display_name}]"; elseif (isset($args->term_id)) echo "[term {$args->name}]"; else { echo "[" . get_the_title() . "]"; the_content(); the_excerpt(); }');
+
+        //===> Posts of Every Kind, by an Administrator <===//
+        wp_set_current_user(1);
+        $add = function ($title, $more = array()) { return wp_insert_post(array_merge(array('post_title' => $title, 'post_content' => "body of {$title}", 'post_status' => 'publish', 'post_type' => 'post'), $more)); };
+        $public = $add('px open');
+        update_post_meta($public, 'px_number', 5);
+        $draft = $add('px draft', array('post_status' => 'draft'));
+        foreach (array('private', 'pending') as $status) $add("px {$status}", array('post_status' => $status));
+        $add('px future', array('post_status' => 'future', 'post_date' => gmdate('Y-m-d H:i:s', time() + WEEK_IN_SECONDS), 'post_date_gmt' => gmdate('Y-m-d H:i:s', time() + WEEK_IN_SECONDS)));
+        $add('px locked', array('post_password' => 'open sesame'));
+        foreach (array('px_secret', 'px_listed') as $type) { $add("px of {$type}", array('post_type' => $type)); $add("px draft of {$type}", array('post_type' => $type, 'post_status' => 'draft')); }
+        $hidden_term = wp_insert_term('px hidden term', 'px_hidden')['term_id'];
+        wp_set_object_terms($public, array($hidden_term), 'px_hidden');
+        $contributor = wp_insert_user(array('user_login' => 'px-contributor', 'user_pass' => wp_generate_password(), 'user_email' => 'a@example.test', 'display_name' => 'Px Contributor', 'role' => 'contributor'));
+        wp_insert_user(array('user_login' => 'px-author', 'user_pass' => wp_generate_password(), 'user_email' => 'z@example.test', 'display_name' => 'Px Author', 'role' => 'author'));
+
+        //===> The Same Attributes Three Ways: saved now, saved before PB-504, and the editor's preview over REST <===//
+        $ways = array(
+            'now' => function ($query) { return do_blocks('<!-- wp:phenix/query ' . wp_json_encode(array('query' => $query, 'template_part' => 'px-args')) . ' --><!-- wp:phenix/card /--><!-- /wp:phenix/query -->'); },
+            'before' => function ($query) { return do_blocks('<!-- wp:phenix/query ' . wp_json_encode(array('query' => $query, 'template_part' => 'px-args')) . ' /-->'); },
+            'preview' => function ($query) {
+                $request = new WP_REST_Request('GET', '/wp/v2/block-renderer/phenix/query');
+                $request->set_query_params(array('context' => 'edit', 'attributes' => array('query' => $query, 'template_part' => 'px-args')));
+                $answer = rest_do_request($request)->get_data();
+                return $answer['rendered'] ?? 'no answer: ' . wp_json_encode($answer);
+            },
+        );
+        $base = array('post_type' => array('post'), 'per_page' => 50);
+        $tries = array(
+            'post_status' => array('post_status' => array('draft', 'private', 'pending', 'future', 'publish')), 'post_status any' => array('post_status' => 'any'), 'perm' => array('perm' => 'editable', 'post_status' => 'private'),
+            'suppress_filters' => array('suppress_filters' => true, 'post_status' => 'draft'), 'p' => array('p' => $draft, 'post_status' => 'draft'), 'post__in' => array('post__in' => array($draft)), 'author' => array('author' => 1, 'post_status' => 'any'),
+            'post_password' => array('post_password' => 'open sesame', 'has_password' => true), 'meta_query' => array('meta_query' => array(array('key' => 'px_none', 'compare' => 'EXISTS'))), 'fields' => array('fields' => 'ids'), 'tax_query' => array('tax_query' => array(array('taxonomy' => 'px_hidden', 'terms' => 0))),
+        );
+        foreach (array('a visitor' => 0, 'a contributor' => $contributor) as $who => $user) {
+            wp_set_current_user($user);
+            foreach ($ways as $way => $render) {
+                if ($way === 'preview' && !$user) continue;
+                foreach ($tries as $name => $try) {
+                    $html = $render($base + $try);
+                    $same(array(true, false, false), array(str_contains($html, '[px open]'), (bool) preg_match('/\[(Private: )?px (draft|private|pending|future|of)/', $html), str_contains($html, 'body of px locked')), "{$who}, {$way}: {$name} changes nothing");
+                }
+                foreach (array('px_secret', 'revision', 'wp_block', 'nope') as $type) $same(false, (bool) preg_match('/\[px (of|draft)/', $render(array('post_type' => array($type), 'post_status' => 'any', 'per_page' => 50))), "{$who}, {$way}: no posts of {$type}");
+                $html = $render(array('post_type' => array('px_secret', 'px_listed'), 'per_page' => 50));
+                $same(array(true, false, false), array(str_contains($html, '[px of px_listed]'), str_contains($html, 'px_secret'), str_contains($html, 'draft')), "{$who}, {$way}: a type the editor offers, published posts only");
+            }
+        }
+        $request = new WP_REST_Request('GET', '/wp/v2/block-renderer/phenix/query');
+        $request->set_query_params(array('context' => 'edit', 'attributes' => array('query' => $base)));
+        wp_set_current_user(0);
+        $same(401, rest_do_request($request)->get_status(), 'a visitor has no editor preview');
+
+        //===> The Arguments that Are Used, Each by its Type <===//
+        $clean = function ($query) { $args = phenix_posts_query_clean($query); unset($args['post_status']); return $args; };
+        $same(array('publish'), array_values(array_intersect(phenix_query_statuses(), array('publish', 'draft', 'pending', 'private', 'future', 'trash', 'inherit', 'auto-draft'))), 'only public statuses');
+        $same(array('post_type' => array('post', 'page'), 'order' => 'ASC', 'orderby' => 'title'), $clean(array('post_type' => array('post', 'page'), 'order' => 'asc', 'orderby' => 'title')), 'types and order');
+        $same(array('post_type' => 'post', 'orderby' => 'meta_value_num', 'meta_key' => 'px_number'), $clean(array('post_type' => 'post', 'orderby' => 'meta_value_num', 'meta_key' => 'px_number')), 'sort by a custom field');
+        $same(array('post_type' => ''), $clean(array('post_type' => array(), 'meta_key' => 'px_number', 'orderby' => array('x' => 'y'), 'order' => array('ASC'))), 'an empty type stays empty, a meta key alone and lists are left out');
+        $same(array('relation' => 'AND', array('terms' => array(1, 0), 'operator' => 'IN', 'field' => 'term_id', 'taxonomy' => 'category', 'include_children' => true)), $clean(array('taxonomies-types' => array('none', 'category', array()), 'category-terms' => array('1', 'none', array())))['tax_query'], 'terms are IDs');
+        $same(array(0), $clean(array('taxonomies-types' => array('px_hidden'), 'px_hidden-terms' => array($hidden_term)))['post__in'] ?? null, 'a private taxonomy gives no posts');
+        $same(array(), phenix_posts_query_args('text')[1], 'a query that is not a list');
+
+        //===> A Site Owner Can Allow a Type <===//
+        add_filter('phenix_query_type_allowed', $allow = function ($allowed, $type) { return $allowed || $type === 'px_secret'; }, 10, 2);
+        $same(array(true, false), array(str_contains($html = $ways['now'](array('post_type' => array('px_secret'), 'per_page' => 49)), '[px of px_secret]'), str_contains($html, 'draft')), 'a type allowed with the filter, published posts only');
+        remove_filter('phenix_query_type_allowed', $allow);
+
+        //===> Taxonomies <===//
+        $terms = function ($query) { return array(do_blocks('<!-- wp:phenix/taxonomies ' . wp_json_encode(array('query' => $query, 'template_part' => 'px-args')) . ' /-->'), do_blocks('<!-- wp:phenix/taxonomies ' . wp_json_encode(array('query' => $query, 'template_part' => 'px-args')) . ' --><!-- wp:phenix/card /--><!-- /wp:phenix/taxonomies -->')); };
+        foreach (array('px_hidden', 'nav_menu', 'wp_theme', 'nope', array('category', 'px_hidden')) as $taxonomy) $same(array('', ''), $terms(array('taxonomy' => $taxonomy)), 'no terms of ' . wp_json_encode($taxonomy));
+        $same(array('[term Uncategorized]', '[term Uncategorized]'), $terms(array('taxonomy' => 'category', 'fields' => 'ids', 'include' => array(999), 'object_ids' => array(999), 'meta_query' => array(array('key' => 'x')))), 'terms: other arguments change nothing');
+
+        //===> Users <===//
+        $same(array('count_total' => false, 'order' => 'DESC'), phenix_users_query_args(array('orderby' => 'email', 'order' => 'desc', 'search' => '*@example.test', 'meta_key' => 'session_tokens', 'include' => array(1), 'fields' => 'all_with_meta', 'number' => array(1), 'capability' => 'edit_posts')), 'users: no order by email, search, meta or fields');
+        $same(array('phenix-no-role'), phenix_users_query_args(array('role' => array(array('author'), 'nope')))['role__in'], 'users: an unknown role shows nobody');
+        $same(array('author'), phenix_users_query_args(array('role' => 'Author'))['role__in'], 'users: a role by its name');
+        $html = do_blocks('<!-- wp:phenix/users-query {"query":{"orderby":"email"},"template_part":"px-args"} /-->');
+        $same(array(true, false), array(str_contains($html, '[user Px Author]'), str_contains($html, '@example.test')), 'users: names, no email addresses');
+        $value = function ($key) use ($contributor) { return phenix_user_data_binding(array('key' => $key), (object) array('context' => array('phenix/userId' => $contributor)), 'content'); };
+        $same(array('Px Contributor', null, null, null, null), array($value('name'), $value('user_email'), $value('user_login'), $value('roles'), $value('user_pass')), 'users: dynamic values give no private data');
+
+        //===> Navigation: posts and terms as a menu <===//
+        $menu = function ($type, $id) { return do_blocks('<!-- wp:phenix/navigation ' . wp_json_encode(array('menu_type' => $type, 'menu_id' => $id)) . ' /-->'); };
+        $same(array(true, false), array(str_contains($html = $menu('posts', 'post'), 'px open'), (bool) preg_match('/px (draft|private|pending|future)/', $html)), 'menu of posts: published ones');
+        $same(array(false, false), array(str_contains($menu('posts', 'px_secret'), '<li'), str_contains($menu('taxonomies', 'px_hidden'), '<li')), 'menu of a private type or taxonomy: empty');
+        wp_set_current_user($contributor);
+        $same(false, (bool) preg_match('/px (draft|private|pending|future)/', $menu('posts', 'post')), 'menu of posts for a contributor: published ones');
+        break;
+
     //===> Custom Fields: posted values, cleaned and saved as typed <===//
     case 'custom fields':
         wp_set_current_user(1);

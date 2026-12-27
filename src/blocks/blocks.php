@@ -100,6 +100,46 @@ if (!function_exists('phenix_blocks_template_slug')) :
     }
 endif;
 
+//====> Helper Functions [What a Block May List] <====//
+if (!function_exists('phenix_query_type_allowed')) :
+    /**
+     * Whether a block may list the published posts of a post type. Block attributes come from Contributors, so only what the
+     * editor offers: types with public pages, and the types of plugins, themes and the Data Manager that are in the REST API,
+     * where their published posts are public already. WordPress's own internal types are never listed.
+     * @since Phenix Blocks 2.0.1
+     * @return bool
+    */
+    function phenix_query_type_allowed($type) {
+        $object  = is_string($type) ? get_post_type_object($type) : null;
+        $allowed = $object && (is_post_type_viewable($object) || (!$object->_builtin && $object->show_in_rest));
+        return $object ? (bool) apply_filters('phenix_query_type_allowed', $allowed, $type) : false;
+    }
+endif;
+
+if (!function_exists('phenix_query_taxonomy_allowed')) :
+    /**
+     * Whether a block may list the terms of a taxonomy or filter posts by them: the same rule as phenix_query_type_allowed().
+     * @since Phenix Blocks 2.0.1
+     * @return bool
+    */
+    function phenix_query_taxonomy_allowed($taxonomy) {
+        $object  = is_string($taxonomy) ? get_taxonomy($taxonomy) : false;
+        $allowed = $object && (is_taxonomy_viewable($object) || (!$object->_builtin && $object->show_in_rest));
+        return $object ? (bool) apply_filters('phenix_query_taxonomy_allowed', $allowed, $taxonomy) : false;
+    }
+endif;
+
+if (!function_exists('phenix_query_statuses')) :
+    /**
+     * The post statuses a block lists: the public ones ("publish", and public statuses a plugin adds), for every visitor and user.
+     * @since Phenix Blocks 2.0.1
+     * @return array
+    */
+    function phenix_query_statuses() {
+        return array_values(get_post_stati(array('public' => true)));
+    }
+endif;
+
 //====> Helper Functions [HTML Attribute Name] <====//
 if (!function_exists('phenix_blocks_attr_name')) :
     /**
