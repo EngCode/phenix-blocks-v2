@@ -32,7 +32,7 @@
  * Exit code 1 when any check fails.
  */
 import { chromium, request } from 'playwright-core';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -93,12 +93,18 @@ for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.ends
     else pass(`${file}: renders (${Math.round(result.html.length / 1024)} KB)`);
 }
 
+//===> Old Address of the Settings Page (GitHub package) <===//
+if (existsSync('inc/pds-legacy.php')) {
+    await page.goto(`${url}/wp-admin/admin.php?page=pds-admin`);
+    page.url().includes('page=phenix-admin') ? pass('the old address of the settings page opens the new one') : fail(`the old address of the settings page: ${page.url()}`);
+}
+
 //===> 3. Spacing Collector: an off-scale value prints its CSS and keeps the responsive value of the same side <===//
 const spacing = await publish('Spacing collector', '<!-- wp:phenix/group {"style":{"pdt":"12","pdt-md":"20","mb":"7"}} -->\n<div class="wp-block-phenix-group pdt-12 pdt-md-20 mb-7"></div>\n<!-- /wp:phenix/group -->');
-const css = (spacing.html || '').match(/<style id="pds-custom-spacing(?:-late)?-inline-css"[^>]*>([\s\S]*?)<\/style>/)?.[1] || '';
+const css = (spacing.html || '').match(/<style id="phenix-custom-spacing(?:-late)?-inline-css"[^>]*>([\s\S]*?)<\/style>/)?.[1] || '';
 const needed = ['.pdt-12{', '.pdt-md-20{', '.mb-7{'].filter(rule => !css.replace(/\s+/g, '').includes(rule));
 spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
-    : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
+    : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no phenix-custom-spacing style at all)'}`)
     : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
 
 //===> 4. A New Site Starts Clean (1.9.2): no post type entry and no demo patterns <===//

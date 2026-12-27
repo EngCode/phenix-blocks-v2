@@ -167,7 +167,7 @@ const asUser = async (role, checks) => {
     await context.post('/wp-login.php', { form: { log: login, pwd: password, 'wp-submit': 'Log In', testcookie: '1', redirect_to: `${url}/wp-admin/` } });
     const nonce = await (await context.get('/wp-admin/admin-ajax.php?action=rest-nonce')).text();
     const query = input => Object.entries(input || {}).map(([key, value]) => `&input[${key}]=${encodeURIComponent(value)}`).join('');
-    const run = async (name, input, method = 'POST') => (await context.fetch(`/?rest_route=/wp-abilities/v1/abilities/pds-blocks/${name}/run${method === 'DELETE' ? query(input) : ''}`, { method, headers: { 'X-WP-Nonce': nonce }, ...(method === 'GET' || method === 'DELETE' ? {} : { data: { input } }) })).status();
+    const run = async (name, input, method = 'POST') => (await context.fetch(`/?rest_route=/wp-abilities/v1/abilities/pds-blocks/${name}/run${method === 'POST' ? '' : query(input)}`, { method, headers: { 'X-WP-Nonce': nonce }, ...(method === 'GET' || method === 'DELETE' ? {} : { data: { input } }) })).status();
     await checks(run);
     await context.dispose();
     await call(`/wp/v2/users/${user.json.id}?force=true&reassign=1`, 'DELETE');
@@ -181,7 +181,7 @@ await asUser('author', async run => {
     expect('an author cannot attach an image to a post of another user', await run('upload-media', { data: dot, post_id: adminPost.json?.id }) === 403);
     expect('an author cannot attach an image to a page', await run('upload-media', { data: dot, post_id: created.json?.id }) === 403);
     expect('an author cannot attach an image to a missing post', await run('upload-media', { data: dot, post_id: 99999999 }) === 403);
-    expect('an author cannot read a post of another user for editing', await run('list-content&input[id]=' + adminPost.json?.id, null, 'GET') >= 400);
+    expect('an author cannot read a post of another user for editing', await run('list-content', { id: adminPost.json?.id }, 'GET') >= 400);
     expect('an author cannot update a post of another user', await run('update-content', { id: adminPost.json?.id, title: 'No' }) === 403);
     expect('an author cannot trash a post of another user', await run('trash-content', { id: adminPost.json?.id }, 'DELETE') === 403);
     expect('an author cannot create a media post', await run('create-content', { title: 'No', post_type: 'attachment', content: plain }) === 403);

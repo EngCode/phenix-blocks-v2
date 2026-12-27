@@ -66,7 +66,7 @@ add_action('wp_ajax_pds_posts_exporter', 'phenix_posts_exporter');
 
 //====> Old Admin Pages: pages a theme built under a pds- slug keep the plugin's styles, and old links open the new page <====//
 add_filter('phenix_admin_page_prefixes', function ($prefixes) { return array_merge((array) $prefixes, array('pds-')); });
-add_action('admin_page_access_denied', function () {
+add_action('admin_menu', function () {
     // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the page slug of an old link; no action is taken
     $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
     if (!in_array($page, array('pds-admin', 'pds-data-collection', 'pds-optimization', 'pds-block-migration'), true) || !current_user_can('manage_options')) return;
