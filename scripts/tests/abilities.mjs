@@ -132,6 +132,27 @@ const invalid = await page.evaluate(() => {
 });
 expect('the created page has no invalid blocks in the editor', invalid === 0, `${invalid} invalid`);
 
+//===> Ids in the Input: each one is checked <===//
+const attach = await post('upload-media', { data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', post_id: created.json?.id });
+expect('upload-media attaches an image to a post the user can edit', attach.json?.id > 0, JSON.stringify(attach.json));
+const attachMissing = await post('upload-media', { data: 'x', post_id: 99999999 });
+expect('upload-media refuses a missing post', attachMissing.status === 403, String(attachMissing.status));
+const p = '<!-- wp:paragraph -->\n<p>X</p>\n<!-- /wp:paragraph -->';
+const noParent = await post('create-content', { title: 'X', content: p, parent: 99999999 });
+expect('create-content refuses a missing parent', noParent.json?.code === 'phenix_unknown_parent', JSON.stringify(noParent.json));
+const otherParent = await post('create-content', { title: 'X', content: p, parent: entry.json?.id });
+expect('create-content refuses a parent of another type', otherParent.json?.code === 'phenix_unknown_parent', JSON.stringify(otherParent.json));
+const child = await post('create-content', { title: 'Child', content: p, parent: created.json?.id });
+expect('create-content accepts a page as the parent of a page', child.json?.id > 0, JSON.stringify(child.json));
+const noImage = await post('update-content', { id: child.json?.id, featured_image: created.json?.id });
+expect('update-content refuses a featured image that is not an image', noImage.json?.code === 'phenix_not_an_image', JSON.stringify(noImage.json));
+const featured = await post('update-content', { id: child.json?.id, featured_image: png.json?.id });
+expect('update-content sets a featured image', featured.json?.id === child.json?.id, JSON.stringify(featured.json));
+const menuPost = await post('set-menu', { name: `Post ${unique}`, items: [{ page_id: entry.json?.id }] });
+expect('set-menu refuses an id that is not a page', menuPost.json?.code === 'phenix_menu_item', JSON.stringify(menuPost.json));
+const styles = await post('create-content', { title: 'CSS', post_type: 'wp_global_styles', content: '{"styles":{"css":"body{display:none}"}}' });
+expect('create-content refuses global styles', styles.status === 403, String(styles.status));
+
 //===> Without a Login <===//
 const visitor = await browser.newContext();
 const anonymous = await visitor.request.get(`${url}/?rest_route=/wp-abilities/v1/abilities/pds-blocks/list-blocks/run`);
@@ -151,7 +172,19 @@ const asUser = async (role, checks) => {
     await context.dispose();
     await call(`/wp/v2/users/${user.json.id}?force=true&reassign=1`, 'DELETE');
 };
+const plain = '<!-- wp:paragraph -->\n<p>X</p>\n<!-- /wp:paragraph -->';
+const adminPost = await post('create-content', { title: 'Admin post', post_type: 'post', status: 'publish', content: plain });
+const privatePage = await post('create-content', { title: 'Private page', status: 'private', content: plain });
 await asUser('author', async run => {
+    const dot = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    expect('an author can upload an image without a post', await run('upload-media', { data: dot }) === 200);
+    expect('an author cannot attach an image to a post of another user', await run('upload-media', { data: dot, post_id: adminPost.json?.id }) === 403);
+    expect('an author cannot attach an image to a page', await run('upload-media', { data: dot, post_id: created.json?.id }) === 403);
+    expect('an author cannot attach an image to a missing post', await run('upload-media', { data: dot, post_id: 99999999 }) === 403);
+    expect('an author cannot read a post of another user for editing', await run('list-content&input[id]=' + adminPost.json?.id, null, 'GET') >= 400);
+    expect('an author cannot update a post of another user', await run('update-content', { id: adminPost.json?.id, title: 'No' }) === 403);
+    expect('an author cannot trash a post of another user', await run('trash-content', { id: adminPost.json?.id }, 'DELETE') === 403);
+    expect('an author cannot create a media post', await run('create-content', { title: 'No', post_type: 'attachment', content: plain }) === 403);
     expect('an author can read the blocks', await run('list-blocks', null, 'GET') === 200);
     expect('an author cannot create a page', await run('create-content', { title: 'No', patterns: ['pds-blocks/cta-band'] }) === 403);
     expect('an author can create a draft post', await run('create-content', { title: 'Author draft', post_type: 'post', patterns: ['pds-blocks/cta-band'] }) === 200);

@@ -69,11 +69,36 @@ if (!function_exists('phenix_abilities_meta')) :
 	function phenix_abilities_can_theme() { return current_user_can('edit_theme_options'); }
 
 	/**
-	 * Permission of Upload Media: the same as the media library
+	 * Permission of Upload Media: the same as the media library, and edit the post the image is attached to
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function phenix_abilities_can_upload() { return current_user_can('upload_files'); }
+	function phenix_abilities_can_upload($input = array()) {
+		if (!current_user_can('upload_files')) return false;
+		return empty($input['post_id']) || phenix_abilities_can_attach($input['post_id']);
+	}
+
+	/**
+	 * Whether the user may attach an image to this post: it exists, it is content (not an image, a revision or a template), and the user can edit it
+	 * @since Phenix Blocks 2.0.1
+	 * @return bool
+	*/
+	function phenix_abilities_can_attach($post_id) {
+		$post = is_numeric($post_id) && $post_id > 0 ? get_post((int) $post_id) : null;
+		return $post && phenix_abilities_content_type($post->post_type) && current_user_can('edit_post', $post->ID);
+	}
+
+	/**
+	 * The post type object when the content abilities may read and write it: shown in REST, and not a type with its own rules
+	 * (media files, templates, global styles, fonts), which WordPress saves with other checks
+	 * @since Phenix Blocks 2.0.1
+	 * @return WP_Post_Type|null
+	*/
+	function phenix_abilities_content_type($post_type) {
+		if (in_array($post_type, array('attachment', 'revision', 'nav_menu_item', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_font_family', 'wp_font_face'), true)) return null;
+		$type = get_post_type_object($post_type);
+		return $type && $type->show_in_rest ? $type : null;
+	}
 
 	/**
 	 * A list of strings from an ability input, each one sanitised
@@ -320,8 +345,8 @@ if (!function_exists('phenix_abilities_content_can')) :
 	 * @return bool
 	*/
 	function phenix_abilities_content_can($input = array()) {
-		$type = get_post_type_object(sanitize_key($input['post_type'] ?? 'page'));
-		if (!$type || !$type->show_in_rest) return false;
+		$type = phenix_abilities_content_type(sanitize_key($input['post_type'] ?? 'page'));
+		if (!$type) return false;
 		if (!current_user_can($type->cap->create_posts)) return false;
 		if (in_array($input['status'] ?? 'draft', array('publish', 'private'), true)) return current_user_can($type->cap->publish_posts);
 		return true;
@@ -362,6 +387,18 @@ if (!function_exists('phenix_abilities_build_content')) :
 			/* translators: %s: template slug */
 			return new WP_Error('phenix_unknown_template', sprintf(__('The theme has no template %s for this post type (see list-templates).', 'pds-blocks'), $input['template']));
 		}
+
+		//====> Parent: a Post of the Same Hierarchical Type the User Can See <====//
+		$parent = absint($input['parent'] ?? 0);
+		if ($parent && (get_post_type($parent) !== $post_type || !is_post_type_hierarchical($post_type) || $parent === (int) $post_id || !current_user_can('read_post', $parent))) {
+			return new WP_Error('phenix_unknown_parent', __('parent must be the id of a post of the same type, and the type must have parents.', 'pds-blocks'));
+		}
+
+		//====> Featured Image: an Image of the Media Library the User Can See <====//
+		$image = absint($input['featured_image'] ?? 0);
+		if ($image && (!wp_attachment_is_image($image) || !current_user_can('read_post', $image))) return new WP_Error('phenix_not_an_image', sprintf(
+			/* translators: %s: setting name */
+			__('%s must be the id of an image in the media library (see upload-media).', 'pds-blocks'), 'featured_image'));
 
 		//====> Fields: Registered and Shown in REST (the Data Manager registers its fields this way) <====//
 		$keys = get_registered_meta_keys('post', $post_type);
@@ -471,7 +508,7 @@ if (!function_exists('phenix_abilities_list_content')) :
 		//====> One Post <====//
 		if (!empty($input['id'])) {
 			$post = get_post(absint($input['id']));
-			if (!$post || !current_user_can('edit_post', $post->ID)) return new WP_Error('phenix_unknown_post', __('No post with this id, or you cannot edit it.', 'pds-blocks'));
+			if (!$post || !phenix_abilities_content_type($post->post_type) || !current_user_can('edit_post', $post->ID)) return new WP_Error('phenix_unknown_post', __('No post with this id, or you cannot edit it.', 'pds-blocks'));
 			$fields = array();
 			foreach (get_registered_meta_keys('post', $post->post_type) as $key => $args) {
 				if (!empty($args['show_in_rest']) && !is_protected_meta($key, 'post')) $fields[$key] = get_post_meta($post->ID, $key, true);
@@ -490,8 +527,8 @@ if (!function_exists('phenix_abilities_list_content')) :
 		}
 
 		//====> The Posts of a Type, Newest First <====//
-		$type = get_post_type_object(sanitize_key($input['post_type'] ?? 'page'));
-		if (!$type || !$type->show_in_rest) return new WP_Error('phenix_unknown_type', __('No post type with this name is shown in REST.', 'pds-blocks'));
+		$type = phenix_abilities_content_type(sanitize_key($input['post_type'] ?? 'page'));
+		if (!$type) return new WP_Error('phenix_unknown_type', __('No post type with this name is shown in REST.', 'pds-blocks'));
 		$posts = get_posts(array(
 			'post_type'      => $type->name,
 			'post_status'    => array('publish', 'draft', 'pending', 'private', 'future'),
@@ -499,6 +536,7 @@ if (!function_exists('phenix_abilities_list_content')) :
 			's'              => sanitize_text_field($input['search'] ?? ''),
 			'perm'           => 'editable',
 		));
+		$posts = array_values(array_filter($posts, function ($post) { return current_user_can('edit_post', $post->ID); }));
 		return array('posts' => array_map(function ($post) {
 			return array('id' => $post->ID, 'title' => $post->post_title, 'status' => $post->post_status, 'parent' => $post->post_parent, 'url' => get_permalink($post), 'template' => (string) get_post_meta($post->ID, '_wp_page_template', true));
 		}, $posts));
@@ -513,7 +551,7 @@ if (!function_exists('phenix_abilities_edit_can')) :
 	*/
 	function phenix_abilities_edit_can($input = array()) {
 		$post = get_post(absint($input['id'] ?? 0));
-		if (!$post || !current_user_can('edit_post', $post->ID)) return false;
+		if (!$post || !phenix_abilities_content_type($post->post_type) || !current_user_can('edit_post', $post->ID)) return false;
 		if (in_array($input['status'] ?? '', array('publish', 'private'), true)) return current_user_can(get_post_type_object($post->post_type)->cap->publish_posts);
 		return true;
 	}
@@ -525,7 +563,7 @@ if (!function_exists('phenix_abilities_edit_can')) :
 	*/
 	function phenix_abilities_trash_can($input = array()) {
 		$post = get_post(absint($input['id'] ?? 0));
-		return $post && current_user_can('delete_post', $post->ID);
+		return $post && phenix_abilities_content_type($post->post_type) && current_user_can('delete_post', $post->ID);
 	}
 endif;
 
@@ -835,12 +873,14 @@ if (!function_exists('phenix_abilities_set_menu')) :
 		foreach ($items as $index => $item) {
 			$page_id = absint($item['page_id'] ?? 0);
 			/* translators: %d: item position */
-			if ($page_id && get_post_status($page_id) !== 'publish') return new WP_Error('phenix_menu_item', sprintf(__('Item %d: the page is not published.', 'pds-blocks'), $index));
+			if ($page_id && (get_post_type($page_id) !== 'page' || get_post_status($page_id) !== 'publish')) return new WP_Error('phenix_menu_item', sprintf(__('Item %d: the page is not published.', 'pds-blocks'), $index));
 			/* translators: %d: item position */
 			if (!$page_id && empty($item['url'])) return new WP_Error('phenix_menu_item', sprintf(__('Item %d needs a page_id or a url.', 'pds-blocks'), $index));
 			/* translators: %d: item position */
 			if (isset($item['parent']) && (int) $item['parent'] >= $index) return new WP_Error('phenix_menu_item', sprintf(__('Item %d: parent must be the position of an earlier item.', 'pds-blocks'), $index));
 		}
+
+		if ($name === '') return new WP_Error('phenix_menu_name', __('The menu needs a name.', 'pds-blocks'));
 
 		//====> The Menu: Existing Items Are Removed, Then the New Ones Added in Order <====//
 		$menu    = wp_get_nav_menu_object($name);
@@ -920,6 +960,8 @@ if (!function_exists('phenix_abilities_update_template')) :
 		$template = get_block_template(get_stylesheet() . '//' . sanitize_key($input['name'] ?? ''), $type);
 		if (!$template) return new WP_Error('phenix_unknown_template', __('The theme has no template with this name (see list-templates).', 'pds-blocks'));
 
+		if ($template->wp_id && !current_user_can('edit_post', $template->wp_id)) return new WP_Error('phenix_forbidden_template', __('You are not allowed to edit this template.', 'pds-blocks'));
+
 		//====> Check the Markup Before Saving <====//
 		$check = phenix_abilities_check_markup((string) ($input['content'] ?? ''));
 		if (!$check['valid']) return new WP_Error('phenix_invalid_markup', __('The markup has errors; nothing was saved.', 'pds-blocks'), $check);
@@ -956,6 +998,10 @@ if (!function_exists('phenix_abilities_upload_media')) :
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$url = esc_url_raw($input['url'] ?? '');
 
+		//====> The Post to Attach It To, Checked Before Anything Is Downloaded <====//
+		$post_id = absint($input['post_id'] ?? 0);
+		if ($post_id && !phenix_abilities_can_attach($post_id)) return new WP_Error('phenix_unknown_post', __('No post with this id, or you cannot edit it.', 'pds-blocks'));
+
 		//====> Base64 Data: Written to a Temporary File, No Larger Than the Upload Limit <====//
 		if (!empty($input['data'])) {
 			$bytes = base64_decode(preg_replace('/^data:[^,]*,/', '', (string) $input['data']), true);
@@ -969,6 +1015,10 @@ if (!function_exists('phenix_abilities_upload_media')) :
 			if (!wp_http_validate_url($url)) return new WP_Error('phenix_bad_url', __('Give a public http or https URL of an image, or its base64 data.', 'pds-blocks'));
 			$file = download_url($url, 30);
 			if (is_wp_error($file)) return $file;
+			if (filesize($file) > wp_max_upload_size()) {
+				wp_delete_file($file);
+				return new WP_Error('phenix_too_large', __('The image is larger than the upload limit.', 'pds-blocks'));
+			}
 		}
 
 		//====> Images Only: the Type Comes from the File, Not from the URL <====//
@@ -981,7 +1031,7 @@ if (!function_exists('phenix_abilities_upload_media')) :
 
 		$title = sanitize_text_field($input['title'] ?? '');
 		$name  = sanitize_file_name(($title !== '' ? $title : pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_FILENAME)) ?: 'image');
-		$id    = media_handle_sideload(array('name' => $name . '.' . $types[$mime], 'tmp_name' => $file), absint($input['post_id'] ?? 0), $title !== '' ? $title : null);
+		$id    = media_handle_sideload(array('name' => $name . '.' . $types[$mime], 'tmp_name' => $file), $post_id, $title !== '' ? $title : null);
 		if (is_wp_error($id)) {
 			wp_delete_file($file);
 			return $id;
