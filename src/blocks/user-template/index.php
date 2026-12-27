@@ -15,17 +15,17 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_user_template_render($attributes, $content, $block) {
+function phenix_user_template_render($attributes, $content, $block) {
     //===> Query and Card Template from Users Query <===//
     $query = $block->context['phenix/usersQuery'] ?? array();
-    $template_part = pds_blocks_template_slug($block->context['phenix/usersTemplatePart'] ?? '');
+    $template_part = phenix_blocks_template_slug($block->context['phenix/usersTemplatePart'] ?? '');
 
     //===> Theme Template Part per User <===//
-    if ($template_part !== '') return pds_users_query_parts($query, $template_part);
+    if ($template_part !== '') return phenix_users_query_parts($query, $template_part);
 
     //===> The Inner Blocks per User (core/null renders the inner blocks only, as core's Post Template does) <===//
     $markup = '';
-    foreach (get_users(pds_users_query_args($query)) as $user) {
+    foreach (get_users(phenix_users_query_args($query)) as $user) {
         $block_instance = $block->parsed_block;
         $block_instance['blockName'] = 'core/null';
         $markup .= (new WP_Block($block_instance, array('phenix/userId' => $user->ID)))->render(array('dynamic' => false));
@@ -35,14 +35,14 @@ function pds_user_template_render($attributes, $content, $block) {
 }
 
 //==== Block Bindings Source: User Data ====//
-if (!function_exists('pds_user_data_binding')) :
+if (!function_exists('phenix_user_data_binding')) :
     /**
      * Value of a user field for a block bound to phenix/user-data, for the user in the phenix/userId context.
      * Only public profile fields are offered; text is escaped, URLs are left to the HTML API that sets them.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string|null
     */
-    function pds_user_data_binding($source_args, $block_instance, $attribute_name) {
+    function phenix_user_data_binding($source_args, $block_instance, $attribute_name) {
         $user_id = (int) ($block_instance->context['phenix/userId'] ?? 0);
         $user = $user_id ? get_userdata($user_id) : false;
         if (!$user) return null;
@@ -65,14 +65,14 @@ if (!function_exists('pds_user_data_binding')) :
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_user_data_binding_register() {
+    function phenix_user_data_binding_register() {
         if (!function_exists('register_block_bindings_source')) return;
         register_block_bindings_source('phenix/user-data', array(
             'label'              => __('User Data', 'pds-blocks'),
-            'get_value_callback' => 'pds_user_data_binding',
+            'get_value_callback' => 'phenix_user_data_binding',
             'uses_context'       => array('phenix/userId'),
         ));
     }
 
-    add_action('init', 'pds_user_data_binding_register');
+    add_action('init', 'phenix_user_data_binding_register');
 endif;

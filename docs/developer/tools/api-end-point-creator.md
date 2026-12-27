@@ -7,10 +7,10 @@ source_modified: 2025-01-10
 
 # API End-Point
 
-`pds_add_api()` registers a REST route under the plugin's namespace, `pds-blocks/v2`, with one callback for reading and one for writing. Call it on `rest_api_init`.
+`phenix_add_api()` registers a REST route under the plugin's namespace, `pds-blocks/v2`, with one callback for reading and one for writing. Call it on `rest_api_init`.
 
 ```php
-pds_add_api(array(
+phenix_add_api(array(
     'api_slug'   => '/my-data',          // route: /wp-json/pds-blocks/v2/my-data
     'api_props'  => array(),             // "args" of the write routes (validation, sanitising)
     'get_method' => 'my_data_get',       // GET
@@ -35,7 +35,7 @@ Make `write_prem` check a capability and the REST nonce (`X-WP-Nonce`), as the p
 
 ```php
 add_action('rest_api_init', function () {
-    pds_add_api(array(
+    phenix_add_api(array(
         'api_slug'   => '/my-data',
         'api_props'  => array('value' => array('sanitize_callback' => 'sanitize_text_field')),
         'get_method' => fn() => array('value' => get_option('my_data', '')),
@@ -50,16 +50,16 @@ add_action('rest_api_init', function () {
 ```
 
 ```js
-// In the admin or the editor (PDS_WP_KEY carries the REST nonce)
+// In the admin or the editor (PHENIX_WP_KEY carries the REST nonce)
 const data = await wp.apiFetch({ path: '/pds-blocks/v2/my-data' });
 await wp.apiFetch({ path: '/pds-blocks/v2/my-data', method: 'POST', data: { value: 'new' } });
 ```
 
 ## The plugin's own endpoint
 
-`/wp-json/pds-blocks/v2/options` is built with `pds_add_api()` in `admin/pds-admin.php`:
+`/wp-json/pds-blocks/v2/options` is built with `phenix_add_api()` in `admin/pds-admin.php`:
 
-- **GET** returns every option of the [options list](/developer/options) that is marked for the API. It needs `edit_posts` (the block editor reads it, so editors and authors can); `pds_gfonts_api_key` is left out for users without `manage_options`.
+- **GET** returns every option of the [options list](/developer/options) that is marked for the API. It needs `edit_posts` (the block editor reads it, so editors and authors can); `phenix_gfonts_api_key` is left out for users without `manage_options`.
 - **POST** saves the request's parameters that are options of that list; any other name is skipped and listed in the response's `skipped` array. It needs `manage_options` and a valid REST nonce.
 
 The editor controls and the Design System / Data Manager pages read and save their settings through it.

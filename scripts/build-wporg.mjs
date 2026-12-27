@@ -8,9 +8,9 @@
  * Takes the committed files (git ls-files, with their working-tree content), leaves out the dev files the
  * GitHub release also leaves out, plus the GitHub updater, the "Update URI" header and source maps
  * (WordPress.org updates the plugin itself and does not allow a plugin updater of its own), and the
- * PDS_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
+ * PHENIX_BLOCKS_FLAGS_URL line, so the WordPress.org package loads no flag images from jsDelivr.
  * Also left out: the Custom Code block (WordPress.org does not allow saving arbitrary code), the old names in
- * inc/pds-legacy.php, the import of posts of unregistered types, the bundled translations (translate.wordpress.org delivers them), the sample post template
+ * inc/pds-legacy.php and inc/pds-legacy-functions.php, the import of posts of unregistered types, the bundled translations (translate.wordpress.org delivers them), the sample post template
  * of the default options, and Google Fonts as a default (off until chosen).
  * Usage: npm run dist:wporg
  */
@@ -30,7 +30,7 @@ const excluded = [
     'docs/', 'scripts/', 'skills/', 'wiki/', 'tests/', 'info-private/', 'node_modules/',
     'package.json', 'wrangler.jsonc', 'package-lock.json', 'webpack.config.js', 'typescript.webpack.js', 'typescript.webpack.ext.js',
     'AGENTS.md', 'README.md', 'src/scripts/', 'src/sass/', 'src/animations/',
-    'inc/pds-updater.php', 'inc/pds-legacy.php', 'languages/',
+    'inc/pds-updater.php', 'inc/pds-legacy.php', 'inc/pds-legacy-functions.php', 'languages/',
     'src/blocks/custom-code/', 'assets/js/blocks/custom-code/',
 ];
 
@@ -67,7 +67,7 @@ const textDomain = text => text
 
 //===> Stay off while the GitHub copy is active: both have the same functions and blocks, and loading both is a fatal error <===//
 const standDown = `//===> The GitHub copy of Phenix Blocks (pds-blocks.php) is active: this copy stays off <===//
-if (defined('PDS_BLOCKS_PATH') || array_filter(
+if (defined('PHENIX_BLOCKS_PATH') || defined('PDS_BLOCKS_PATH') || array_filter(
 	array_merge((array) get_option('active_plugins', array()), is_multisite() ? array_keys((array) get_site_option('active_sitewide_plugins', array())) : array()),
 	function ($file) { return basename($file) === 'pds-blocks.php' && file_exists(WP_PLUGIN_DIR . '/' . $file); }
 )) {
@@ -84,14 +84,14 @@ const changes = {
     'pds-blocks.php': text => {
         text = strip(text, /^[ \t]*\*?[ \t]*Update URI:.*\r?\n/m, 'The Update URI header');
         text = strip(text, /^[ \t]*\*?[ \t]*Domain Path:.*\r?\n/m, 'The Domain Path header');
-        text = strip(text, /^\/\/===> Import: .*\r?\nadd_filter\('pds_import_unregistered_types'.*\r?\n/m, 'The import filter line');
-        text = strip(text, /^if \(!defined\('PDS_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, 'The flags URL line');
+        text = strip(text, /^\/\/===> Import: .*\r?\nadd_filter\('phenix_import_unregistered_types'.*\r?\n/m, 'The import filter line');
+        text = strip(text, /^if \(!defined\('PHENIX_BLOCKS_FLAGS_URL'\)\).*\r?\n/m, 'The flags URL line');
         text = swap(text, /^([ \t]*\*?[ \t]*Plugin Name:[ \t]*).*$/m, `$1${pluginName}`, 'The Plugin Name header');
         text = swap(text, /^([ \t]*\*?[ \t]*Author:[ \t]*).*$/m, `$1${author}`, 'The Author header');
         text = swap(text, /^([ \t]*\*?[ \t]*Text Domain:[ \t]*)pds-blocks/m, `$1${slug}`, 'The Text Domain header');
         text = swap(text, /^(?=\/\/====> Define Constants <====\/\/)/m, () => standDown, 'The constants heading');
         //===> PHP declares a top-level function before the check above runs, so it must be conditional <===//
-        text = swap(text, /^function pds_blocks_activate\(\) \{[\s\S]*?^\}/m, code => `if (!function_exists('pds_blocks_activate')) {\n${code}\n}`, 'pds_blocks_activate()');
+        text = swap(text, /^function phenix_blocks_activate\(\) \{[\s\S]*?^\}/m, code => `if (!function_exists('phenix_blocks_activate')) {\n${code}\n}`, 'phenix_blocks_activate()');
         return text.replace(/\r?\n/g, text.includes('\r\n') ? '\r\n' : '\n');
     },
     'readme.txt': text => swap(text, /^=== .* ===/, `=== ${pluginName} ===`, 'The readme title'),
@@ -105,15 +105,15 @@ const changes = {
     },
     'assets/json/pds-defaults-existing.json': text => {
         const existing = JSON.parse(text);
-        existing.pds_block_patterns = [];
-        for (const type of existing.pds_types) delete type.template;
+        existing.phenix_block_patterns = [];
+        for (const type of existing.phenix_types) delete type.template;
         return JSON.stringify(existing);
     },
     'assets/json/pds-defaults.json': text => {
         const defaults = JSON.parse(text);
         //===> No request to Google before the site owner chooses a Google font <===//
-        defaults.pds_gfonts = '';
-        Object.assign(defaults.pds_fonts, { style: 'somar-sans', style_rtl: 'somar-sans' });
+        defaults.phenix_gfonts = '';
+        Object.assign(defaults.phenix_fonts, { style: 'somar-sans', style_rtl: 'somar-sans' });
         return JSON.stringify(defaults);
     },
 };

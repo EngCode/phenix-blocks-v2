@@ -9,16 +9,16 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 
 //==== Block Render ====//
 /**
- * Taxonomies block. Saved before PB-505 (no inner blocks): rendered as before by pds_taxonomies_render_legacy(), with the
+ * Taxonomies block. Saved before PB-505 (no inner blocks): rendered as before by phenix_taxonomies_render_legacy(), with the
  * Card Template it saved ("_placeholder" when none was saved). Since PB-505 its Grid Row and Card are rendered in
- * $content (the Card repeats per term, pds_taxonomies_cards()).
+ * $content (the Card repeats per term, phenix_taxonomies_cards()).
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_taxonomies_render($block_attributes, $content, $block = null) {
+function phenix_taxonomies_render($block_attributes, $content, $block = null) {
     if (!$block || empty($block->parsed_block['innerBlocks'])) {
         if ($block) $block_attributes['template_part'] = $block->parsed_block['attrs']['template_part'] ?? '_placeholder';
-        return pds_taxonomies_render_legacy($block_attributes);
+        return phenix_taxonomies_render_legacy($block_attributes);
     }
     return $content;
 }
@@ -31,7 +31,7 @@ function pds_taxonomies_render($block_attributes, $content, $block = null) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return WP_Term[]
 */
-function pds_taxonomies_terms($query, $post_id = 0) {
+function phenix_taxonomies_terms($query, $post_id = 0) {
     static $runs = array();
     $query = (array) $query;
     if (!empty($query['current_post'])) {
@@ -55,14 +55,14 @@ function pds_taxonomies_terms($query, $post_id = 0) {
 
 //==== The Card per Term ====//
 /**
- * The terms of a Taxonomies block for its Card (pds_card_render()): the Card Template per term (with the term as its
+ * The terms of a Taxonomies block for its Card (phenix_card_render()): the Card Template per term (with the term as its
  * args, as before), or the Card's inner blocks per term with phenix/termId in context. No wrapper per term.
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_taxonomies_cards($block) {
-    $terms = pds_taxonomies_terms($block->context['phenix/taxonomiesQuery'] ?? array(), $block->context['postId'] ?? 0);
-    $template_part = pds_blocks_template_slug($block->context['phenix/taxonomiesTemplatePart'] ?? '');
+function phenix_taxonomies_cards($block) {
+    $terms = phenix_taxonomies_terms($block->context['phenix/taxonomiesQuery'] ?? array(), $block->context['postId'] ?? 0);
+    $template_part = phenix_blocks_template_slug($block->context['phenix/taxonomiesTemplatePart'] ?? '');
 
     $markup = '';
     foreach ($terms as $term) {
@@ -87,7 +87,7 @@ function pds_taxonomies_cards($block) {
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_taxonomies_render_legacy($block_attributes) {
+function phenix_taxonomies_render_legacy($block_attributes) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();
 
@@ -96,7 +96,7 @@ function pds_taxonomies_render_legacy($block_attributes) {
     $grid_classes = "";
 
     //===> Render Options <===//
-    $renderedProps = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
+    $renderedProps = phenix_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
 
     //===> Get Rendered Attributes <===//
     $slider_attrs = $renderedProps["slider_attrs"]; 
@@ -122,7 +122,7 @@ function pds_taxonomies_render_legacy($block_attributes) {
     //===> Create New Query <===//
     $categories = get_terms($block_attributes['query']);
     if (empty($categories) || is_wp_error($categories)) { ob_end_clean(); return ''; }
-    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
+    $template_part = phenix_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Grid Wrapper <===//
     if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()

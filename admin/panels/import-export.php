@@ -111,7 +111,7 @@
                 <!-- Permanent Deletion [off: posts go to the trash] -->
                 <div class="col-12 mt-10">
                     <label class="mb-0 small fs-14 option-control flexbox align-center-y weight-medium" data-type="switch">
-                        <input type="checkbox" name="pds_remove_permanently" value="1" />
+                        <input type="checkbox" name="phenix_remove_permanently" value="1" />
                         <span class="switch"></span>
                         <?php echo esc_html__('Delete permanently (skip the trash)', "pds-blocks"); ?>
                     </label>
@@ -131,23 +131,23 @@
                 <p class="fs-16"><?php echo esc_html__('Adds a Services post type, six services, three posts with cover images, and Home, About, Services, Contact and Blog pages built from the Phenix patterns, and sets the front page. Remove takes all of it away again.', "pds-blocks"); ?></p>
             </div>
             <!-- Buttons -->
-            <?php $pds_demo_url = wp_nonce_url(admin_url('admin-post.php?action=pds_demo_content'), 'pds_demo_content'); ?>
+            <?php $phenix_demo_url = wp_nonce_url(admin_url('admin-post.php?action=phenix_demo_content'), 'phenix_demo_content'); ?>
             <div class="flexbox px-group radius-sm fluid">
-                <?php if (get_option('pds_demo_content')) : ?>
-                <a href="<?php echo esc_url(add_query_arg('do', 'remove', $pds_demo_url)); ?>" class="btn dark radius-sm col-12 tx-align-center"><?php echo esc_html__('Remove Demo Content', "pds-blocks"); ?></a>
+                <?php if (get_option('phenix_demo_content')) : ?>
+                <a href="<?php echo esc_url(add_query_arg('do', 'remove', $phenix_demo_url)); ?>" class="btn dark radius-sm col-12 tx-align-center"><?php echo esc_html__('Remove Demo Content', "pds-blocks"); ?></a>
                 <?php else : ?>
-                <a href="<?php echo esc_url(add_query_arg('do', 'install', $pds_demo_url)); ?>" class="btn primary radius-sm col-12 tx-align-center"><?php echo esc_html__('Install Demo Content', "pds-blocks"); ?></a>
+                <a href="<?php echo esc_url(add_query_arg('do', 'install', $phenix_demo_url)); ?>" class="btn primary radius-sm col-12 tx-align-center"><?php echo esc_html__('Install Demo Content', "pds-blocks"); ?></a>
                 <?php endif; ?>
             </div>
             <?php
                 //===> Result of the last request <===//
-                $pds_demo_result = isset($_GET['pds-demo']) ? sanitize_key(wp_unslash($_GET['pds-demo'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a message key, nothing is changed
-                $pds_demo_messages = array(
+                $phenix_demo_result = isset($_GET['phenix-demo']) ? sanitize_key(wp_unslash($_GET['phenix-demo'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a message key, nothing is changed
+                $phenix_demo_messages = array(
                     'installed' => __('The demo content is installed.', 'pds-blocks'),
                     'removed'   => __('The demo content is removed (posts and pages are in the trash).', 'pds-blocks'),
                     'exists'    => __('The demo content is already installed.', 'pds-blocks'),
                 );
-                if (isset($pds_demo_messages[$pds_demo_result])) echo '<p class="fs-14 mt-15 mb-0 color-success">' . esc_html($pds_demo_messages[$pds_demo_result]) . '</p>';
+                if (isset($phenix_demo_messages[$phenix_demo_result])) echo '<p class="fs-14 mt-15 mb-0 color-success">' . esc_html($phenix_demo_messages[$phenix_demo_result]) . '</p>';
             ?>
         </div>
         <!-- // Widget -->

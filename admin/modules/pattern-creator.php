@@ -8,14 +8,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //===> Add Pattern Method <===//
-if (!function_exists('pds_add_pattern')) :
+if (!function_exists('phenix_add_pattern')) :
     /**
      * Register a block pattern as phenix/{name} on init
      * @since Phenix WP 1.0
      * @return void
     */ 
 
-    function pds_add_pattern($name, $options) {
+    function phenix_add_pattern($name, $options) {
         add_action('init', function () use ($name, $options) {
             //==== Get Options ====//
             $title   = $options["title"];

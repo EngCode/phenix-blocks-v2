@@ -7,10 +7,10 @@ source_modified: 2025-01-10
 
 # Users Roles List
 
-The plugin copies the site's user roles into the `pds_users_roles` option, so themes and editor controls can list them without loading `WP_Roles`. `pds_users_roles_register()` refreshes it on every `init` (WordPress writes the option only when the roles changed).
+The plugin copies the site's user roles into the `phenix_users_roles` option, so themes and editor controls can list them without loading `WP_Roles`. `phenix_users_roles_register()` refreshes it on every `init` (WordPress writes the option only when the roles changed).
 
 ```php
-$roles = get_option('pds_users_roles');
+$roles = get_option('phenix_users_roles');
 
 foreach ($roles as $slug => $role) {
     echo esc_html($slug . ': ' . translate_user_role($role['name']));

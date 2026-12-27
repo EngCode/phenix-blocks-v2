@@ -5,11 +5,11 @@ verified: 2026-12-01
 
 # Taxonomies
 
-`pds_tax_create()` registers a taxonomy. **Data Manager → Taxonomies** uses it for each enabled entry. Like `pds_cpt_create()`, it hooks itself to `init`.
+`phenix_tax_create()` registers a taxonomy. **Data Manager → Taxonomies** uses it for each enabled entry. Like `phenix_cpt_create()`, it hooks itself to `init`.
 
 ```php
-if (function_exists('pds_tax_create')) {
-    pds_tax_create(array(
+if (function_exists('phenix_tax_create')) {
+    phenix_tax_create(array(
         'name'         => 'service-type',          // taxonomy key, also the URL slug (required)
         'label'        => 'Service Types',         // menu and plural name (required)
         'singular'     => 'Service Type',
@@ -30,4 +30,4 @@ if (function_exists('pds_tax_create')) {
 
 Each taxonomy is public. It shows in the REST API (the block editor), in the admin list columns and in the tag cloud, and it has a query var.
 
-Taxonomies added on the Data Manager screen are stored in the `pds_taxonomies` option; see [Custom Taxonomies](/editor/data-manager/custom-taxonomies). To give the terms custom fields, see [Meta Boxes](./meta-boxes).
+Taxonomies added on the Data Manager screen are stored in the `phenix_taxonomies` option; see [Custom Taxonomies](/editor/data-manager/custom-taxonomies). To give the terms custom fields, see [Meta Boxes](./meta-boxes).

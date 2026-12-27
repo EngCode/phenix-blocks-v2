@@ -26,7 +26,7 @@ Lists site users (for example a team page). As in [Posts Query](./query.md) and 
 
 The block saves its inner blocks (a Grid Row holding the Card) with no wrapper of its own. The Card renders the users on the server (or User Template in blocks saved before 1.7.0).
 
-The query only uses the options above (`pds_users_query_args()`): roles, order, order by, max items and has posts. Any other key in the `query` attribute is ignored.
+The query only uses the options above (`phenix_users_query_args()`): roles, order, order by, max items and has posts. Any other key in the `query` attribute is ignored.
 
 ## Older saved blocks
 
@@ -44,7 +44,7 @@ There were no saved uses of Users Query on the 22 local sites (revisions include
 |---|---|
 | Name | `phenix/users-query` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_users_query_render` in `src/blocks/users-query/index.php`) |
+| Rendering | dynamic (PHP: `phenix_users_query_render` in `src/blocks/users-query/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | any |

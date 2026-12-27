@@ -8,14 +8,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Default Options <====//
-if (!function_exists('pds_toggle_controls')) :
+if (!function_exists('phenix_toggle_controls')) :
     /**
      * Print on/off switches (Phenix option controls) for a settings form
      * @since Phenix Blocks 1.0
      * @return void
     */
 
-    function pds_toggle_controls($controls_list) {
+    function phenix_toggle_controls($controls_list) {
         foreach ($controls_list as $control_item) {
             //===> Get Options <===//
             $isChecked = isset($control_item["value"]) ? (bool) $control_item["value"] : (bool) get_option($control_item["name"]);

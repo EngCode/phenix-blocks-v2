@@ -21,7 +21,7 @@ const TEMPLATE = [
     ]],
 ];
 
-//===> REST Arguments from the Block Query (the editor preview; the front end uses pds_users_query_args()) <===//
+//===> REST Arguments from the Block Query (the editor preview; the front end uses phenix_users_query_args()) <===//
 const REST_ORDERBY = {ID: 'id', login: 'slug', email: 'email', url: 'url', registered: 'registered_date', display_name: 'name'};
 const restQuery = (query = {}) => {
     const args = {per_page: Math.min(parseInt(query.number) || 10, 100), _fields: 'id,name,description,avatar_urls,link,url'};

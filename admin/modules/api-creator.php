@@ -7,14 +7,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Default Options <====//
-if (!function_exists('pds_add_api')) :
+if (!function_exists('phenix_add_api')) :
     /**
      * Register a REST route under pds-blocks/v2 with one callback for reading and one for writing
      * @since Phenix Blocks 1.0
      * @return void
     */
 
-    function pds_add_api($options) {
+    function phenix_add_api($options) {
         /*===> Options List 
           **** api_slug,
           **** api_props,

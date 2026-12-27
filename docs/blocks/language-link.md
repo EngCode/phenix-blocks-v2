@@ -35,7 +35,7 @@ A language with no usable link is left out.
 |---|---|
 | Name | `phenix/language-link` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_language_link_render` in `src/blocks/language-link/index.php`) |
+| Rendering | dynamic (PHP: `phenix_language_link_render` in `src/blocks/language-link/index.php`) |
 | API version | 3 |
 | Parent | [Language List](./language-list.md) |
 | Inner blocks | none |

@@ -63,24 +63,24 @@ export const addAdminContent = async (page, url) => {
     const activate = page.locator('.theme[data-slug="twentytwentyfive"] a.activate');
     if (await activate.count()) await page.goto(new URL(await activate.first().getAttribute('href'), page.url()).href, { waitUntil: 'domcontentloaded' });
     await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => window.wp?.apiFetch && window.PDS_WP_KEY);
+    await page.waitForFunction(() => window.wp?.apiFetch && window.PHENIX_WP_KEY);
     await page.evaluate(async () => {
         const send = (path, data) => wp.apiFetch({ path, method: 'POST', data });
         const supports = ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'];
         await send('/wp/v2/settings', { title: 'My WordPress Website' });
         await send('/pds-blocks/v2/options', {
             //===> Off, as on a Site with a Stable Version <===//
-            pds_update_prerelease: '',
-            pds_types: [
+            phenix_update_prerelease: '',
+            phenix_types: [
                 { enable: true, name: 'services', singular: 'service', label: 'Services', 'label-singular': 'Service', menu_icon: 'admin-tools', taxonomies: ['service-type'], supports, has_archive: true },
                 { enable: true, name: 'projects', singular: 'project', label: 'Projects', 'label-singular': 'Project', menu_icon: 'portfolio', taxonomies: ['industry'], supports, has_archive: true },
                 { enable: true, name: 'team', singular: 'member', label: 'Team', 'label-singular': 'Member', menu_icon: 'groups', taxonomies: [], supports, has_archive: false },
             ],
-            pds_taxonomies: [
+            phenix_taxonomies: [
                 { enable: true, name: 'service-type', singular: 'service-type', label: 'Service Types', 'label-singular': 'Service Type', post_types: ['services'], hierarchical: true },
                 { enable: true, name: 'industry', singular: 'industry', label: 'Industries', 'label-singular': 'Industry', post_types: ['projects'], hierarchical: true },
             ],
-            pds_metabox: [
+            phenix_metabox: [
                 { enable: true, name: 'project-details', label: 'Project Details', datatype: ['posts'], post_types: ['projects'], position: 'normal', fields: [
                     { name: 'client', label: 'Client', type: 'text', width: 'half', help: 'The name shown on the project page.', placeholder: 'Blue Door Studio' },
                     { name: 'finished', label: 'Finished on', type: 'date', width: 'half' },

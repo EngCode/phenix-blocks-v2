@@ -9,9 +9,9 @@ source_modified: 2025-01-10
 
 ## Loading screen (WordPress)
 
-Turn it on under **Design System → Loading Screen → Enable Loading Screen**. The plugin then prints a full-screen overlay at the top of `<body>` on front-end pages (not in the admin, the editor, the Customizer preview, feeds, embeds, AJAX or REST requests), and adds the `pds-loader` class to `<body>`.
+Turn it on under **Design System → Loading Screen → Enable Loading Screen**. The plugin then prints a full-screen overlay at the top of `<body>` on front-end pages (not in the admin, the editor, the Customizer preview, feeds, embeds, AJAX or REST requests), and adds the `phenix-loader` class to `<body>`.
 
-Settings (the `pds_loading` option):
+Settings (the `phenix_loading` option):
 
 | Setting | Default |
 |---|---|

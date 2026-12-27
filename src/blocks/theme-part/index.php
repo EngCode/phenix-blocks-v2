@@ -12,12 +12,12 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_theme_part_render($block_attributes, $content) {
+function phenix_theme_part_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();
 
     //===> Get Part <===//
-    get_template_part('template-parts/'.pds_blocks_template_slug($block_attributes['part_name'] ?? ''), null, $block_attributes);
+    get_template_part('template-parts/'.phenix_blocks_template_slug($block_attributes['part_name'] ?? ''), null, $block_attributes);
 
     //===> Stop Collecting Data <===//
     $blockOutput = ob_get_clean();

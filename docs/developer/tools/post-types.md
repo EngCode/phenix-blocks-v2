@@ -5,11 +5,11 @@ verified: 2026-12-01
 
 # Post Types
 
-`pds_cpt_create()` registers a post type. It is what **Data Manager → Post Types** uses for each enabled entry, and a theme or plugin can call it directly. The function hooks itself to `init`, so call it any time before `init` runs, for example straight from `functions.php`.
+`phenix_cpt_create()` registers a post type. It is what **Data Manager → Post Types** uses for each enabled entry, and a theme or plugin can call it directly. The function hooks itself to `init`, so call it any time before `init` runs, for example straight from `functions.php`.
 
 ```php
-if (function_exists('pds_cpt_create')) {
-    pds_cpt_create(array(
+if (function_exists('phenix_cpt_create')) {
+    phenix_cpt_create(array(
         'name'          => 'services',          // post type key (required)
         'label'         => 'Services',          // menu and plural name (required)
         'singular'      => 'Service',           // singular name
@@ -44,7 +44,7 @@ Use WordPress's `register_post_type()` instead if you need other settings.
 
 ## Through the Data Manager
 
-Types added on the Data Manager screen are stored in the `pds_types` option and registered on every request; see [Custom Post Types](/editor/data-manager/custom-post-types). The screen can also do two things the function can't:
+Types added on the Data Manager screen are stored in the `phenix_types` option and registered on every request; see [Custom Post Types](/editor/data-manager/custom-post-types). The screen can also do two things the function can't:
 - **Disable the block editor** for a type (`disable-editor`).
 - **Replace the core Posts menu**: an entry named `post` hides the default **Posts** menu.
 

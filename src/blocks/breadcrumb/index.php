@@ -8,14 +8,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== The Breadcrumb Items of the Page Being Viewed ====//
-if (!function_exists('pds_breadcrumb_items')) :
+if (!function_exists('phenix_breadcrumb_items')) :
     /**
      * The breadcrumb items, from the home page to the page being viewed. Page Head and the Breadcrumb block print them.
-     * Each item: label (HTML a post title may have; cleaned again when printed), url (empty for no link), and home / current flags. Filterable with pds_breadcrumb_items.
+     * Each item: label (HTML a post title may have; cleaned again when printed), url (empty for no link), and home / current flags. Filterable with phenix_breadcrumb_items.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return array
     */
-    function pds_breadcrumb_items() {
+    function phenix_breadcrumb_items() {
         $items = array();
 
         //===> Home <===//
@@ -27,7 +27,7 @@ if (!function_exists('pds_breadcrumb_items')) :
                 $type = get_post_type_object(get_post_type());
                 if ($type) $items[] = array('label' => esc_html($type->labels->name), 'url' => (string) get_post_type_archive_link(get_post_type()), 'link' => true);
             } else {
-                $items[] = array('label' => wp_kses_post(PDS_Optimizer::archive_title()), 'url' => '');
+                $items[] = array('label' => wp_kses_post(Phenix_Optimizer::archive_title()), 'url' => '');
             }
         }
 
@@ -43,18 +43,18 @@ if (!function_exists('pds_breadcrumb_items')) :
             $items[] = array('label' => wp_kses_post(get_the_title()), 'url' => '', 'current' => true);
         }
 
-        return (array) apply_filters('pds_breadcrumb_items', $items);
+        return (array) apply_filters('phenix_breadcrumb_items', $items);
     }
 endif;
 
 //==== Breadcrumb Items as List Items ====//
-if (!function_exists('pds_breadcrumb_list_items')) :
+if (!function_exists('phenix_breadcrumb_list_items')) :
     /**
      * The items as <li> elements. $home_icon is the class list of the home item (empty for none).
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_breadcrumb_list_items($items, $home_icon = 'fas fa-home tx-icon', $hide_home = false, $hide_current = false) {
+    function phenix_breadcrumb_list_items($items, $home_icon = 'fas fa-home tx-icon', $hide_home = false, $hide_current = false) {
         $html = '';
         foreach ($items as $item) {
             if (($hide_home && !empty($item['home'])) || ($hide_current && !empty($item['current']))) continue;
@@ -68,14 +68,14 @@ if (!function_exists('pds_breadcrumb_list_items')) :
 endif;
 
 //==== Block Render ====//
-if (!function_exists('pds_breadcrumb_render')) :
+if (!function_exists('phenix_breadcrumb_render')) :
     /**
      * Breadcrumb block: a <nav> with the items. In the editor (a REST request) sample items stand in for the page's.
      * Yoast SEO's breadcrumb is used when it is active, as in Page Head.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_breadcrumb_render($block_attributes, $content) {
+    function phenix_breadcrumb_render($block_attributes, $content) {
         $block_attributes = (array) $block_attributes;
         $setting = isset($block_attributes['setting']) && is_array($block_attributes['setting']) ? $block_attributes['setting'] : array();
         $in_editor = function_exists('wp_is_serving_rest_request') && wp_is_serving_rest_request();
@@ -84,7 +84,7 @@ if (!function_exists('pds_breadcrumb_render')) :
         //===> Wrapper: saved by the editor since 2.0.0-alpha.2; Breadcrumbs saved before it get their classes from the deprecated PHP renderer <===//
         $wrapper = trim((string) $content);
         if ($wrapper === '' || !preg_match('#^<nav\b[^>]*>\s*</nav>$#i', $wrapper)) {
-            $rendered = pds_blocks_options_render(array_diff_key($block_attributes, array('setting' => 1)), '', 'wp-block-phenix-breadcrumb pds-breadcrumb ', true);
+            $rendered = phenix_blocks_options_render(array_diff_key($block_attributes, array('setting' => 1)), '', 'wp-block-phenix-breadcrumb pds-breadcrumb ', true);
             $wrapper = '<nav class="'.esc_attr(trim($rendered['grid_classes'])).'" aria-label="'.esc_attr__('Breadcrumb', 'pds-blocks').'"></nav>';
         }
 
@@ -98,12 +98,12 @@ if (!function_exists('pds_breadcrumb_render')) :
             array('label' => is_rtl() ? esc_html__('الرئيسية', 'pds-blocks') : esc_html__('Home', 'pds-blocks'), 'url' => '#', 'home' => true),
             array('label' => esc_html__('Section', 'pds-blocks'), 'url' => '#'),
             array('label' => esc_html__('Current Page', 'pds-blocks'), 'url' => '', 'current' => true),
-        ) : pds_breadcrumb_items();
+        ) : phenix_breadcrumb_items();
 
         if (!$in_editor && function_exists('yoast_breadcrumb')) {
             $list = (string) yoast_breadcrumb('<div class="px-breadcrumb flexbox custom-icon links-inherit"'.$list_attrs.'>', '</div>', false);
         } else {
-            $list = '<ul class="px-breadcrumb reset-list flexbox custom-icon links-inherit"'.$list_attrs.'>'.pds_breadcrumb_list_items($items, $home_icon, !empty($setting['hide_home']), !empty($setting['hide_current'])).'</ul>';
+            $list = '<ul class="px-breadcrumb reset-list flexbox custom-icon links-inherit"'.$list_attrs.'>'.phenix_breadcrumb_list_items($items, $home_icon, !empty($setting['hide_home']), !empty($setting['hide_current'])).'</ul>';
         }
 
         return preg_replace('#\s*</nav>$#i', $list.'</nav>', $wrapper, 1);

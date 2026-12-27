@@ -2,16 +2,16 @@
 
 <!-- Head and List (PB-542) -->
 <?php
-    pds_data_panel_head('pds_taxonomies', __('Taxonomies', 'pds-blocks'), __('Taxonomies registered by Phenix Blocks, and the post types they group.', 'pds-blocks'), __('Add Taxonomy', 'pds-blocks'));
-    pds_data_panel_list('pds_taxonomies', __('No taxonomies yet. Add one to get started.', 'pds-blocks'));
+    phenix_data_panel_head('phenix_taxonomies', __('Taxonomies', 'pds-blocks'), __('Taxonomies registered by Phenix Blocks, and the post types they group.', 'pds-blocks'), __('Add Taxonomy', 'pds-blocks'));
+    phenix_data_panel_list('phenix_taxonomies', __('No taxonomies yet. Add one to get started.', 'pds-blocks'));
 ?>
 
 <!-- Taxonomy Form: Add and Edit (Advanced) -->
-<div class="px-modal hidden align-center" id="pds_taxonomies_form" role="dialog" aria-modal="true" aria-labelledby="pds_taxonomies_form_title">
-    <div class="modal-content pds-dm-form bg-white radius-md collection-form" data-type="pds_taxonomies">
+<div class="px-modal hidden align-center" id="phenix_taxonomies_form" role="dialog" aria-modal="true" aria-labelledby="phenix_taxonomies_form_title">
+    <div class="modal-content pds-dm-form bg-white radius-md collection-form" data-type="phenix_taxonomies">
         <!-- Head -->
         <div class="pds-dm-form-head">
-            <h4 id="pds_taxonomies_form_title" class="fs-15 mb-0 weight-medium" data-add="<?php echo esc_attr__('Add Taxonomy', 'pds-blocks'); ?>" data-edit="<?php echo esc_attr__('Edit Taxonomy', 'pds-blocks'); ?>"><?php echo esc_html__('Add Taxonomy', 'pds-blocks'); ?></h4>
+            <h4 id="phenix_taxonomies_form_title" class="fs-15 mb-0 weight-medium" data-add="<?php echo esc_attr__('Add Taxonomy', 'pds-blocks'); ?>" data-edit="<?php echo esc_attr__('Edit Taxonomy', 'pds-blocks'); ?>"><?php echo esc_html__('Add Taxonomy', 'pds-blocks'); ?></h4>
             <button type="button" class="modal-close pxi-close btn small square bg-transparent" aria-label="<?php echo esc_attr__('Close', 'pds-blocks'); ?>"></button>
         </div>
 
@@ -22,21 +22,21 @@
                 <legend><?php echo esc_html__('Names', 'pds-blocks'); ?></legend>
                 <div class="row gpx-15 gpy-10">
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_label"><?php echo esc_html__('Label', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_label" type="text" name="label" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Project Types', 'pds-blocks'); ?>" required>
+                        <label class="pds-dm-label" for="phenix_taxonomies_label"><?php echo esc_html__('Label', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_label" type="text" name="label" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Project Types', 'pds-blocks'); ?>" required>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_label_singular"><?php echo esc_html__('Singular Label', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_label_singular" type="text" name="label-singular" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Project Type', 'pds-blocks'); ?>">
+                        <label class="pds-dm-label" for="phenix_taxonomies_label_singular"><?php echo esc_html__('Singular Label', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_label_singular" type="text" name="label-singular" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Project Type', 'pds-blocks'); ?>">
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_name"><?php echo esc_html__('Name (key)', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_name" type="text" name="name" class="form-control small radius-sm fs-13 pds-dm-key" placeholder="project-type" required maxlength="32" pattern="[a-z0-9_\-]+">
+                        <label class="pds-dm-label" for="phenix_taxonomies_name"><?php echo esc_html__('Name (key)', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_name" type="text" name="name" class="form-control small radius-sm fs-13 pds-dm-key" placeholder="project-type" required maxlength="32" pattern="[a-z0-9_\-]+">
                         <p class="pds-dm-help"><?php echo esc_html__('Lowercase letters, numbers, - and _ (32 at most). It cannot change after the taxonomy is saved.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_singular"><?php echo esc_html__('Singular Name', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_singular" type="text" name="singular" class="form-control small radius-sm fs-13" placeholder="project-type">
+                        <label class="pds-dm-label" for="phenix_taxonomies_singular"><?php echo esc_html__('Singular Name', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_singular" type="text" name="singular" class="form-control small radius-sm fs-13" placeholder="project-type">
                     </div>
                 </div>
             </fieldset>
@@ -75,18 +75,18 @@
                 <summary><span class="pds-dm-more-title"><?php echo esc_html__('Terms', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Default term, order, REST base', 'pds-blocks'); ?></span></summary>
                 <div class="row gpx-15 gpy-10">
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_default_term"><?php echo esc_html__('Default Term', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_default_term" type="text" name="default_term" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Uncategorized', 'pds-blocks'); ?>">
+                        <label class="pds-dm-label" for="phenix_taxonomies_default_term"><?php echo esc_html__('Default Term', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_default_term" type="text" name="default_term" class="form-control small radius-sm fs-13" placeholder="<?php echo esc_attr__('Uncategorized', 'pds-blocks'); ?>">
                         <p class="pds-dm-help"><?php echo esc_html__('Given to posts saved without a term. Empty for none.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_rest_base"><?php echo esc_html__('REST Base', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_rest_base" type="text" name="rest_base" class="form-control small radius-sm fs-13" placeholder="project-type">
+                        <label class="pds-dm-label" for="phenix_taxonomies_rest_base"><?php echo esc_html__('REST Base', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_rest_base" type="text" name="rest_base" class="form-control small radius-sm fs-13" placeholder="project-type">
                         <p class="pds-dm-help"><?php echo esc_html__('Empty uses the name.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12">
-                        <label class="pds-dm-label" for="pds_taxonomies_description"><?php echo esc_html__('Description', 'pds-blocks'); ?></label>
-                        <textarea id="pds_taxonomies_description" name="description" rows="2" class="form-control small radius-sm fs-13"></textarea>
+                        <label class="pds-dm-label" for="phenix_taxonomies_description"><?php echo esc_html__('Description', 'pds-blocks'); ?></label>
+                        <textarea id="phenix_taxonomies_description" name="description" rows="2" class="form-control small radius-sm fs-13"></textarea>
                     </div>
                     <div class="col-12 pds-dm-switches is-grid">
                         <label class="small option-control" data-type="switch">
@@ -147,8 +147,8 @@
                 <summary><span class="pds-dm-more-title"><?php echo esc_html__('URLs', 'pds-blocks'); ?></span><span class="pds-dm-more-hint"><?php echo esc_html__('Slug, permalink base', 'pds-blocks'); ?></span></summary>
                 <div class="row gpx-15 gpy-10">
                     <div class="col-12 col-md-6">
-                        <label class="pds-dm-label" for="pds_taxonomies_rewrite"><?php echo esc_html__('URL Slug', 'pds-blocks'); ?></label>
-                        <input id="pds_taxonomies_rewrite" type="text" name="rewrite" class="form-control small radius-sm fs-13" placeholder="project-type">
+                        <label class="pds-dm-label" for="phenix_taxonomies_rewrite"><?php echo esc_html__('URL Slug', 'pds-blocks'); ?></label>
+                        <input id="phenix_taxonomies_rewrite" type="text" name="rewrite" class="form-control small radius-sm fs-13" placeholder="project-type">
                         <p class="pds-dm-help"><?php echo esc_html__('Empty uses the name.', 'pds-blocks'); ?></p>
                     </div>
                     <div class="col-12 pds-dm-switches is-grid">

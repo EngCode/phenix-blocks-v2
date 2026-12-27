@@ -51,4 +51,4 @@ Each item is a row: its icon, label and key, what it is linked to, an **Enabled*
 
 **Search** filters the list by label or key. Every save reloads the page, because WordPress registers post types on the next request. The key can't be changed in the full form after the item is saved; saving it under a new key would add a second item.
 
-Types can be exported and imported as JSON from the same tab. For developers, the same function is available as `pds_cpt_create()`.
+Types can be exported and imported as JSON from the same tab. For developers, the same function is available as `phenix_cpt_create()`.

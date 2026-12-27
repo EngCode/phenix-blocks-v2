@@ -10,7 +10,7 @@
 
 /*====> Import Phenix <====*/
 import Phenix from '.';
-declare var PDS_WP_KEY: any;
+declare var PHENIX_WP_KEY: any;
 
 //======> D.O.M is Ready [for you] <=======//
 Phenix(document).ready(() => {});

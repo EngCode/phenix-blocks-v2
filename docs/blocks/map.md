@@ -39,7 +39,7 @@ Click a branch to move the map.
 
 - The search runs when you press Enter or **Search**. OpenStreetMap does not allow suggestions while typing. Add the city: many places share a name.
 - It connects to openstreetmap.org only while the popup is open, from the editor's browser. Visitors load nothing from it.
-- It uses OpenStreetMap's free public servers, which have [usage](https://operations.osmfoundation.org/policies/tiles/) [policies](https://operations.osmfoundation.org/policies/nominatim/) and no guarantee. A site can use another map service, or turn the popup off, with the [`pds_map_picker`](../developer/hooks#pds-map-picker) filter.
+- It uses OpenStreetMap's free public servers, which have [usage](https://operations.osmfoundation.org/policies/tiles/) [policies](https://operations.osmfoundation.org/policies/nominatim/) and no guarantee. A site can use another map service, or turn the popup off, with the [`phenix_map_picker`](../developer/hooks#pds-map-picker) filter.
 
 ## Limits
 

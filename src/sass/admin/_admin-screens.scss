@@ -1,4 +1,4 @@
-/*==== Admin Screens (?page=pds-*: Design System, Data Manager, and pages made with pds_add_admin_page()) ====*/
+/*==== Admin Screens (?page=phenix-*: Design System, Data Manager, and pages made with phenix_add_admin_page()) ====*/
 //===> Panels are styled by the real Phenix components and utilities (pds-phenix-ui.css, scoped to .pds-ui). <===//
 //===> This partial only adds the WordPress page shell, the admin colour mapping and the few plugin-only bits. <===//
 
@@ -442,7 +442,7 @@
         .pds-dm-quick-field {width: 100%;}
     }
 
-    //===> Modals (opened by PdsAdmin.modal): fixed overlay around .modal-content <===//
+    //===> Modals (opened by PhenixAdmin.modal): fixed overlay around .modal-content <===//
     .px-modal {
         position: fixed;
         inset: 0;
@@ -459,7 +459,7 @@
 
 body.pds-modal-open {overflow: hidden;}
 
-//===> Fallback toasts from PdsAdmin.notify() when Phenix notifications are not available <===//
+//===> Fallback toasts from PhenixAdmin.notify() when Phenix notifications are not available <===//
 .pds-toasts {
     position: fixed;
     inset-block-end: var(--pds-space-6);

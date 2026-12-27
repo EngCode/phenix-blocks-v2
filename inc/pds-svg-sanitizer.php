@@ -7,8 +7,8 @@
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
-if (!class_exists('PDS_SVG_Sanitizer')) :
-    class PDS_SVG_Sanitizer {
+if (!class_exists('Phenix_SVG_Sanitizer')) :
+    class Phenix_SVG_Sanitizer {
         //===> Elements kept in uploaded SVG files <===//
         const ALLOWED_TAGS = array(
             'svg', 'g', 'defs', 'symbol', 'use', 'title', 'desc', 'metadata', 'style',

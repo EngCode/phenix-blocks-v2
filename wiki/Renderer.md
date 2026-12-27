@@ -6,7 +6,7 @@ Block options are saved as attributes, and the renderer turns them into Phenix c
 |---|---|---|
 | Static blocks (editor preview and `save()`) | `window.PhenixBlocks.OptionsRenderer({ attributes, blockProps, isSave, hasColors, isColumn, isGrid })` | `src/blocks/pds-helpers.js` |
 | Deprecated `save()` of static blocks (older markup, PB-269) | `OptionsRenderer({ …, legacy: '1.3.0' })`, handed to `PhenixBlocks.LegacyRenderers['1.3.0']` (one entry per released renderer from 1.0.0) | `src/blocks/pds-legacy-renderers.js` (built by `scripts/legacy/build-legacy-saves.mjs`) |
-| Dynamic blocks (PHP render callbacks) | `pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
+| Dynamic blocks (PHP render callbacks) | `phenix_blocks_options_render($block_attributes, $slider_attrs, $grid_classes)` | `src/blocks/blocks.php` |
 
 The JavaScript renderer reads its rules from **`src/blocks/options-map.json`** (PB-266). The PHP renderer is frozen: bug fixes only, no new options, until the dynamic blocks move to native blocks (PB-111, PB-210). A new option is added to the map, and only reaches dynamic blocks if it is also added to the PHP code. Changing the matching rules is an architectural decision: ask the maintainer first.
 
@@ -28,7 +28,7 @@ const renderProps = PhenixBlocks.OptionsRenderer({
 
 ### The options map
 
-`src/blocks/options-map.json` is printed into the editor as `window.pdsOptionsMap`, before `pds-helpers.js` (`pds_blocks_register_editor_helpers()` in `src/blocks/blocks.php`). `OptionsRenderer` loops over the attributes and, for each one, uses the first rule that matches:
+`src/blocks/options-map.json` is printed into the editor as `window.phenixOptionsMap`, before `pds-helpers.js` (`phenix_blocks_register_editor_helpers()` in `src/blocks/blocks.php`). `OptionsRenderer` loops over the attributes and, for each one, uses the first rule that matches:
 
 | Section | Applies to | Example rule |
 |---|---|---|
@@ -93,12 +93,12 @@ What the rules do today:
 | `slider.*` | `data-*` on the container, in `save()` only |
 | anything else | the value is added as classes (`true`, `false`, `on`, `null`, `undefined` and URLs are ignored) |
 
-## PHP: `pds_blocks_options_render()` (deprecated)
+## PHP: `phenix_blocks_options_render()` (deprecated)
 
 Deprecated in 2.0.0-alpha.2 for new code, and kept in 2.x (owner, 2026-12-24): old pages and theme files still hold blocks only it can draw. No current block uses it: blocks save their classes with `OptionsRenderer`. It runs only as the fallback for Posts Query and Taxonomies saved before PB-504/PB-505 and Breadcrumbs saved without their wrapper, which call it with `$internal = true` (no notice). Any other call raises `_deprecated_function()`. **Design System → Block Migration** (`admin/modules/block-migration.php`, `admin/block-migration.js`) converts those blocks with their own deprecations and saves them through the REST API; see the migration guide in `docs/migration/`.
 
 ```php
-$rendered = pds_blocks_options_render($block_attributes, '', '');
+$rendered = phenix_blocks_options_render($block_attributes, '', '');
 echo '<div class="' . $rendered['grid_classes'] . '" ' . $rendered['slider_attrs'] . '>';
 ```
 
@@ -124,4 +124,4 @@ Keep this list current when you fix one of them.
 
 ## Where custom values get their CSS
 
-Phenix has classes for the spacing scale only: 0–100 in steps of 5 for padding and margin, and 0–50 for positions. The renderer writes the class for any value, such as `pdt-17`. `PDS_Spacing_Collector` (see [Optimizer and Spacing](Optimizer-and-Spacing)) collects the padding, margin and position values off the scale while blocks render, and prints their CSS on the front end. In the editor, `OptionsRenderer` passes the classes to `PhenixBlocks.customSpacing()`, which writes the same CSS into the canvas.
+Phenix has classes for the spacing scale only: 0–100 in steps of 5 for padding and margin, and 0–50 for positions. The renderer writes the class for any value, such as `pdt-17`. `Phenix_Spacing_Collector` (see [Optimizer and Spacing](Optimizer-and-Spacing)) collects the padding, margin and position values off the scale while blocks render, and prints their CSS on the front end. In the editor, `OptionsRenderer` passes the classes to `PhenixBlocks.customSpacing()`, which writes the same CSS into the canvas.

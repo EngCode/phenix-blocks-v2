@@ -24,7 +24,7 @@ const build = () => {
 <link rel="stylesheet" href="${asset('css/palette.css')}"><link rel="stylesheet" href="${asset(`css/phenix${dir}.css`)}"><link rel="stylesheet" href="${asset(`css/phenix-utils${dir}.css`)}">
 <link rel="stylesheet" href="${asset('webfonts/somar-sans.css')}"><link rel="stylesheet" href="${asset('webfonts/fontawesome-6-free.css')}">
 <style>:root,body{--primary-font:"Somar Sans",sans-serif;--secondary-font:"Somar Sans",sans-serif;--style-font:"Somar Sans",sans-serif;--icons-font:"Font Awesome 6 Free"}html{overflow-x:hidden}body{margin:0;padding:${props.padding}px;background:#fff;min-height:0!important;display:flow-root}</style>
-</head><body class="${props.rtl ? 'rtl' : ''}">${fill(props.html)}${props.html.includes('px-lightbox') || props.html.includes('data-media') ? lightbox : ''}<script>window.PDS_WP_KEY={site:"",ajax:"",assetsBasePath:"${asset('')}"}<\/script>${props.still ? '' : `<script src="${asset('js/phenix.js')}"><\/script>${props.script ? `<script>window.addEventListener('load', () => { ${props.script}\n });<\/script>` : ''}`}</body></html>`;
+</head><body class="${props.rtl ? 'rtl' : ''}">${fill(props.html)}${props.html.includes('px-lightbox') || props.html.includes('data-media') ? lightbox : ''}<script>window.PHENIX_WP_KEY={site:"",ajax:"",assetsBasePath:"${asset('')}"}<\/script>${props.still ? '' : `<script src="${asset('js/phenix.js')}"><\/script>${props.script ? `<script>window.addEventListener('load', () => { ${props.script}\n });<\/script>` : ''}`}</body></html>`;
 };
 watch(() => [props.html, props.rtl], ([, rtl], [, before]) => {
     //===> A Still Page Changes in Place, without Loading Again <===//

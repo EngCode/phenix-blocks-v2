@@ -31,14 +31,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 /*====> Shared Settings <====*/
-if (!function_exists('pds_abilities_meta')) :
+if (!function_exists('phenix_abilities_meta')) :
 	/**
-	 * The meta of a Phenix ability: shown in REST and MCP unless the pds_abilities_public filter returns false
+	 * The meta of a Phenix ability: shown in REST and MCP unless the phenix_abilities_public filter returns false
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_meta($readonly, $destructive = false, $idempotent = false) {
-		$public = (bool) apply_filters('pds_abilities_public', true);
+	function phenix_abilities_meta($readonly, $destructive = false, $idempotent = false) {
+		$public = (bool) apply_filters('phenix_abilities_public', true);
 		return array(
 			'public'       => $public,
 			'show_in_rest' => $public,
@@ -52,55 +52,55 @@ if (!function_exists('pds_abilities_meta')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_can_read() { return current_user_can('edit_posts'); }
+	function phenix_abilities_can_read() { return current_user_can('edit_posts'); }
 
 	/**
 	 * Permission of the Data Manager abilities: the same as the Data Manager screen
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_can_manage() { return current_user_can('manage_options'); }
+	function phenix_abilities_can_manage() { return current_user_can('manage_options'); }
 
 	/**
 	 * Permission of the menu and template abilities: the same as Appearance → Menus and the Site Editor
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_can_theme() { return current_user_can('edit_theme_options'); }
+	function phenix_abilities_can_theme() { return current_user_can('edit_theme_options'); }
 
 	/**
 	 * Permission of Upload Media: the same as the media library
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_can_upload() { return current_user_can('upload_files'); }
+	function phenix_abilities_can_upload() { return current_user_can('upload_files'); }
 
 	/**
 	 * A list of strings from an ability input, each one sanitised
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_keys($list) {
+	function phenix_abilities_keys($list) {
 		return array_values(array_filter(array_map('sanitize_key', (array) $list)));
 	}
 endif;
 
 /*====> Blocks and Patterns <====*/
-if (!function_exists('pds_abilities_list_blocks')) :
+if (!function_exists('phenix_abilities_list_blocks')) :
 	/**
 	 * The Phenix blocks with their attributes; with a block name, that block's attributes in full
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_list_blocks($input = array()) {
+	function phenix_abilities_list_blocks($input = array()) {
 		$name   = isset($input['name']) ? sanitize_text_field($input['name']) : '';
-		$schema = pds_abilities_block_schema();
+		$schema = phenix_abilities_block_schema();
 		$blocks = array();
 
 		//====> One Block: Its Attributes and the Phenix Schema of Each Option Group <====//
 		if ($name !== '') {
 			$block = WP_Block_Type_Registry::get_instance()->get_registered($name);
-			if (!$block || !str_starts_with($name, 'phenix/')) return new WP_Error('pds_unknown_block', __('No Phenix block has this name.', 'pds-blocks'));
+			if (!$block || !str_starts_with($name, 'phenix/')) return new WP_Error('phenix_unknown_block', __('No Phenix block has this name.', 'pds-blocks'));
 			return array(
 				'name'        => $block->name,
 				'title'       => $block->title,
@@ -129,20 +129,20 @@ if (!function_exists('pds_abilities_list_blocks')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_list_patterns')) :
+if (!function_exists('phenix_abilities_list_patterns')) :
 	/**
 	 * The patterns built from Phenix blocks; with a pattern name, its markup with the patterns inside it expanded
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_list_patterns($input = array()) {
+	function phenix_abilities_list_patterns($input = array()) {
 		$name     = isset($input['name']) ? sanitize_text_field($input['name']) : '';
 		$registry = WP_Block_Patterns_Registry::get_instance();
 
 		//====> One Pattern: Its Markup <====//
 		if ($name !== '') {
-			$content = pds_demo_pattern_content($name);
-			if ($content === '') return new WP_Error('pds_unknown_pattern', __('No pattern has this name.', 'pds-blocks'));
+			$content = phenix_demo_pattern_content($name);
+			if ($content === '') return new WP_Error('phenix_unknown_pattern', __('No pattern has this name.', 'pds-blocks'));
 			return array('name' => $name, 'content' => $content);
 		}
 
@@ -163,14 +163,14 @@ if (!function_exists('pds_abilities_list_patterns')) :
 endif;
 
 /*====> Design Tokens <====*/
-if (!function_exists('pds_abilities_design_tokens')) :
+if (!function_exists('phenix_abilities_design_tokens')) :
 	/**
 	 * The site's design tokens: colour presets, fonts and font sizes from theme.json and Global Styles, the Phenix
 	 * breakpoints, spacing scale and icon font, and the site direction
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_design_tokens() {
+	function phenix_abilities_design_tokens() {
 		//====> Presets: the Theme Layer (with the Phenix Defaults, pds-theme-json.php) and Global Styles; the WordPress Defaults Only Without a Theme Layer <====//
 		$preset = function ($path) {
 			$value = wp_get_global_settings($path);
@@ -197,7 +197,7 @@ if (!function_exists('pds_abilities_design_tokens')) :
 				'classes'  => array('pd', 'pdt', 'pdb', 'pds', 'pde', 'pdx', 'pdy', 'mg', 'mt', 'mb', 'ms', 'me', 'mx', 'my'),
 				'example'  => 'pdt-20 pdt-md-40',
 			),
-			'icon_font'    => get_option('pds_icon_font') ?: 'fa6',
+			'icon_font'    => get_option('phenix_icon_font') ?: 'fa6',
 			'direction'    => is_rtl() ? 'rtl' : 'ltr',
 			'locale'       => get_locale(),
 			'class_reference' => 'https://github.com/EngCode/phenix-blocks-v2/blob/main/skills/phenix-blocks/references/classes.md',
@@ -206,18 +206,18 @@ if (!function_exists('pds_abilities_design_tokens')) :
 endif;
 
 /*====> Markup Check <====*/
-if (!function_exists('pds_abilities_block_schema')) :
+if (!function_exists('phenix_abilities_block_schema')) :
 	/**
 	 * The Phenix attribute schema (assets/json/block-schemas.json, built by npm run docs:ref) with its $ref links
 	 * replaced by their definitions, as the WordPress schema validator does not follow $ref
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_block_schema() {
+	function phenix_abilities_block_schema() {
 		static $schema = null;
 		if ($schema !== null) return $schema;
 
-		$file   = PDS_BLOCKS_PATH . 'assets/json/block-schemas.json';
+		$file   = PHENIX_BLOCKS_PATH . 'assets/json/block-schemas.json';
 		$data   = file_exists($file) ? json_decode((string) file_get_contents($file), true) : null;
 		$schema = is_array($data) ? $data : array('definitions' => array(), 'blocks' => array());
 
@@ -235,7 +235,7 @@ if (!function_exists('pds_abilities_block_schema')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_check_markup')) :
+if (!function_exists('phenix_abilities_check_markup')) :
 	/**
 	 * Check saved block markup: every block comment closed in order, valid attribute JSON, Phenix blocks that exist,
 	 * and Phenix attributes that match the attribute schema. The HTML each static block saves is checked only in the
@@ -243,13 +243,13 @@ if (!function_exists('pds_abilities_check_markup')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_check_markup($content) {
+	function phenix_abilities_check_markup($content) {
 		$errors   = array();
 		$warnings = array();
 		$stack    = array();
 		$count    = 0;
 		$registry = WP_Block_Type_Registry::get_instance();
-		$schema   = pds_abilities_block_schema();
+		$schema   = phenix_abilities_block_schema();
 
 		//====> Every Block Comment, in Order <====//
 		preg_match_all('/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*(?:\/[a-z][a-z0-9_-]*)?)(?:\s+(\{.*?\}))?\s+(\/)?-->/s', (string) $content, $comments, PREG_SET_ORDER);
@@ -313,13 +313,13 @@ if (!function_exists('pds_abilities_check_markup')) :
 endif;
 
 /*====> Create Content <====*/
-if (!function_exists('pds_abilities_content_can')) :
+if (!function_exists('phenix_abilities_content_can')) :
 	/**
 	 * Permission of the Create Content ability: the post type's create capability, and its publish capability for a published post
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_content_can($input = array()) {
+	function phenix_abilities_content_can($input = array()) {
 		$type = get_post_type_object(sanitize_key($input['post_type'] ?? 'page'));
 		if (!$type || !$type->show_in_rest) return false;
 		if (!current_user_can($type->cap->create_posts)) return false;
@@ -328,26 +328,26 @@ if (!function_exists('pds_abilities_content_can')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_build_content')) :
+if (!function_exists('phenix_abilities_build_content')) :
 	/**
 	 * The content of a create or update: the patterns in order, then the markup, checked before anything is saved
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error content and check result
 	*/
-	function pds_abilities_build_content($input) {
+	function phenix_abilities_build_content($input) {
 		$content = '';
 		foreach ((array) ($input['patterns'] ?? array()) as $pattern) {
-			$markup = pds_demo_pattern_content(sanitize_text_field($pattern));
+			$markup = phenix_demo_pattern_content(sanitize_text_field($pattern));
 			/* translators: %s: pattern name */
-			if ($markup === '') return new WP_Error('pds_unknown_pattern', sprintf(__('No pattern has the name %s.', 'pds-blocks'), $pattern));
+			if ($markup === '') return new WP_Error('phenix_unknown_pattern', sprintf(__('No pattern has the name %s.', 'pds-blocks'), $pattern));
 			$content .= $markup . "\n\n";
 		}
 		$content .= (string) ($input['content'] ?? '');
-		if (trim($content) === '') return new WP_Error('pds_empty_content', __('Give the patterns or the markup of the content.', 'pds-blocks'));
+		if (trim($content) === '') return new WP_Error('phenix_empty_content', __('Give the patterns or the markup of the content.', 'pds-blocks'));
 
 		//====> Check the Markup Before Saving <====//
-		$check = pds_abilities_check_markup($content);
-		if (!$check['valid']) return new WP_Error('pds_invalid_markup', __('The markup has errors; nothing was saved.', 'pds-blocks'), $check);
+		$check = phenix_abilities_check_markup($content);
+		if (!$check['valid']) return new WP_Error('phenix_invalid_markup', __('The markup has errors; nothing was saved.', 'pds-blocks'), $check);
 		return array('content' => $content, 'check' => $check);
 	}
 
@@ -356,21 +356,21 @@ if (!function_exists('pds_abilities_build_content')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return true|WP_Error
 	*/
-	function pds_abilities_check_extras($post_type, $input, $post_id = 0) {
+	function phenix_abilities_check_extras($post_type, $input, $post_id = 0) {
 		//====> Template: One of the Theme's Templates for This Post Type <====//
-		if (!empty($input['template']) && !isset(pds_abilities_post_templates($post_type)[$input['template']])) {
+		if (!empty($input['template']) && !isset(phenix_abilities_post_templates($post_type)[$input['template']])) {
 			/* translators: %s: template slug */
-			return new WP_Error('pds_unknown_template', sprintf(__('The theme has no template %s for this post type (see list-templates).', 'pds-blocks'), $input['template']));
+			return new WP_Error('phenix_unknown_template', sprintf(__('The theme has no template %s for this post type (see list-templates).', 'pds-blocks'), $input['template']));
 		}
 
 		//====> Fields: Registered and Shown in REST (the Data Manager registers its fields this way) <====//
 		$keys = get_registered_meta_keys('post', $post_type);
 		foreach (array_keys((array) ($input['fields'] ?? array())) as $key) {
 			/* translators: %s: field name */
-			if (empty($keys[$key]['show_in_rest']) || is_protected_meta($key, 'post')) return new WP_Error('pds_unknown_field', sprintf(__('%s is not a custom field of this post type (see list-data).', 'pds-blocks'), $key));
+			if (empty($keys[$key]['show_in_rest']) || is_protected_meta($key, 'post')) return new WP_Error('phenix_unknown_field', sprintf(__('%s is not a custom field of this post type (see list-data).', 'pds-blocks'), $key));
 			//===> The Field's Own Permission (auth_callback), when the post exists already <===//
 			/* translators: %s: field name */
-			if ($post_id && !current_user_can('edit_post_meta', $post_id, $key)) return new WP_Error('pds_forbidden_field', sprintf(__('You are not allowed to edit the custom field %s of this post.', 'pds-blocks'), $key));
+			if ($post_id && !current_user_can('edit_post_meta', $post_id, $key)) return new WP_Error('phenix_forbidden_field', sprintf(__('You are not allowed to edit the custom field %s of this post.', 'pds-blocks'), $key));
 		}
 		return true;
 	}
@@ -381,7 +381,7 @@ if (!function_exists('pds_abilities_build_content')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return array warnings, one for each field left out
 	*/
-	function pds_abilities_save_extras($post_id, $input) {
+	function phenix_abilities_save_extras($post_id, $input) {
 		if (isset($input['template'])) update_post_meta($post_id, '_wp_page_template', sanitize_text_field($input['template']));
 		$warnings = array();
 		foreach ((array) ($input['fields'] ?? array()) as $key => $value) {
@@ -400,7 +400,7 @@ if (!function_exists('pds_abilities_build_content')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_post_templates($post_type) {
+	function phenix_abilities_post_templates($post_type) {
 		$templates = array('' => __('Default template', 'pds-blocks'));
 		foreach (wp_get_theme()->get_page_templates(null, $post_type) as $slug => $title) $templates[$slug] = $title;
 		if (function_exists('get_block_templates')) {
@@ -416,7 +416,7 @@ if (!function_exists('pds_abilities_build_content')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_post_result($post_id, $warnings = array()) {
+	function phenix_abilities_post_result($post_id, $warnings = array()) {
 		return array(
 			'id'       => $post_id,
 			'status'   => get_post_status($post_id),
@@ -427,17 +427,17 @@ if (!function_exists('pds_abilities_build_content')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_create_content')) :
+if (!function_exists('phenix_abilities_create_content')) :
 	/**
 	 * Create a page, post or pattern (post type wp_block) from patterns and block markup, after the markup check
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_create_content($input = array()) {
+	function phenix_abilities_create_content($input = array()) {
 		$post_type = sanitize_key($input['post_type'] ?? 'page');
-		$built     = pds_abilities_build_content($input);
+		$built     = phenix_abilities_build_content($input);
 		if (is_wp_error($built)) return $built;
-		$extras = pds_abilities_check_extras($post_type, $input);
+		$extras = phenix_abilities_check_extras($post_type, $input);
 		if (is_wp_error($extras)) return $extras;
 
 		//====> Save: wp_insert_post() unslashes, and filters the content for users without unfiltered_html <====//
@@ -454,24 +454,24 @@ if (!function_exists('pds_abilities_create_content')) :
 		//===> Patterns Are Unsynced Unless Asked <===//
 		if ($post_type === 'wp_block' && empty($input['synced'])) update_post_meta($post_id, 'wp_pattern_sync_status', 'unsynced');
 		if (!empty($input['featured_image'])) set_post_thumbnail($post_id, absint($input['featured_image']));
-		$denied = pds_abilities_save_extras($post_id, $input);
+		$denied = phenix_abilities_save_extras($post_id, $input);
 
-		return pds_abilities_post_result($post_id, array_merge($built['check']['warnings'], $denied));
+		return phenix_abilities_post_result($post_id, array_merge($built['check']['warnings'], $denied));
 	}
 endif;
 
 /*====> Edit Content <====*/
-if (!function_exists('pds_abilities_list_content')) :
+if (!function_exists('phenix_abilities_list_content')) :
 	/**
 	 * The posts of a post type the user can edit; with an id, that post's markup, template and custom field values
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_list_content($input = array()) {
+	function phenix_abilities_list_content($input = array()) {
 		//====> One Post <====//
 		if (!empty($input['id'])) {
 			$post = get_post(absint($input['id']));
-			if (!$post || !current_user_can('edit_post', $post->ID)) return new WP_Error('pds_unknown_post', __('No post with this id, or you cannot edit it.', 'pds-blocks'));
+			if (!$post || !current_user_can('edit_post', $post->ID)) return new WP_Error('phenix_unknown_post', __('No post with this id, or you cannot edit it.', 'pds-blocks'));
 			$fields = array();
 			foreach (get_registered_meta_keys('post', $post->post_type) as $key => $args) {
 				if (!empty($args['show_in_rest']) && !is_protected_meta($key, 'post')) $fields[$key] = get_post_meta($post->ID, $key, true);
@@ -491,7 +491,7 @@ if (!function_exists('pds_abilities_list_content')) :
 
 		//====> The Posts of a Type, Newest First <====//
 		$type = get_post_type_object(sanitize_key($input['post_type'] ?? 'page'));
-		if (!$type || !$type->show_in_rest) return new WP_Error('pds_unknown_type', __('No post type with this name is shown in REST.', 'pds-blocks'));
+		if (!$type || !$type->show_in_rest) return new WP_Error('phenix_unknown_type', __('No post type with this name is shown in REST.', 'pds-blocks'));
 		$posts = get_posts(array(
 			'post_type'      => $type->name,
 			'post_status'    => array('publish', 'draft', 'pending', 'private', 'future'),
@@ -505,13 +505,13 @@ if (!function_exists('pds_abilities_list_content')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_edit_can')) :
+if (!function_exists('phenix_abilities_edit_can')) :
 	/**
 	 * Permission of Update Content: edit the post, and publish it when the status asks for it
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_edit_can($input = array()) {
+	function phenix_abilities_edit_can($input = array()) {
 		$post = get_post(absint($input['id'] ?? 0));
 		if (!$post || !current_user_can('edit_post', $post->ID)) return false;
 		if (in_array($input['status'] ?? '', array('publish', 'private'), true)) return current_user_can(get_post_type_object($post->post_type)->cap->publish_posts);
@@ -523,32 +523,32 @@ if (!function_exists('pds_abilities_edit_can')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return bool
 	*/
-	function pds_abilities_trash_can($input = array()) {
+	function phenix_abilities_trash_can($input = array()) {
 		$post = get_post(absint($input['id'] ?? 0));
 		return $post && current_user_can('delete_post', $post->ID);
 	}
 endif;
 
-if (!function_exists('pds_abilities_update_content')) :
+if (!function_exists('phenix_abilities_update_content')) :
 	/**
 	 * Update a post: title, status, excerpt, parent, template, featured image, custom fields, and its content
 	 * (replaced by the patterns and markup given, after the markup check)
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_update_content($input = array()) {
+	function phenix_abilities_update_content($input = array()) {
 		$post     = get_post(absint($input['id'] ?? 0));
 		$update   = array('ID' => $post->ID);
 		$warnings = array();
 
 		//====> New Content Only When Patterns or Markup Are Given <====//
 		if (!empty($input['patterns']) || isset($input['content'])) {
-			$built = pds_abilities_build_content($input);
+			$built = phenix_abilities_build_content($input);
 			if (is_wp_error($built)) return $built;
 			$update['post_content'] = $built['content'];
 			$warnings = $built['check']['warnings'];
 		}
-		$extras = pds_abilities_check_extras($post->post_type, $input, $post->ID);
+		$extras = phenix_abilities_check_extras($post->post_type, $input, $post->ID);
 		if (is_wp_error($extras)) return $extras;
 
 		//====> The Other Fields Given <====//
@@ -560,33 +560,33 @@ if (!function_exists('pds_abilities_update_content')) :
 		$post_id = wp_update_post(wp_slash($update), true);
 		if (is_wp_error($post_id)) return $post_id;
 		if (isset($input['featured_image'])) absint($input['featured_image']) ? set_post_thumbnail($post_id, absint($input['featured_image'])) : delete_post_thumbnail($post_id);
-		$denied = pds_abilities_save_extras($post_id, $input);
+		$denied = phenix_abilities_save_extras($post_id, $input);
 
-		return pds_abilities_post_result($post_id, array_merge($warnings, $denied));
+		return phenix_abilities_post_result($post_id, array_merge($warnings, $denied));
 	}
 endif;
 
-if (!function_exists('pds_abilities_trash_content')) :
+if (!function_exists('phenix_abilities_trash_content')) :
 	/**
 	 * Move a post to the trash; it can be restored from the Trash screen for 30 days
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_trash_content($input = array()) {
+	function phenix_abilities_trash_content($input = array()) {
 		$post = wp_trash_post(absint($input['id'] ?? 0));
-		if (!$post) return new WP_Error('pds_trash_failed', __('The post could not be moved to the trash.', 'pds-blocks'));
+		if (!$post) return new WP_Error('phenix_trash_failed', __('The post could not be moved to the trash.', 'pds-blocks'));
 		return array('id' => $post->ID, 'status' => 'trash');
 	}
 endif;
 
 /*====> Data Manager <====*/
-if (!function_exists('pds_abilities_list_data')) :
+if (!function_exists('phenix_abilities_list_data')) :
 	/**
 	 * The Data Manager items: post types, taxonomies and field groups, with the names an agent needs to use them
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_list_data() {
+	function phenix_abilities_list_data() {
 		$items = function ($option, $fields) {
 			$list = array();
 			foreach ((array) get_option($option, array()) as $item) {
@@ -599,7 +599,7 @@ if (!function_exists('pds_abilities_list_data')) :
 		};
 
 		//====> Field Groups: Field Names and Types Only <====//
-		$groups = $items('pds_metabox', array('name', 'label', 'enable', 'datatype', 'post_types', 'taxonomies', 'position', 'fields'));
+		$groups = $items('phenix_metabox', array('name', 'label', 'enable', 'datatype', 'post_types', 'taxonomies', 'position', 'fields'));
 		foreach ($groups as &$group) {
 			$group['fields'] = array_map(function ($field) {
 				$field = (array) $field;
@@ -609,26 +609,26 @@ if (!function_exists('pds_abilities_list_data')) :
 		unset($group);
 
 		return array(
-			'post_types'   => $items('pds_types', array('name', 'label', 'enable', 'taxonomies', 'supports', 'has_archive')),
-			'taxonomies'   => $items('pds_taxonomies', array('name', 'label', 'enable', 'post_types', 'hierarchical')),
+			'post_types'   => $items('phenix_types', array('name', 'label', 'enable', 'taxonomies', 'supports', 'has_archive')),
+			'taxonomies'   => $items('phenix_taxonomies', array('name', 'label', 'enable', 'post_types', 'hierarchical')),
 			'field_groups' => $groups,
 		);
 	}
 endif;
 
-if (!function_exists('pds_abilities_add_item')) :
+if (!function_exists('phenix_abilities_add_item')) :
 	/**
-	 * Add an item to a Data Manager option (pds_types, pds_taxonomies or pds_metabox); a name already in use is refused
+	 * Add an item to a Data Manager option (phenix_types, phenix_taxonomies or phenix_metabox); a name already in use is refused
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_add_item($option, $item, $taken = false) {
+	function phenix_abilities_add_item($option, $item, $taken = false) {
 		$items = (array) get_option($option, array());
 		foreach ($items as $existing) {
 			if ((((array) $existing)['name'] ?? '') === $item['name']) $taken = true;
 		}
 		/* translators: %s: item name */
-		if ($taken) return new WP_Error('pds_name_taken', sprintf(__('The name %s is already in use.', 'pds-blocks'), $item['name']));
+		if ($taken) return new WP_Error('phenix_name_taken', sprintf(__('The name %s is already in use.', 'pds-blocks'), $item['name']));
 
 		//====> Saved Like the Data Manager Screen; the Item Registers on the Next Request <====//
 		$items[] = $item;
@@ -637,22 +637,22 @@ if (!function_exists('pds_abilities_add_item')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_create_post_type')) :
+if (!function_exists('phenix_abilities_create_post_type')) :
 	/**
 	 * Add a Data Manager post type
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_create_post_type($input = array()) {
+	function phenix_abilities_create_post_type($input = array()) {
 		$name = sanitize_key($input['name'] ?? '');
-		return pds_abilities_add_item('pds_types', array(
+		return phenix_abilities_add_item('phenix_types', array(
 			'enable'         => true,
 			'name'           => $name,
 			'label'          => sanitize_text_field($input['label'] ?? ''),
 			'label-singular' => sanitize_text_field($input['label_singular'] ?? ''),
 			'menu_icon'      => sanitize_key($input['menu_icon'] ?? 'category'),
-			'supports'       => pds_abilities_keys($input['supports'] ?? array('title', 'editor', 'thumbnail', 'excerpt')),
-			'taxonomies'     => pds_abilities_keys($input['taxonomies'] ?? array()),
+			'supports'       => phenix_abilities_keys($input['supports'] ?? array('title', 'editor', 'thumbnail', 'excerpt')),
+			'taxonomies'     => phenix_abilities_keys($input['taxonomies'] ?? array()),
 			'public'         => (bool) ($input['public'] ?? true),
 			'has_archive'    => (bool) ($input['has_archive'] ?? true),
 			'hierarchical'   => (bool) ($input['hierarchical'] ?? false),
@@ -660,42 +660,42 @@ if (!function_exists('pds_abilities_create_post_type')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_create_taxonomy')) :
+if (!function_exists('phenix_abilities_create_taxonomy')) :
 	/**
 	 * Add a Data Manager taxonomy
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_create_taxonomy($input = array()) {
+	function phenix_abilities_create_taxonomy($input = array()) {
 		$name = sanitize_key($input['name'] ?? '');
-		return pds_abilities_add_item('pds_taxonomies', array(
+		return phenix_abilities_add_item('phenix_taxonomies', array(
 			'enable'         => true,
 			'name'           => $name,
 			'label'          => sanitize_text_field($input['label'] ?? ''),
 			'label-singular' => sanitize_text_field($input['label_singular'] ?? ''),
-			'post_types'     => pds_abilities_keys($input['post_types'] ?? array()),
+			'post_types'     => phenix_abilities_keys($input['post_types'] ?? array()),
 			'public'         => (bool) ($input['public'] ?? true),
 			'hierarchical'   => (bool) ($input['hierarchical'] ?? true),
 		), taxonomy_exists($name));
 	}
 endif;
 
-if (!function_exists('pds_abilities_create_field_group')) :
+if (!function_exists('phenix_abilities_create_field_group')) :
 	/**
 	 * Add a Data Manager field group, shown on posts of the post types and on terms of the taxonomies it names
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_create_field_group($input = array()) {
-		$post_types = pds_abilities_keys($input['post_types'] ?? array());
-		$taxonomies = pds_abilities_keys($input['taxonomies'] ?? array());
+	function phenix_abilities_create_field_group($input = array()) {
+		$post_types = phenix_abilities_keys($input['post_types'] ?? array());
+		$taxonomies = phenix_abilities_keys($input['taxonomies'] ?? array());
 		$fields     = array();
 
 		//====> Fields: Unique Names, Plain Settings <====//
 		foreach ((array) ($input['fields'] ?? array()) as $field) {
 			$name = sanitize_key($field['name'] ?? '');
 			/* translators: %s: field name */
-			if ($name === '' || $name[0] === '_' || isset($fields[$name])) return new WP_Error('pds_field_name', sprintf(__('The field name %s is empty, starts with _ or is used twice.', 'pds-blocks'), $name));
+			if ($name === '' || $name[0] === '_' || isset($fields[$name])) return new WP_Error('phenix_field_name', sprintf(__('The field name %s is empty, starts with _ or is used twice.', 'pds-blocks'), $name));
 			$fields[$name] = array(
 				'name'        => $name,
 				'label'       => sanitize_text_field($field['label'] ?? $name),
@@ -709,9 +709,9 @@ if (!function_exists('pds_abilities_create_field_group')) :
 				}, (array) ($field['options'] ?? array())),
 			);
 		}
-		if (!$fields) return new WP_Error('pds_no_fields', __('A field group needs at least one field.', 'pds-blocks'));
+		if (!$fields) return new WP_Error('phenix_no_fields', __('A field group needs at least one field.', 'pds-blocks'));
 
-		return pds_abilities_add_item('pds_metabox', array(
+		return phenix_abilities_add_item('phenix_metabox', array(
 			'enable'     => true,
 			'name'       => sanitize_key($input['name'] ?? ''),
 			'label'      => sanitize_text_field($input['label'] ?? ''),
@@ -725,14 +725,14 @@ if (!function_exists('pds_abilities_create_field_group')) :
 endif;
 
 /*====> Site Settings and Menus <====*/
-if (!function_exists('pds_abilities_get_site')) :
+if (!function_exists('phenix_abilities_get_site')) :
 	/**
 	 * The site an agent builds on: title, front page, permalinks, logo, theme, menus and menu locations,
 	 * and the Phenix Navigation blocks in the theme's template parts with the menu each one shows
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_get_site() {
+	function phenix_abilities_get_site() {
 		$theme     = wp_get_theme();
 		$locations = get_nav_menu_locations();
 
@@ -768,25 +768,25 @@ if (!function_exists('pds_abilities_get_site')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_update_site')) :
+if (!function_exists('phenix_abilities_update_site')) :
 	/**
 	 * Update the site settings an agent needs to finish a site: title, tagline, front page, posts page,
 	 * permalinks, logo and site icon. Only the settings given change.
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_update_site($input = array()) {
+	function phenix_abilities_update_site($input = array()) {
 		$page = function ($id) { $post = get_post($id); return $post && $post->post_type === 'page' && $post->post_status === 'publish'; };
 		$image = function ($id) { return wp_attachment_is_image($id); };
 
 		//====> Check Everything First, Then Save <====//
 		foreach (array('front_page', 'posts_page') as $key) {
 			/* translators: %s: setting name */
-			if (!empty($input[$key]) && !$page(absint($input[$key]))) return new WP_Error('pds_not_a_page', sprintf(__('%s must be the id of a published page.', 'pds-blocks'), $key));
+			if (!empty($input[$key]) && !$page(absint($input[$key]))) return new WP_Error('phenix_not_a_page', sprintf(__('%s must be the id of a published page.', 'pds-blocks'), $key));
 		}
 		foreach (array('logo', 'site_icon') as $key) {
 			/* translators: %s: setting name */
-			if (!empty($input[$key]) && !$image(absint($input[$key]))) return new WP_Error('pds_not_an_image', sprintf(__('%s must be the id of an image in the media library (see upload-media).', 'pds-blocks'), $key));
+			if (!empty($input[$key]) && !$image(absint($input[$key]))) return new WP_Error('phenix_not_an_image', sprintf(__('%s must be the id of an image in the media library (see upload-media).', 'pds-blocks'), $key));
 		}
 
 		if (isset($input['title']))   update_option('blogname', sanitize_text_field($input['title']));
@@ -814,32 +814,32 @@ if (!function_exists('pds_abilities_update_site')) :
 		}
 		if (isset($input['site_icon'])) update_option('site_icon', absint($input['site_icon']));
 
-		return pds_abilities_get_site();
+		return phenix_abilities_get_site();
 	}
 endif;
 
-if (!function_exists('pds_abilities_set_menu')) :
+if (!function_exists('phenix_abilities_set_menu')) :
 	/**
 	 * Create a menu, or replace the items of the menu with this name, and assign it to a menu location
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_set_menu($input = array()) {
+	function phenix_abilities_set_menu($input = array()) {
 		$name     = sanitize_text_field($input['name'] ?? '');
 		$location = sanitize_key($input['location'] ?? '');
 		$items    = (array) ($input['items'] ?? array());
 		/* translators: %s: menu location */
-		if ($location !== '' && !isset(get_registered_nav_menus()[$location])) return new WP_Error('pds_unknown_location', sprintf(__('The theme has no menu location %s (see get-site).', 'pds-blocks'), $location));
+		if ($location !== '' && !isset(get_registered_nav_menus()[$location])) return new WP_Error('phenix_unknown_location', sprintf(__('The theme has no menu location %s (see get-site).', 'pds-blocks'), $location));
 
 		//====> Check the Items: a Published Page or a Link, and a Parent Before Its Children <====//
 		foreach ($items as $index => $item) {
 			$page_id = absint($item['page_id'] ?? 0);
 			/* translators: %d: item position */
-			if ($page_id && get_post_status($page_id) !== 'publish') return new WP_Error('pds_menu_item', sprintf(__('Item %d: the page is not published.', 'pds-blocks'), $index));
+			if ($page_id && get_post_status($page_id) !== 'publish') return new WP_Error('phenix_menu_item', sprintf(__('Item %d: the page is not published.', 'pds-blocks'), $index));
 			/* translators: %d: item position */
-			if (!$page_id && empty($item['url'])) return new WP_Error('pds_menu_item', sprintf(__('Item %d needs a page_id or a url.', 'pds-blocks'), $index));
+			if (!$page_id && empty($item['url'])) return new WP_Error('phenix_menu_item', sprintf(__('Item %d needs a page_id or a url.', 'pds-blocks'), $index));
 			/* translators: %d: item position */
-			if (isset($item['parent']) && (int) $item['parent'] >= $index) return new WP_Error('pds_menu_item', sprintf(__('Item %d: parent must be the position of an earlier item.', 'pds-blocks'), $index));
+			if (isset($item['parent']) && (int) $item['parent'] >= $index) return new WP_Error('phenix_menu_item', sprintf(__('Item %d: parent must be the position of an earlier item.', 'pds-blocks'), $index));
 		}
 
 		//====> The Menu: Existing Items Are Removed, Then the New Ones Added in Order <====//
@@ -870,21 +870,21 @@ if (!function_exists('pds_abilities_set_menu')) :
 endif;
 
 /*====> Theme Templates <====*/
-if (!function_exists('pds_abilities_list_templates')) :
+if (!function_exists('phenix_abilities_list_templates')) :
 	/**
 	 * The theme's templates and template parts, and what each one prints around the content (page title, header, footer);
 	 * with a name, that template's markup
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_list_templates($input = array()) {
-		if (!wp_is_block_theme()) return new WP_Error('pds_classic_theme', __('The active theme is not a block theme; its templates are PHP files.', 'pds-blocks'));
+	function phenix_abilities_list_templates($input = array()) {
+		if (!wp_is_block_theme()) return new WP_Error('phenix_classic_theme', __('The active theme is not a block theme; its templates are PHP files.', 'pds-blocks'));
 		$type = ($input['type'] ?? 'part') === 'template' ? 'wp_template' : 'wp_template_part';
 
 		//====> One Template: Its Markup <====//
 		if (!empty($input['name'])) {
 			$template = get_block_template(get_stylesheet() . '//' . sanitize_key($input['name']), $type);
-			if (!$template) return new WP_Error('pds_unknown_template', __('The theme has no template with this name.', 'pds-blocks'));
+			if (!$template) return new WP_Error('phenix_unknown_template', __('The theme has no template with this name.', 'pds-blocks'));
 			return array('name' => $template->slug, 'type' => $type, 'title' => $template->title, 'customized' => $template->source === 'custom', 'content' => $template->content);
 		}
 
@@ -903,26 +903,26 @@ if (!function_exists('pds_abilities_list_templates')) :
 			}, get_block_templates(array(), $type));
 		};
 
-		return array('templates' => $list('wp_template'), 'parts' => $list('wp_template_part'), 'page_templates' => pds_abilities_post_templates('page'));
+		return array('templates' => $list('wp_template'), 'parts' => $list('wp_template_part'), 'page_templates' => phenix_abilities_post_templates('page'));
 	}
 endif;
 
-if (!function_exists('pds_abilities_update_template')) :
+if (!function_exists('phenix_abilities_update_template')) :
 	/**
 	 * Save a theme template or template part as the site's own copy, like the Site Editor does
 	 * (Appearance → Editor can reset it to the theme's file)
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_update_template($input = array()) {
-		if (!wp_is_block_theme()) return new WP_Error('pds_classic_theme', __('The active theme is not a block theme; its templates are PHP files.', 'pds-blocks'));
+	function phenix_abilities_update_template($input = array()) {
+		if (!wp_is_block_theme()) return new WP_Error('phenix_classic_theme', __('The active theme is not a block theme; its templates are PHP files.', 'pds-blocks'));
 		$type     = ($input['type'] ?? 'part') === 'template' ? 'wp_template' : 'wp_template_part';
 		$template = get_block_template(get_stylesheet() . '//' . sanitize_key($input['name'] ?? ''), $type);
-		if (!$template) return new WP_Error('pds_unknown_template', __('The theme has no template with this name (see list-templates).', 'pds-blocks'));
+		if (!$template) return new WP_Error('phenix_unknown_template', __('The theme has no template with this name (see list-templates).', 'pds-blocks'));
 
 		//====> Check the Markup Before Saving <====//
-		$check = pds_abilities_check_markup((string) ($input['content'] ?? ''));
-		if (!$check['valid']) return new WP_Error('pds_invalid_markup', __('The markup has errors; nothing was saved.', 'pds-blocks'), $check);
+		$check = phenix_abilities_check_markup((string) ($input['content'] ?? ''));
+		if (!$check['valid']) return new WP_Error('phenix_invalid_markup', __('The markup has errors; nothing was saved.', 'pds-blocks'), $check);
 
 		//====> Update the Site's Copy, or Create It with the Theme and Area Terms <====//
 		$post = array('post_type' => $type, 'post_status' => 'publish', 'post_content' => (string) $input['content']);
@@ -943,14 +943,14 @@ if (!function_exists('pds_abilities_update_template')) :
 endif;
 
 /*====> Media <====*/
-if (!function_exists('pds_abilities_upload_media')) :
+if (!function_exists('phenix_abilities_upload_media')) :
 	/**
 	 * Add an image to the media library from a URL or from base64 data (JPEG, PNG, GIF, WebP or AVIF),
 	 * for the logo, featured images and pattern images
 	 * @since Phenix Blocks 1.9.0
 	 * @return array|WP_Error
 	*/
-	function pds_abilities_upload_media($input = array()) {
+	function phenix_abilities_upload_media($input = array()) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -959,14 +959,14 @@ if (!function_exists('pds_abilities_upload_media')) :
 		//====> Base64 Data: Written to a Temporary File, No Larger Than the Upload Limit <====//
 		if (!empty($input['data'])) {
 			$bytes = base64_decode(preg_replace('/^data:[^,]*,/', '', (string) $input['data']), true);
-			if ($bytes === false || $bytes === '') return new WP_Error('pds_bad_data', __('data must be base64 image bytes.', 'pds-blocks'));
-			if (strlen($bytes) > wp_max_upload_size()) return new WP_Error('pds_too_large', __('The image is larger than the upload limit.', 'pds-blocks'));
-			$file = wp_tempnam('pds-ability-image');
+			if ($bytes === false || $bytes === '') return new WP_Error('phenix_bad_data', __('data must be base64 image bytes.', 'pds-blocks'));
+			if (strlen($bytes) > wp_max_upload_size()) return new WP_Error('phenix_too_large', __('The image is larger than the upload limit.', 'pds-blocks'));
+			$file = wp_tempnam('phenix-ability-image');
 			file_put_contents($file, $bytes); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a temporary file from wp_tempnam(), handed to media_handle_sideload()
 		}
 		//====> URL: download_url() Uses wp_safe_remote_get(), Which Refuses Local and Private Addresses <====//
 		else {
-			if (!wp_http_validate_url($url)) return new WP_Error('pds_bad_url', __('Give a public http or https URL of an image, or its base64 data.', 'pds-blocks'));
+			if (!wp_http_validate_url($url)) return new WP_Error('phenix_bad_url', __('Give a public http or https URL of an image, or its base64 data.', 'pds-blocks'));
 			$file = download_url($url, 30);
 			if (is_wp_error($file)) return $file;
 		}
@@ -976,7 +976,7 @@ if (!function_exists('pds_abilities_upload_media')) :
 		$mime  = wp_get_image_mime($file);
 		if (!isset($types[$mime])) {
 			wp_delete_file($file);
-			return new WP_Error('pds_not_an_image', __('The file is not a JPEG, PNG, GIF, WebP or AVIF image.', 'pds-blocks'));
+			return new WP_Error('phenix_not_an_image', __('The file is not a JPEG, PNG, GIF, WebP or AVIF image.', 'pds-blocks'));
 		}
 
 		$title = sanitize_text_field($input['title'] ?? '');
@@ -994,13 +994,13 @@ if (!function_exists('pds_abilities_upload_media')) :
 endif;
 
 /*====> Registration <====*/
-if (!function_exists('pds_abilities_register_category')) :
+if (!function_exists('phenix_abilities_register_category')) :
 	/**
 	 * Register the Phenix Blocks ability category
 	 * @since Phenix Blocks 1.9.0
 	 * @return void
 	*/
-	function pds_abilities_register_category() {
+	function phenix_abilities_register_category() {
 		//====> The Abilities API Is in WordPress 6.9+ (the Plugin Requires 6.8) <====//
 		if (function_exists('wp_register_ability_category')) wp_register_ability_category('phenix-blocks', array(
 			'label'       => __('Phenix Blocks', 'pds-blocks'),
@@ -1009,13 +1009,13 @@ if (!function_exists('pds_abilities_register_category')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_schemas')) :
+if (!function_exists('phenix_abilities_schemas')) :
 	/**
 	 * The input schemas of the Phenix abilities, by ability name
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_schemas() {
+	function phenix_abilities_schemas() {
 		$names  = array('type' => 'array', 'items' => array('type' => 'string', 'pattern' => '^[a-z0-9_-]+$'));
 		$string = array('type' => 'string');
 		$post_extras = array(
@@ -1134,35 +1134,35 @@ if (!function_exists('pds_abilities_schemas')) :
 	}
 endif;
 
-if (!function_exists('pds_abilities_register')) :
+if (!function_exists('phenix_abilities_register')) :
 	/**
 	 * Register the Phenix abilities
 	 * @since Phenix Blocks 1.9.0
 	 * @return void
 	*/
-	function pds_abilities_register() {
-		$schemas = pds_abilities_schemas();
+	function phenix_abilities_register() {
+		$schemas = phenix_abilities_schemas();
 
 		//====> Name => Label, Description, Callback, Permission, Read Only (Check Markup changes nothing, but is not marked read only: REST runs read-only abilities by GET, too short for page markup) <====//
 		$abilities = array(
-			'list-blocks'    => array(__('List Phenix blocks', 'pds-blocks'), __('Lists the Phenix blocks (phenix/*) with their attribute names, or one block with its attributes, defaults and the Phenix attribute schema. Read it before writing block markup.', 'pds-blocks'), 'pds_abilities_list_blocks', 'pds_abilities_can_read', true),
-			'list-patterns'  => array(__('List Phenix patterns', 'pds-blocks'), __('Lists the block patterns built from Phenix blocks, or returns one pattern\'s markup. Pattern markup is valid in the editor, so start pages from patterns.', 'pds-blocks'), 'pds_abilities_list_patterns', 'pds_abilities_can_read', true),
-			'get-design-tokens' => array(__('Get design tokens', 'pds-blocks'), __('Returns the site\'s colour presets, fonts, font sizes, the Phenix breakpoints and spacing scale, the icon font and the site direction (LTR or RTL).', 'pds-blocks'), 'pds_abilities_design_tokens', 'pds_abilities_can_read', true),
-			'check-markup'   => array(__('Check block markup', 'pds-blocks'), __('Checks block markup before it is saved: block comments closed in order, attribute JSON, block names, and Phenix attributes against the attribute schema. Returns errors and warnings.', 'pds-blocks'), 'pds_abilities_check_markup_input', 'pds_abilities_can_read', false),
-			'list-data'      => array(__('List Data Manager items', 'pds-blocks'), __('Lists the post types, taxonomies and custom field groups added in the Phenix Data Manager.', 'pds-blocks'), 'pds_abilities_list_data', 'pds_abilities_can_read', true),
-			'create-content' => array(__('Create a page or pattern', 'pds-blocks'), __('Creates a page, post, custom post or pattern (post type wp_block) from pattern names and block markup. The markup is checked first; with errors nothing is saved. Saves a draft unless a status is given.', 'pds-blocks'), 'pds_abilities_create_content', 'pds_abilities_content_can', false),
-			'create-post-type' => array(__('Create a post type', 'pds-blocks'), __('Adds a post type to the Phenix Data Manager. It is registered on the next request.', 'pds-blocks'), 'pds_abilities_create_post_type', 'pds_abilities_can_manage', false),
-			'create-taxonomy'  => array(__('Create a taxonomy', 'pds-blocks'), __('Adds a taxonomy to the Phenix Data Manager for the given post types. It is registered on the next request.', 'pds-blocks'), 'pds_abilities_create_taxonomy', 'pds_abilities_can_manage', false),
-			'create-field-group' => array(__('Create a custom field group', 'pds-blocks'), __('Adds a group of custom fields to the Phenix Data Manager, shown on the given post types and taxonomies. The values show in the REST API and in Dynamic Values.', 'pds-blocks'), 'pds_abilities_create_field_group', 'pds_abilities_can_manage', false),
-			'list-content'   => array(__('List content', 'pds-blocks'), __('Lists the posts of a post type you can edit (pages by default), or returns one post\'s markup, template and custom field values. Read a post before updating it.', 'pds-blocks'), 'pds_abilities_list_content', 'pds_abilities_can_read', true),
-			'update-content' => array(__('Update content', 'pds-blocks'), __('Updates a post: title, status, template, featured image, custom fields, or its content (replaced by the patterns and markup given, checked first). Only the fields given change.', 'pds-blocks'), 'pds_abilities_update_content', 'pds_abilities_edit_can', false, false, true),
-			'trash-content'  => array(__('Move content to the trash', 'pds-blocks'), __('Moves a post to the trash. It can be restored from the Trash for 30 days; nothing is deleted for good.', 'pds-blocks'), 'pds_abilities_trash_content', 'pds_abilities_trash_can', false, true, true),
-			'get-site'       => array(__('Get site settings', 'pds-blocks'), __('Returns the site title, front page, permalinks, logo, the theme, the menus and menu locations, and the Phenix Navigation blocks in the template parts with the menu each one shows. Read it before finishing a site.', 'pds-blocks'), 'pds_abilities_get_site', 'pds_abilities_can_read', true),
-			'update-site-settings' => array(__('Update site settings', 'pds-blocks'), __('Sets the site title and tagline, the home page and posts page, the permalinks (post name for most sites), the logo and the site icon. Only the settings given change.', 'pds-blocks'), 'pds_abilities_update_site', 'pds_abilities_can_manage', false, false, true),
-			'set-menu'       => array(__('Set a menu', 'pds-blocks'), __('Creates a menu from pages and links, or replaces the items of the menu with this name, and assigns it to a menu location. Phenix Navigation blocks show the menu of their location, or the menu whose name or slug is their menu_id.', 'pds-blocks'), 'pds_abilities_set_menu', 'pds_abilities_can_theme', false, false, true),
-			'list-templates' => array(__('List theme templates', 'pds-blocks'), __('Lists the theme\'s templates and template parts, what each one prints (the parts it uses, a page title), and the templates a page can use; or returns one template\'s markup. Read it so pages do not repeat what the theme already prints.', 'pds-blocks'), 'pds_abilities_list_templates', 'pds_abilities_can_theme', true),
-			'update-template' => array(__('Update a theme template', 'pds-blocks'), __('Saves the site\'s own copy of a template or template part (header, footer) after the markup check, as the Site Editor does. The Site Editor can reset it to the theme\'s file.', 'pds-blocks'), 'pds_abilities_update_template', 'pds_abilities_can_theme', false, false, true),
-			'upload-media'   => array(__('Upload an image', 'pds-blocks'), __('Adds an image (JPEG, PNG, GIF, WebP or AVIF) to the media library from a public URL or from base64 data, with a title and alt text. Use its id for the logo and featured images, and its url in block markup.', 'pds-blocks'), 'pds_abilities_upload_media', 'pds_abilities_can_upload', false),
+			'list-blocks'    => array(__('List Phenix blocks', 'pds-blocks'), __('Lists the Phenix blocks (phenix/*) with their attribute names, or one block with its attributes, defaults and the Phenix attribute schema. Read it before writing block markup.', 'pds-blocks'), 'phenix_abilities_list_blocks', 'phenix_abilities_can_read', true),
+			'list-patterns'  => array(__('List Phenix patterns', 'pds-blocks'), __('Lists the block patterns built from Phenix blocks, or returns one pattern\'s markup. Pattern markup is valid in the editor, so start pages from patterns.', 'pds-blocks'), 'phenix_abilities_list_patterns', 'phenix_abilities_can_read', true),
+			'get-design-tokens' => array(__('Get design tokens', 'pds-blocks'), __('Returns the site\'s colour presets, fonts, font sizes, the Phenix breakpoints and spacing scale, the icon font and the site direction (LTR or RTL).', 'pds-blocks'), 'phenix_abilities_design_tokens', 'phenix_abilities_can_read', true),
+			'check-markup'   => array(__('Check block markup', 'pds-blocks'), __('Checks block markup before it is saved: block comments closed in order, attribute JSON, block names, and Phenix attributes against the attribute schema. Returns errors and warnings.', 'pds-blocks'), 'phenix_abilities_check_markup_input', 'phenix_abilities_can_read', false),
+			'list-data'      => array(__('List Data Manager items', 'pds-blocks'), __('Lists the post types, taxonomies and custom field groups added in the Phenix Data Manager.', 'pds-blocks'), 'phenix_abilities_list_data', 'phenix_abilities_can_read', true),
+			'create-content' => array(__('Create a page or pattern', 'pds-blocks'), __('Creates a page, post, custom post or pattern (post type wp_block) from pattern names and block markup. The markup is checked first; with errors nothing is saved. Saves a draft unless a status is given.', 'pds-blocks'), 'phenix_abilities_create_content', 'phenix_abilities_content_can', false),
+			'create-post-type' => array(__('Create a post type', 'pds-blocks'), __('Adds a post type to the Phenix Data Manager. It is registered on the next request.', 'pds-blocks'), 'phenix_abilities_create_post_type', 'phenix_abilities_can_manage', false),
+			'create-taxonomy'  => array(__('Create a taxonomy', 'pds-blocks'), __('Adds a taxonomy to the Phenix Data Manager for the given post types. It is registered on the next request.', 'pds-blocks'), 'phenix_abilities_create_taxonomy', 'phenix_abilities_can_manage', false),
+			'create-field-group' => array(__('Create a custom field group', 'pds-blocks'), __('Adds a group of custom fields to the Phenix Data Manager, shown on the given post types and taxonomies. The values show in the REST API and in Dynamic Values.', 'pds-blocks'), 'phenix_abilities_create_field_group', 'phenix_abilities_can_manage', false),
+			'list-content'   => array(__('List content', 'pds-blocks'), __('Lists the posts of a post type you can edit (pages by default), or returns one post\'s markup, template and custom field values. Read a post before updating it.', 'pds-blocks'), 'phenix_abilities_list_content', 'phenix_abilities_can_read', true),
+			'update-content' => array(__('Update content', 'pds-blocks'), __('Updates a post: title, status, template, featured image, custom fields, or its content (replaced by the patterns and markup given, checked first). Only the fields given change.', 'pds-blocks'), 'phenix_abilities_update_content', 'phenix_abilities_edit_can', false, false, true),
+			'trash-content'  => array(__('Move content to the trash', 'pds-blocks'), __('Moves a post to the trash. It can be restored from the Trash for 30 days; nothing is deleted for good.', 'pds-blocks'), 'phenix_abilities_trash_content', 'phenix_abilities_trash_can', false, true, true),
+			'get-site'       => array(__('Get site settings', 'pds-blocks'), __('Returns the site title, front page, permalinks, logo, the theme, the menus and menu locations, and the Phenix Navigation blocks in the template parts with the menu each one shows. Read it before finishing a site.', 'pds-blocks'), 'phenix_abilities_get_site', 'phenix_abilities_can_read', true),
+			'update-site-settings' => array(__('Update site settings', 'pds-blocks'), __('Sets the site title and tagline, the home page and posts page, the permalinks (post name for most sites), the logo and the site icon. Only the settings given change.', 'pds-blocks'), 'phenix_abilities_update_site', 'phenix_abilities_can_manage', false, false, true),
+			'set-menu'       => array(__('Set a menu', 'pds-blocks'), __('Creates a menu from pages and links, or replaces the items of the menu with this name, and assigns it to a menu location. Phenix Navigation blocks show the menu of their location, or the menu whose name or slug is their menu_id.', 'pds-blocks'), 'phenix_abilities_set_menu', 'phenix_abilities_can_theme', false, false, true),
+			'list-templates' => array(__('List theme templates', 'pds-blocks'), __('Lists the theme\'s templates and template parts, what each one prints (the parts it uses, a page title), and the templates a page can use; or returns one template\'s markup. Read it so pages do not repeat what the theme already prints.', 'pds-blocks'), 'phenix_abilities_list_templates', 'phenix_abilities_can_theme', true),
+			'update-template' => array(__('Update a theme template', 'pds-blocks'), __('Saves the site\'s own copy of a template or template part (header, footer) after the markup check, as the Site Editor does. The Site Editor can reset it to the theme\'s file.', 'pds-blocks'), 'phenix_abilities_update_template', 'phenix_abilities_can_theme', false, false, true),
+			'upload-media'   => array(__('Upload an image', 'pds-blocks'), __('Adds an image (JPEG, PNG, GIF, WebP or AVIF) to the media library from a public URL or from base64 data, with a title and alt text. Use its id for the logo and featured images, and its url in block markup.', 'pds-blocks'), 'phenix_abilities_upload_media', 'phenix_abilities_can_upload', false),
 		);
 
 		//====> Register Each Ability <====//
@@ -1173,7 +1173,7 @@ if (!function_exists('pds_abilities_register')) :
 				'category'            => 'phenix-blocks',
 				'execute_callback'    => $ability[2],
 				'permission_callback' => $ability[3],
-				'meta'                => pds_abilities_meta($ability[4], $ability[5] ?? false, $ability[6] ?? $name === 'check-markup'),
+				'meta'                => phenix_abilities_meta($ability[4], $ability[5] ?? false, $ability[6] ?? $name === 'check-markup'),
 			);
 			if (isset($schemas[$name])) $args['input_schema'] = $schemas[$name];
 			if (function_exists('wp_register_ability')) wp_register_ability('pds-blocks/' . $name, $args);
@@ -1185,11 +1185,11 @@ if (!function_exists('pds_abilities_register')) :
 	 * @since Phenix Blocks 1.9.0
 	 * @return array
 	*/
-	function pds_abilities_check_markup_input($input = array()) {
-		return pds_abilities_check_markup($input['content'] ?? '');
+	function phenix_abilities_check_markup_input($input = array()) {
+		return phenix_abilities_check_markup($input['content'] ?? '');
 	}
 endif;
 
 /*====> Hooks: these actions run only where WordPress has the Abilities API (6.9+) <====*/
-add_action('wp_abilities_api_categories_init', 'pds_abilities_register_category');
-add_action('wp_abilities_api_init', 'pds_abilities_register');
+add_action('wp_abilities_api_categories_init', 'phenix_abilities_register_category');
+add_action('wp_abilities_api_init', 'phenix_abilities_register');

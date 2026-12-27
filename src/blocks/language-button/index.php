@@ -13,9 +13,9 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_language_button_render($attributes, $content, $block) {
-    $languages = pds_languages_list($block->context['phenix/languages'] ?? array());
+function phenix_language_button_render($attributes, $content, $block) {
+    $languages = phenix_languages_list($block->context['phenix/languages'] ?? array());
     if (empty($languages)) return '';
     $current = array_filter($languages, function ($language) { return !empty($language['current']); });
-    return pds_language_button($content, reset($current) ?: reset($languages), $attributes, false);
+    return phenix_language_button($content, reset($current) ?: reset($languages), $attributes, false);
 }

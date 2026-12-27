@@ -8,14 +8,14 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'Blog' => _x('Blog', 'pattern text', 'pds-blocks'),
 	'Latest from the blog' => _x('Latest from the blog', 'pattern text', 'pds-blocks'),
 	'Read more' => _x('Read more', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"Latest posts"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-white"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-white"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
 <div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Blog","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
@@ -57,4 +57,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/row -->
 <!-- /wp:phenix/query --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

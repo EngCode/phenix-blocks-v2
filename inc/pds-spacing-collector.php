@@ -14,8 +14,8 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * (posts, archives, templates and template parts alike) and adds the
  * CSS to the page styles in the head, plus the footer for anything rendered after the head.
  */
-if (!class_exists('PDS_Spacing_Collector')) :
-class PDS_Spacing_Collector {
+if (!class_exists('Phenix_Spacing_Collector')) :
+class Phenix_Spacing_Collector {
     //===> Collected Rules <===//
     private static $rules = [];
 
@@ -104,9 +104,9 @@ class PDS_Spacing_Collector {
             foreach (self::$companions[$class] ?? [] as $companion) { $pending[$companion] = self::$rules[$companion]; }
         }
 
-        $handle = doing_action('wp_footer') ? 'pds-custom-spacing-late' : 'pds-custom-spacing';
+        $handle = doing_action('wp_footer') ? 'phenix-custom-spacing-late' : 'phenix-custom-spacing';
         $after  = wp_style_is('phenix-utils', 'registered') ? array('phenix-utils') : array();
-        wp_register_style($handle, false, $after, PDS_BLOCKS_VERSION);
+        wp_register_style($handle, false, $after, PHENIX_BLOCKS_VERSION);
         wp_enqueue_style($handle);
         wp_add_inline_style($handle, wp_strip_all_tags(self::build_css($pending)));
     }
@@ -205,6 +205,6 @@ class PDS_Spacing_Collector {
 endif;
 
 //=====> Hooks <=====//
-add_filter('render_block', ['PDS_Spacing_Collector', 'collect'], 10, 2);
-add_action('wp_enqueue_scripts', ['PDS_Spacing_Collector', 'output'], 9999);
-add_action('wp_footer', ['PDS_Spacing_Collector', 'output'], 5);
+add_filter('render_block', ['Phenix_Spacing_Collector', 'collect'], 10, 2);
+add_action('wp_enqueue_scripts', ['Phenix_Spacing_Collector', 'output'], 9999);
+add_action('wp_footer', ['Phenix_Spacing_Collector', 'output'], 5);

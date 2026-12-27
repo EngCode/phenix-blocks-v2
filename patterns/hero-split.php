@@ -8,7 +8,7 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'Phenix Blocks' => _x('Phenix Blocks', 'pattern text', 'pds-blocks'),
 	'Build a site your visitors remember' => _x('Build a site your visitors remember', 'pattern text', 'pds-blocks'),
 	'Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.' => _x('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pattern text', 'pds-blocks'),
@@ -16,8 +16,8 @@ $pds_strings = array(
 	'Our services' => _x('Our services', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"Hero: text and image"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-offwhite-primary"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-offwhite-primary"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"align":"align-center-y align-between","gpy":30}} -->
 <div class="wp-block-phenix-row row align-center-y align-between gpy-30"><!-- wp:phenix/column {"size":"12","style":{"support":["enable-animations"],"animation":{"group":true}},"responsive":{"size-lg":"6"}} -->
@@ -51,4 +51,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

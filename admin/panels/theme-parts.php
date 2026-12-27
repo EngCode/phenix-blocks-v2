@@ -2,26 +2,26 @@
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
     //===> Theme Part Options (PB-545): the theme's JSON options (read-only) and the options added here, for every part <===//
-    $pds_json_meta = function_exists('pds_templates_meta_files') ? pds_templates_meta_files() : array();
-    $pds_site_meta = (array) get_option('pds_parts_meta', array());
+    $phenix_json_meta = function_exists('phenix_templates_meta_files') ? phenix_templates_meta_files() : array();
+    $phenix_site_meta = (array) get_option('phenix_parts_meta', array());
 
     //===> Part Names: the theme's parts (folder/file, as the Theme Part block names them), then any name with options <===//
-    $pds_part_names = array();
-    foreach ((array) get_option('pds_theme_parts', array()) as $pds_key => $pds_value) {
-        if (is_string($pds_value)) $pds_part_names[] = str_replace('.php', '', $pds_value);
-        else if (is_array($pds_value)) foreach ($pds_value as $pds_sub) if (is_string($pds_sub)) $pds_part_names[] = $pds_key.'/'.str_replace('.php', '', $pds_sub);
+    $phenix_part_names = array();
+    foreach ((array) get_option('phenix_theme_parts', array()) as $phenix_key => $phenix_value) {
+        if (is_string($phenix_value)) $phenix_part_names[] = str_replace('.php', '', $phenix_value);
+        else if (is_array($phenix_value)) foreach ($phenix_value as $phenix_sub) if (is_string($phenix_sub)) $phenix_part_names[] = $phenix_key.'/'.str_replace('.php', '', $phenix_sub);
     }
-    $pds_part_names = array_values(array_unique(array_merge($pds_part_names, array_keys($pds_json_meta), array_keys($pds_site_meta))));
-    sort($pds_part_names);
+    $phenix_part_names = array_values(array_unique(array_merge($phenix_part_names, array_keys($phenix_json_meta), array_keys($phenix_site_meta))));
+    sort($phenix_part_names);
 
     //===> Data for admin/parts-options.js <===//
-    $pds_parts_data = array();
-    foreach ($pds_part_names as $pds_name) {
-        $pds_json = (array) ($pds_json_meta[$pds_name] ?? array());
-        $pds_parts_data[$pds_name] = array(
-            'theme'    => is_array($pds_json['options'] ?? null) ? $pds_json['options'] : (object) array(),
-            'features' => is_array($pds_json['features'] ?? null) ? $pds_json['features'] : array(),
-            'site'     => (object) (function_exists('pds_parts_meta_clean') ? pds_parts_meta_clean(((array) ($pds_site_meta[$pds_name] ?? array()))['options'] ?? array()) : array()),
+    $phenix_parts_data = array();
+    foreach ($phenix_part_names as $phenix_name) {
+        $phenix_json = (array) ($phenix_json_meta[$phenix_name] ?? array());
+        $phenix_parts_data[$phenix_name] = array(
+            'theme'    => is_array($phenix_json['options'] ?? null) ? $phenix_json['options'] : (object) array(),
+            'features' => is_array($phenix_json['features'] ?? null) ? $phenix_json['features'] : array(),
+            'site'     => (object) (function_exists('phenix_parts_meta_clean') ? phenix_parts_meta_clean(((array) ($phenix_site_meta[$phenix_name] ?? array()))['options'] ?? array()) : array()),
         );
     }
 ?>
@@ -39,19 +39,19 @@
     </div>
 </div>
 
-<?php if (empty($pds_part_names)) : ?>
+<?php if (empty($phenix_part_names)) : ?>
     <p class="pds-dm-empty"><?php echo esc_html__('The active theme has no template parts.', 'pds-blocks'); ?></p>
 <?php else : ?>
     <!-- Parts List: rendered by admin/parts-options.js -->
     <ul class="reset-list pds-dm-list pds-parts-list"></ul>
-    <?php wp_print_inline_script_tag((string) wp_json_encode((object) $pds_parts_data, JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-parts-data')); ?>
+    <?php wp_print_inline_script_tag((string) wp_json_encode((object) $phenix_parts_data, JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-parts-data')); ?>
 <?php endif; ?>
 
 <!-- Part Options Form -->
-<div class="px-modal hidden align-center" id="pds_parts_form" role="dialog" aria-modal="true" aria-labelledby="pds_parts_form_title">
+<div class="px-modal hidden align-center" id="phenix_parts_form" role="dialog" aria-modal="true" aria-labelledby="phenix_parts_form_title">
     <div class="modal-content pds-dm-form is-wide bg-white radius-md">
         <div class="pds-dm-form-head">
-            <h4 id="pds_parts_form_title" class="fs-15 mb-0 weight-medium"><?php echo esc_html__('Part Options', 'pds-blocks'); ?></h4>
+            <h4 id="phenix_parts_form_title" class="fs-15 mb-0 weight-medium"><?php echo esc_html__('Part Options', 'pds-blocks'); ?></h4>
             <button type="button" class="modal-close pxi-close btn small square bg-transparent" aria-label="<?php echo esc_attr__('Close', 'pds-blocks'); ?>"></button>
         </div>
         <div class="pds-dm-form-body pds-parts-form-body"></div>

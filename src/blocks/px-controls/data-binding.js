@@ -29,7 +29,7 @@ if (!hasFilter('i18n.gettext_default', 'pds-blocks/dynamic-values-title')) {
 const BOUND_BLOCKS = ['phenix/text', 'phenix/button', 'phenix/media-element', 'phenix/icon-element', 'phenix/map-location'];
 const URL_ATTRIBUTES = ['src', 'url', 'icon'];
 
-//===> Share Links: the post's address on a network's share page (PB-520; the same as pds_data_binding_share()) <===//
+//===> Share Links: the post's address on a network's share page (PB-520; the same as phenix_data_binding_share()) <===//
 export const SHARE_NETWORKS = {facebook: 'Facebook', x: 'X (Twitter)', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', telegram: 'Telegram', email: 'Email'};
 const shareLink = (network = 'facebook', link = '', title = '') => {
     const url = encodeURIComponent(link || ''), text = encodeURIComponent(title || '');
@@ -169,7 +169,7 @@ const DynamicValuesPanel = ({attributes, setAttributes}) => {
     }}});
 
     //===> Meta Keys: Data Manager fields (for this post type) and registered meta <===//
-    const dataFields = (window.pdsDataFields || []).filter(field => !field.post_types?.length || !postType || field.post_types.includes(postType) || field.taxonomies?.length);
+    const dataFields = (window.phenixDataFields || []).filter(field => !field.post_types?.length || !postType || field.post_types.includes(postType) || field.taxonomies?.length);
     const metaOptions = [
         {label: __('Choose a field', 'pds-blocks'), value: ''},
         ...dataFields.map(field => ({label: `${field.label} (${field.name})`, value: field.name})),
@@ -215,5 +215,5 @@ if (!hasFilter('editor.BlockEdit', 'pds-blocks/data-binding-fields')) {
             <BlockEdit {...props} />
             <InspectorControls><DynamicValuesPanel attributes={props.attributes} setAttributes={props.setAttributes} /></InspectorControls>
         </Fragment>);
-    }, 'withPdsDataBindingFields'));
+    }, 'withPhenixDataBindingFields'));
 }

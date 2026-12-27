@@ -45,7 +45,7 @@ expect('check-markup reports schema, name and nesting errors', bad.json?.valid =
 
 //===> Create Content <===//
 const refused = await post('create-content', { title: 'Refused', content: '<!-- wp:phenix/nope /-->' });
-expect('create-content refuses invalid markup', refused.json?.code === 'pds_invalid_markup');
+expect('create-content refuses invalid markup', refused.json?.code === 'phenix_invalid_markup');
 const created = await post('create-content', { title: `Agent page ${unique}`, patterns: ['pds-blocks/hero-split', 'pds-blocks/cta-band'] });
 expect('create-content saves a draft page', created.json?.status === 'draft', JSON.stringify(created.json));
 const pattern = await post('create-content', { title: `Agent pattern ${unique}`, post_type: 'wp_block', patterns: ['pds-blocks/cta-band'] });
@@ -55,7 +55,7 @@ expect('create-content saves a pattern', pattern.json?.id > 0, JSON.stringify(pa
 const type = await post('create-post-type', { name: `t${unique}`.slice(0, 20), label: 'Projects', label_singular: 'Project' });
 expect('create-post-type adds a post type', type.json?.saved === true, JSON.stringify(type.json));
 const taken = await post('create-post-type', { name: 'page', label: 'Pages' });
-expect('create-post-type refuses a registered name', taken.json?.code === 'pds_name_taken');
+expect('create-post-type refuses a registered name', taken.json?.code === 'phenix_name_taken');
 const taxonomy = await post('create-taxonomy', { name: `x${unique}`, label: 'Project Types', post_types: [`t${unique}`.slice(0, 20)] });
 expect('create-taxonomy adds a taxonomy', taxonomy.json?.saved === true, JSON.stringify(taxonomy.json));
 const group = await post('create-field-group', { name: `g${unique}`, label: 'Project', post_types: [`t${unique}`.slice(0, 20)], fields: [{ name: 'city', label: 'City', type: 'text' }] });
@@ -70,17 +70,17 @@ const typeName = `t${unique}`.slice(0, 20);
 const entry = await post('create-content', { title: 'Project one', post_type: typeName, status: 'publish', content: '<!-- wp:paragraph -->\n<p>Text</p>\n<!-- /wp:paragraph -->', fields: { city: 'Cairo' } });
 expect('create-content saves a custom field value', entry.json?.id > 0, JSON.stringify(entry.json));
 const unknownField = await post('create-content', { title: 'X', post_type: typeName, content: '<!-- wp:paragraph -->\n<p>X</p>\n<!-- /wp:paragraph -->', fields: { nofield: 1 } });
-expect('create-content refuses an unknown field', unknownField.json?.code === 'pds_unknown_field');
+expect('create-content refuses an unknown field', unknownField.json?.code === 'phenix_unknown_field');
 const readEntry = await get('list-content', { id: entry.json?.id });
 expect('list-content returns the markup and the field value', readEntry.json?.fields?.city === 'Cairo' && readEntry.json?.content?.includes('<p>Text</p>'), JSON.stringify(readEntry.json));
 const pages = await get('list-content', { post_type: 'page' });
 expect('list-content lists the created page', pages.json?.posts?.some(item => item.id === created.json?.id));
 const updated = await post('update-content', { id: created.json?.id, title: `Agent page ${unique} v2`, status: 'publish', template: 'nope' });
-expect('update-content refuses an unknown template', updated.json?.code === 'pds_unknown_template');
+expect('update-content refuses an unknown template', updated.json?.code === 'phenix_unknown_template');
 const updated2 = await post('update-content', { id: created.json?.id, title: `Agent page ${unique} v2`, status: 'publish' });
 expect('update-content publishes and keeps the content', updated2.json?.status === 'publish', JSON.stringify(updated2.json));
 const badUpdate = await post('update-content', { id: created.json?.id, content: '<!-- wp:phenix/nope /-->' });
-expect('update-content refuses invalid markup', badUpdate.json?.code === 'pds_invalid_markup');
+expect('update-content refuses invalid markup', badUpdate.json?.code === 'phenix_invalid_markup');
 const extra = await post('create-content', { title: 'Trash me', content: '<!-- wp:paragraph -->\n<p>X</p>\n<!-- /wp:paragraph -->' });
 const trashed = await del('trash-content', { id: extra.json?.id });
 expect('trash-content moves a post to the trash', trashed.json?.status === 'trash', JSON.stringify(trashed.json));
@@ -91,15 +91,15 @@ expect('get-site returns the settings', typeof site.json?.permalinks === 'string
 const settings = await post('update-site-settings', { title: `Agent site ${unique}`, front_page: created.json?.id, permalinks: 'post-name' });
 expect('update-site-settings sets the front page and permalinks', settings.json?.front_page === created.json?.id && settings.json?.permalinks === '/%postname%/' && settings.json?.show_on_front === 'page', JSON.stringify(settings.json));
 const notPage = await post('update-site-settings', { front_page: entry.json?.id });
-expect('update-site-settings refuses a front page that is not a page', notPage.json?.code === 'pds_not_a_page');
+expect('update-site-settings refuses a front page that is not a page', notPage.json?.code === 'phenix_not_a_page');
 const menu = await post('set-menu', { name: `Main ${unique}`, items: [{ page_id: created.json?.id }, { title: 'Docs', url: 'https://example.com/' }, { title: 'Child', url: 'https://example.com/a', parent: 1 }] });
 expect('set-menu creates a menu with its items', menu.json?.items === 3, JSON.stringify(menu.json));
 const menuAgain = await post('set-menu', { name: `Main ${unique}`, items: [{ page_id: created.json?.id }] });
 expect('set-menu replaces the items of a menu with the same name', menuAgain.json?.id === menu.json?.id && menuAgain.json?.items === 1, JSON.stringify(menuAgain.json));
 const badParent = await post('set-menu', { name: `Bad ${unique}`, items: [{ title: 'A', url: 'https://example.com/', parent: 0 }] });
-expect('set-menu refuses a parent that is not an earlier item', badParent.json?.code === 'pds_menu_item');
+expect('set-menu refuses a parent that is not an earlier item', badParent.json?.code === 'phenix_menu_item');
 const templates = await get('list-templates');
-if (templates.json?.code === 'pds_classic_theme') expect('list-templates explains a classic theme', true);
+if (templates.json?.code === 'phenix_classic_theme') expect('list-templates explains a classic theme', true);
 else {
     expect('list-templates lists the template parts', Array.isArray(templates.json?.parts) && templates.json.parts.length > 0, JSON.stringify(templates.json));
     const partName = templates.json.parts[0].name;
@@ -115,7 +115,7 @@ expect('upload-media refuses a bad URL', media.status >= 400);
 const png = await post('upload-media', { data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', title: 'Dot', alt: 'A dot' });
 expect('upload-media adds an image from base64 data', png.json?.id > 0 && /\.png$/.test(png.json?.url || ''), JSON.stringify(png.json));
 const notImage = await post('upload-media', { data: Buffer.from('<?php echo 1;').toString('base64') });
-expect('upload-media refuses data that is not an image', notImage.json?.code === 'pds_not_an_image', JSON.stringify(notImage.json));
+expect('upload-media refuses data that is not an image', notImage.json?.code === 'phenix_not_an_image', JSON.stringify(notImage.json));
 const logo = await post('update-site-settings', { logo: png.json?.id });
 expect('update-site-settings sets the logo', logo.json?.logo === png.json?.id, JSON.stringify(logo.json));
 const local = await post('upload-media', { url: 'http://127.0.0.1/image.png' });

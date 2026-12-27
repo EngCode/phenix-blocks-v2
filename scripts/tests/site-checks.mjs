@@ -58,7 +58,7 @@ else {
     const missing = Object.keys(defaults).filter(key => !(key in options.data));
     missing.length > 5 ? fail(`options endpoint: ${missing.length} of ${Object.keys(defaults).length} default options missing (${missing.slice(0, 5).join(', ')} …)`)
         : pass(`options endpoint: ${Object.keys(options.data).length} options, defaults in place${missing.length ? ` (not served: ${missing.join(', ')})` : ''}`);
-    options.data.pds_gfonts_api_key ? fail('options endpoint: serves pds_gfonts_api_key') : null;
+    options.data.phenix_gfonts_api_key ? fail('options endpoint: serves phenix_gfonts_api_key') : null;
 }
 const anonymous = await visitor.get('/?rest_route=/pds-blocks/v2/options');
 [401, 403].includes(anonymous.status()) ? pass(`options endpoint refuses visitors (${anonymous.status()})`) : fail(`options endpoint answered ${anonymous.status()} to a visitor`);
@@ -105,13 +105,13 @@ spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
 const fresh = (await api('/pds-blocks/v2/options')).data || {};
 const core = (await api('/wp/v2/types/post?context=edit')).data;
 const empty = value => value && Object.keys(value).length === 0;
-!empty(fresh.pds_types) || !empty(fresh.pds_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.pds_types)}, ${fresh.pds_block_patterns?.length} patterns)`)
+!empty(fresh.phenix_types) || !empty(fresh.phenix_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.phenix_types)}, ${fresh.phenix_block_patterns?.length} patterns)`)
     : core?.has_archive || core?.name !== 'Posts' ? fail(`defaults: the core Posts type is changed (${core?.name}, archive ${core?.has_archive})`)
     : pass('defaults: a new site keeps the core Posts and has no demo patterns');
 
 //===> 5. Old Stored Patterns (PB-199, PB-315): an import of older data still reaches the editor and the pattern block,
 // and opening the dashboard copies each pattern into an editor pattern <===//
-await api('/pds-blocks/v2/options', { method: 'POST', data: { pds_block_patterns: [{ title: 'Old Section', name: 'old-section', category: ['phenix'], content: '<!-- wp:paragraph {"className":"old-section"} --><p class="old-section">Old</p><!-- /wp:paragraph -->' }] } });
+await api('/pds-blocks/v2/options', { method: 'POST', data: { phenix_block_patterns: [{ title: 'Old Section', name: 'old-section', category: ['phenix'], content: '<!-- wp:paragraph {"className":"old-section"} --><p class="old-section">Old</p><!-- /wp:paragraph -->' }] } });
 await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded', timeout: 120000 });
 await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/group'), null, { timeout: 120000 });
 const patterns = await api('/wp/v2/block-patterns/patterns');
@@ -141,8 +141,8 @@ const bound = await page.evaluate(() => {
         bind('phenix/media-element', {}, {src: {source: 'phenix/data', args: {key: 'image'}}, alt: {source: 'phenix/data', args: {key: 'title'}}}),
         bind('phenix/icon-element', {}, {icon: {source: 'phenix/data', args: {key: 'title'}}}),
         bind('phenix/icon-element', {className: 'icon-from-url'}, {icon: {source: 'phenix/data', args: {key: 'link'}}}),
-        bind('phenix/text', {content: 'Saved fallback', tagName: 'h3'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
-        bind('phenix/text', {content: '', tagName: 'h4'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
+        bind('phenix/text', {content: 'Saved fallback', tagName: 'h3'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'phenix_missing_key'}}}),
+        bind('phenix/text', {content: '', tagName: 'h4'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'phenix_missing_key'}}}),
         bind('phenix/text', {content: 'Protected', tagName: 'h5'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: '_edit_lock'}}}),
         unbound,
     ];
@@ -560,7 +560,7 @@ else {
     if (created.error) fail(`migration: could not publish (${created.error})`);
     else {
         const before = await (await visitor.get(`/?page_id=${created.data.id}`)).text();
-        await page.goto(`${url}/wp-admin/admin.php?page=pds-block-migration`, { waitUntil: 'domcontentloaded' });
+        await page.goto(`${url}/wp-admin/admin.php?page=phenix-block-migration`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => window.wp?.blocks?.getBlockType?.('phenix/query') && document.getElementById('pds-migration-run'), null, { timeout: 60000 });
         const listed = await page.evaluate(() => [...document.querySelectorAll('#pds-migration-list tbody tr')].some(row => row.textContent.includes('PB-111 Migration') && /Posts Query × 1/.test(row.textContent) && /Taxonomies × 1/.test(row.textContent) && /Breadcrumb × 1/.test(row.textContent)));
         listed ? pass('migration: the screen lists the page with its old blocks (dry run)') : fail('migration: the page is not listed with its 3 old blocks');

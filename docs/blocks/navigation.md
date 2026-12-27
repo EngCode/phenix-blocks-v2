@@ -40,9 +40,9 @@ The block remembers the source (`items_source`): **Refresh from Menu** / **Terms
 
 ## Output
 
-Dynamic (rendered in PHP by `pds_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens, or turn on **Toggle Button**.
+Dynamic (rendered in PHP by `phenix_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens, or turn on **Toggle Button**.
 
-**Dropdowns** are set as CSS variables on the menu (`pds_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
+**Dropdowns** are set as CSS variables on the menu (`phenix_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
 
 **Toggle Button** prints `<button class="menu-toggle hidden-md-up …" data-id="…">` before the menu (`hidden-lg-up` when it collapses below Desktop). It opens the menu with the same Phenix menu script as before; a menu with no Menu Location gets an ID for it.
 
@@ -55,7 +55,7 @@ Dynamic (rendered in PHP by `pds_navigation_render`): a `px-navigation` list wit
 |---|---|
 | Name | `phenix/navigation` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_navigation_render` in `src/blocks/navigation/index.php`) |
+| Rendering | dynamic (PHP: `phenix_navigation_render` in `src/blocks/navigation/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | [Menu Item](./menu-item.md) |

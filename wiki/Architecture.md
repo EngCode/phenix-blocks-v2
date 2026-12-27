@@ -13,20 +13,20 @@ Blocks must keep working when the theme changes, so no block may depend on one t
 
 | Path | What is in it |
 |---|---|
-| `pds-blocks.php` | Plugin header, constants (`PDS_BLOCKS_VERSION`, `PDS_BLOCKS_URL`, `PDS_BLOCKS_PATH`), the `require_once` list, WooCommerce loading, pattern categories, `pds_is_editor_context()` |
-| `inc/pds-options.php` | Loaded first: the old option names and their one-time move to `pds_` names, and the cleaning of saved values |
-| `inc/pds-legacy.php` | Stand-ins for the old option, function, AJAX and style handle names, for older themes (GitHub package only) |
-| `admin/pds-admin.php` | Admin menu, the options list (`pds_get_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
-| `admin/pds-default.php` | Default options (`assets/json/pds-defaults.json`), the theme-parts scan, `pds_reset` |
+| `pds-blocks.php` | Plugin header, constants (`PHENIX_BLOCKS_VERSION`, `PHENIX_BLOCKS_URL`, `PHENIX_BLOCKS_PATH`), the `require_once` list, WooCommerce loading, pattern categories, `phenix_is_editor_context()` |
+| `inc/pds-options.php` | Loaded first: the old option names and their one-time move to `phenix_` names, and the cleaning of saved values |
+| `inc/pds-legacy.php`, `inc/pds-legacy-functions.php` | Stand-ins for the old names of options, functions, classes, constants, hooks, AJAX actions and handles, for older themes (GitHub package only) |
+| `admin/pds-admin.php` | Admin menu, the options list (`phenix_get_options_list()`), `register_setting()`, the `/options` REST endpoint, and registering the Data Manager post types, taxonomies, menu locations, roles and countries |
+| `admin/pds-default.php` | Default options (`assets/json/pds-defaults.json`), the theme-parts scan, `phenix_reset` |
 | `admin/main.php`, `admin/data-collection.php`, `admin/panels/` | The **Design System** and **Data Manager** screens |
-| `admin/modules/` | Public PHP helpers: `pds_add_api()`, `pds_add_admin_page()`, `pds_toggle_controls()`, `pds_cpt_create()`, `pds_tax_create()`, `pds_metabox_create()`, `pds_add_pattern()` |
-| `admin/scripts.js`, `admin/data-collection.js` | Admin page script (`window.PdsAdmin`) and the Data Manager client |
-| `inc/pds-assets.php` | What CSS and JS loads where, fonts, icon fonts, deferring, the page loader, `PDS_WP_KEY` |
-| `inc/pds-optimizer.php` | `PDS_Optimizer` (Optimization settings, image sizes) |
-| `inc/pds-spacing-collector.php` | `PDS_Spacing_Collector` (CSS for spacing values outside the scale) |
-| `inc/pds-updater.php` | `PDS_Updater` (updates from GitHub releases) |
-| `inc/pds-svg-sanitizer.php` | `PDS_SVG_Sanitizer` (SVG uploads) |
-| `inc/pds-functions.php` | `pds_pagination()`, `pds_get_post_views()`, `pds_get_patterns()`, `pds_get_theme_parts()`, the Contact Form 7 dynamic selects |
+| `admin/modules/` | Public PHP helpers: `phenix_add_api()`, `phenix_add_admin_page()`, `phenix_toggle_controls()`, `phenix_cpt_create()`, `phenix_tax_create()`, `phenix_metabox_create()`, `phenix_add_pattern()` |
+| `admin/scripts.js`, `admin/data-collection.js` | Admin page script (`window.PhenixAdmin`) and the Data Manager client |
+| `inc/pds-assets.php` | What CSS and JS loads where, fonts, icon fonts, deferring, the page loader, `PHENIX_WP_KEY` |
+| `inc/pds-optimizer.php` | `Phenix_Optimizer` (Optimization settings, image sizes) |
+| `inc/pds-spacing-collector.php` | `Phenix_Spacing_Collector` (CSS for spacing values outside the scale) |
+| `inc/pds-updater.php` | `Phenix_Updater` (updates from GitHub releases) |
+| `inc/pds-svg-sanitizer.php` | `Phenix_SVG_Sanitizer` (SVG uploads) |
+| `inc/pds-functions.php` | `phenix_pagination()`, `phenix_get_post_views()`, `phenix_get_patterns()`, `phenix_get_theme_parts()`, the Contact Form 7 dynamic selects |
 | `inc/pds-abilities.php` | The Phenix abilities for the WordPress Abilities API and the MCP Adapter (PB-557): reading blocks, patterns, tokens and Data Manager items, checking markup, creating content and Data Manager items |
 | `inc/import-export.php` | Data Manager import, export and **Remove All Posts** (AJAX) |
 | `inc/woo-functions.php`, `inc/pds-woocommerce.php` | WooCommerce integration (loaded only when it is on) |
@@ -52,23 +52,23 @@ flowchart TD
     E -- init --> H[register_block_type for each built block.json]
     D -- wp_enqueue_scripts / enqueue_block_assets --> I[phenix.css, phenix-utils.css, phenix.js, fonts]
     H -- render --> J[render_callback for dynamic blocks]
-    J --> K[pds_blocks_options_render]
-    H -- render_block --> L[PDS_Spacing_Collector::collect]
+    J --> K[phenix_blocks_options_render]
+    H -- render_block --> L[Phenix_Spacing_Collector::collect]
     L -- wp_head / wp_footer --> M[custom spacing CSS]
 ```
 
 1. **`plugins_loaded`**: the text domain loads, and the WooCommerce files load if they are enabled.
-2. **`init`**: the plugin registers its blocks (`pds_blocks_register()`), the Data Manager post types and taxonomies, the menu locations, the user roles list and the pattern categories. Defaults are added if the version changed.
-3. **`wp_enqueue_scripts`** (front end) and **`enqueue_block_assets`** (editor shell and canvas): `pds_core()` and `pds_optimized_asset()` load the framework and the fonts.
-4. **Rendering**: static blocks print their saved HTML. Dynamic blocks call their render callback, which calls `pds_blocks_options_render()`. For every `phenix/*` block, `render_block` hands the attributes to the spacing collector. On the front end `pds_blocks_front_alignfull()` also drops their `alignfull` class.
+2. **`init`**: the plugin registers its blocks (`phenix_blocks_register()`), the Data Manager post types and taxonomies, the menu locations, the user roles list and the pattern categories. Defaults are added if the version changed.
+3. **`wp_enqueue_scripts`** (front end) and **`enqueue_block_assets`** (editor shell and canvas): `phenix_core()` and `phenix_optimized_asset()` load the framework and the fonts.
+4. **Rendering**: static blocks print their saved HTML. Dynamic blocks call their render callback, which calls `phenix_blocks_options_render()`. For every `phenix/*` block, `render_block` hands the attributes to the spacing collector. On the front end `phenix_blocks_front_alignfull()` also drops their `alignfull` class.
 5. **`wp_head`** prints the collected spacing CSS. **`wp_footer`** prints it again for blocks rendered after the head, and also prints the lightbox.
 
 ## What loads where
 
-| | Front end | Editor canvas (iframe) | Editor shell (sidebar, toolbar) | Plugin admin pages (`?page=pds-*`) | Post and term screens with custom fields |
+| | Front end | Editor canvas (iframe) | Editor shell (sidebar, toolbar) | Plugin admin pages (`?page=phenix-*`) | Post and term screens with custom fields |
 |---|---|---|---|---|---|
 | `phenix.css`, `phenix-utils.css` | yes | yes | **no** | no | no |
-| `phenix.js` + `PDS_WP_KEY` | yes | yes | yes | yes | yes |
+| `phenix.js` + `PHENIX_WP_KEY` | yes | yes | yes | yes | yes |
 | Text fonts | yes | yes | no | no | no |
 | Icon font chosen in settings | yes | yes | yes (icon picker preview) | no | no |
 | `pds-editor-canvas.css` | no | yes | no | no | no |
@@ -80,14 +80,14 @@ flowchart TD
 
 How the code tells these places apart:
 
-- **`pds_is_editor_shell()`** is true while WordPress collects the assets of the editor page itself. When it collects the canvas iframe assets it turns `should_load_block_editor_scripts_and_styles` off, so the function is false there, on the front end and on other admin screens.
-- **`pds_is_editor_context()`** (in `pds-blocks.php`) is true for block-renderer and template REST requests, and for iframe previews. It keeps the page loader out of the editor.
-- **`enqueue_block_assets`** runs for both the shell and the canvas. Code hooked to it must check `pds_is_editor_shell()` if it should run in only one of them.
+- **`phenix_is_editor_shell()`** is true while WordPress collects the assets of the editor page itself. When it collects the canvas iframe assets it turns `should_load_block_editor_scripts_and_styles` off, so the function is false there, on the front end and on other admin screens.
+- **`phenix_is_editor_context()`** (in `pds-blocks.php`) is true for block-renderer and template REST requests, and for iframe previews. It keeps the page loader out of the editor.
+- **`enqueue_block_assets`** runs for both the shell and the canvas. Code hooked to it must check `phenix_is_editor_shell()` if it should run in only one of them.
 
 ## Conventions that shape the code
 
 - Global functions are wrapped in `if (!function_exists(...))`, so code that loads before the plugin (a must-use plugin) can replace one. A theme's `functions.php` loads too late.
-- Class names use the `PDS_` prefix. Functions use the `pds_`, `phenix_` or `px_` prefix (older code).
+- Class names use the `PHENIX_` prefix. Functions use the `phenix_`, `phenix_` or `px_` prefix (older code).
 - Hooks are added at the bottom of the function or file they belong to.
 - Built files in `assets/` are committed, so the plugin works from a ZIP. Never edit them by hand; see [Build and Release](Build-and-Release).
 - v2 needs WordPress 7.0+ and PHP 8.0+. Don't use PHP 8.1+ syntax.

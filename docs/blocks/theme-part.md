@@ -16,7 +16,7 @@ Inserts a PHP template part from the active theme's `template-parts` folder: hea
 
 ### Part options (JSON file)
 
-A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth. The plugin reads these files itself; themes no longer need their own `pds_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
+A part declares its options in a JSON file next to it in the theme's `template-parts` folder, any folder depth. The plugin reads these files itself; themes no longer need their own `phenix_templates_meta_register()` (a theme's copy is skipped, the plugin's loads first). A child theme's file with the same `name` wins.
 
 ```json
 {
@@ -28,7 +28,7 @@ A part declares its options in a JSON file next to it in the theme's `template-p
 }
 ```
 
-**Data Manager → Theme Parts** lists every template part of the theme. **Options** on a part shows the theme's options (read-only: edit them in the JSON file) and lets you add more, saved in the site (`pds_parts_meta`), also for parts that have no JSON file. Each added option has a key, a label, a type and a default:
+**Data Manager → Theme Parts** lists every template part of the theme. **Options** on a part shows the theme's options (read-only: edit them in the JSON file) and lets you add more, saved in the site (`phenix_parts_meta`), also for parts that have no JSON file. Each added option has a key, a label, a type and a default:
 
 | Type | In the Theme Part sidebar | Value the part gets |
 |---|---|---|
@@ -42,7 +42,7 @@ Added options complete the theme's: an option with a key the theme already decla
 
 ## Output
 
-Dynamic (rendered in PHP by `pds_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.
+Dynamic (rendered in PHP by `phenix_theme_part_render`): `get_template_part('template-parts/(name)', null, $attributes)`. The block's attributes are passed to the template part as its `$args`.
 
 ## Post parts as Phenix blocks
 
@@ -71,7 +71,7 @@ The theme's PHP files are not changed, and Theme Part blocks keep rendering them
 |---|---|
 | Name | `phenix/theme-part` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_theme_part_render` in `src/blocks/theme-part/index.php`) |
+| Rendering | dynamic (PHP: `phenix_theme_part_render` in `src/blocks/theme-part/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | none |

@@ -131,6 +131,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 == Changelog ==
 
 = 2.0.1 =
+* Every function, option, hook and handle starts with phenix_. Your settings are copied to the new names.
 * A new site keeps the output of WordPress, the theme and other plugins as it is; every clean-up is a switch you turn on. Existing sites keep what they had.
 * New switch for excerpts, archive titles and widget styles.
 * Fixed: links with ?post_type= only show public content in a Posts Query.

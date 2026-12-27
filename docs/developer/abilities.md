@@ -68,7 +68,7 @@ With the MCP Adapter, the default MCP server lists the abilities through its `di
 The abilities are public (listed in REST and MCP) by default. To keep them for PHP code only:
 
 ```php
-add_filter('pds_abilities_public', '__return_false');
+add_filter('phenix_abilities_public', '__return_false');
 ```
 
 The permission checks are the same either way: a user can only do through an ability what they could do in the admin.

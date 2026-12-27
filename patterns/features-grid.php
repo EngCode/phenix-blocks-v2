@@ -8,7 +8,7 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'Why choose us' => _x('Why choose us', 'pattern text', 'pds-blocks'),
 	'Everything a small business site needs' => _x('Everything a small business site needs', 'pattern text', 'pds-blocks'),
 	'Sections that fit together, so a new page takes minutes instead of days.' => _x('Sections that fit together, so a new page takes minutes instead of days.', 'pattern text', 'pds-blocks'),
@@ -26,8 +26,8 @@ $pds_strings = array(
 	'Sliders, menus, popups, query grids and more, all on the same spacing scale.' => _x('Sliders, menus, popups, query grids and more, all on the same spacing scale.', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"Features: six cards"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-white"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-white"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
 <div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Why choose us","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
@@ -141,4 +141,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

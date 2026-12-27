@@ -24,9 +24,9 @@ declare global {
             initializeViewer: (container: HTMLElement, options: object, assetsBasePath: string) => Promise<void>;
         };
         // For data localized from PHP using your existing key
-        PDS_WP_KEY?: {       // <-- Use your existing key name
+        PHENIX_WP_KEY?: {       // <-- Use your existing key name
             assetsBasePath: string; // <-- Add the property we need
-            // Add other existing properties declared for PDS_WP_KEY if known
+            // Add other existing properties declared for PHENIX_WP_KEY if known
             [key: string]: any; // Allows other existing properties
         };
     }
@@ -269,8 +269,8 @@ PhenixElements.prototype.multimedia = function (options?:{
 
                     //====> Check if already initialized ====//
                     if (canvas && canvas.dataset.threeInitialized !== 'true') {
-                        //====> Get Asset Base Path from Localized Data (using PDS_WP_KEY) ====//
-                        const assetsBasePath = window.PDS_WP_KEY?.assetsBasePath;
+                        //====> Get Asset Base Path from Localized Data (using PHENIX_WP_KEY) ====//
+                        const assetsBasePath = window.PHENIX_WP_KEY?.assetsBasePath;
 
                         //====> Gather Options from Canvas ====//
                         const viewerOptions = {
@@ -287,12 +287,12 @@ PhenixElements.prototype.multimedia = function (options?:{
                             window.threeUtils.initializeViewer(canvas, viewerOptions, assetsBasePath).catch(err => console.error("Error during Three.js initialization:", err, canvas));
                             //====> Set the Initialized Attribute ====//
                             canvas.dataset.threeInitialized = 'true';
-                        } else if (!window.PDS_WP_KEY?.threeUtils) {
+                        } else if (!window.PHENIX_WP_KEY?.threeUtils) {
                             //====> No 3D library installed (a 3D add-on provides it): leave the canvas empty, no request ====//
                             element.classList.remove('px-loading', 'px-is-loading');
                         } else {
                             //====> Import the Script supplied by the 3D add-on (full URL) ====//
-                            Phenix(document).import("three-utils", "script", window.PDS_WP_KEY.threeUtils, () => {
+                            Phenix(document).import("three-utils", "script", window.PHENIX_WP_KEY.threeUtils, () => {
                                 //====> Initialize the Viewer ====//
                                 if (window.threeUtils?.initializeViewer) {
                                     //====> Initialize the Viewer ====//    

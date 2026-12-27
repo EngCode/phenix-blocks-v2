@@ -1,7 +1,7 @@
 /**
- * Phenix Blocks admin pages (?page=pds-*): page tabs, modals, notices, validation and repeater fixes.
+ * Phenix Blocks admin pages (?page=phenix-*): page tabs, modals, notices, validation and repeater fixes.
  * Runs next to phenix.js (advanced selects, uploaders, the repeater, notifications) and works without it.
- * Exposed as window.PdsAdmin for admin/data-collection.js and panel scripts.
+ * Exposed as window.PhenixAdmin for admin/data-collection.js and panel scripts.
  */
 (() => {
     //===> Tabs: .pds-tabs-nav [data-tab] links switch .pds-tab-panel; the URL hash keeps the open tab <===//
@@ -175,7 +175,7 @@
     //===> Same global as phenix.js, so inline onClick="PxWpUploader(event)" keeps working without Phenix <===//
     if (typeof window.PxWpUploader !== 'function') window.PxWpUploader = mediaUploader;
 
-    window.PdsAdmin = { modal, notify, validate, selectValues, refreshSelect };
+    window.PhenixAdmin = { modal, notify, validate, selectValues, refreshSelect };
 
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.pds-admin-page[data-tabs]').forEach(tabs);

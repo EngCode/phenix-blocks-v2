@@ -42,7 +42,7 @@ The full guide is `info-private/SKILL.md` (private); `AGENTS.md` has the short v
 
 - **PHP.**
   - Wrap global functions in `if (!function_exists())`.
-  - Classes are `PDS_ClassName`, static methods `camelCase()`, variables `snake_case`.
+  - Classes are `PHENIX_ClassName`, static methods `camelCase()`, variables `snake_case`.
   - Add hooks at the bottom.
   - Use `require_once`.
   - Use strict comparisons for option strings (`=== 'on'`).

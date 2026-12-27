@@ -34,7 +34,7 @@ The button of a [Languages](./languages) block in the Dropdown layout: it shows 
 |---|---|
 | Name | `phenix/language-button` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_language_button_render` in `src/blocks/language-button/index.php`) |
+| Rendering | dynamic (PHP: `phenix_language_button_render` in `src/blocks/language-button/index.php`) |
 | API version | 3 |
 | Parent | [Languages](./languages.md) |
 | Inner blocks | none |

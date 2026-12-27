@@ -13,12 +13,12 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_language_link_render($attributes, $content, $block) {
+function phenix_language_link_render($attributes, $content, $block) {
     $settings = (array) ($block->context['phenix/languages'] ?? array());
     $links = '';
-    foreach (pds_languages_list($settings) as $language) {
+    foreach (phenix_languages_list($settings) as $language) {
         if (esc_url((string) ($language['url'] ?? '')) === '' || (!empty($settings['hideCurrent']) && !empty($language['current']))) continue;
-        $links .= pds_language_button($content, $language, $attributes, true);
+        $links .= phenix_language_button($content, $language, $attributes, true);
     }
     return $links;
 }

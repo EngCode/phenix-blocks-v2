@@ -1,17 +1,17 @@
 <?php
     /**
-     * Page loader overlay (printed on wp_body_open by pds_loader_template()).
+     * Page loader overlay (printed on wp_body_open by phenix_loader_template()).
      * CSS-first: the overlay fades out by itself after a short time even if no script runs,
-     * and a tiny script in the head (pds_loader_failsafe()) removes it as soon as the DOM is ready.
+     * and a tiny script in the head (phenix_loader_failsafe()) removes it as soon as the DOM is ready.
      * @since Phenix Blocks 2.0.0
     */
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
     //===> Define Elements <===//
-    $loading_opts = (array) get_option('pds_loading');
+    $loading_opts = (array) get_option('phenix_loading');
     $background   = !empty($loading_opts['background']) ? $loading_opts['background'] : 'var(--body-bg, #fff)';
     $size         = !empty($loading_opts['size']) ? $loading_opts['size'] : '3.5rem';
-    $image        = !empty($loading_opts['image']) ? $loading_opts['image'] : PDS_BLOCKS_URL . 'assets/img/loading.svg';
+    $image        = !empty($loading_opts['image']) ? $loading_opts['image'] : PHENIX_BLOCKS_URL . 'assets/img/loading.svg';
     $type         = isset($loading_opts['type']) ? $loading_opts['type'] : 'image';
     $show_text    = isset($loading_opts['showText']) && $loading_opts['showText'] === 'on';
     $progress     = isset($loading_opts['progressBar']) && $loading_opts['progressBar'] === 'on';

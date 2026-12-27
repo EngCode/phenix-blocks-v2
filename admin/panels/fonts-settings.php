@@ -8,12 +8,12 @@
     ];
 
     //===> Theme Fonts: the CSS files in the theme's fonts/ folder <===//
-    foreach (pds_theme_fonts() as $slug => $font) {
+    foreach (phenix_theme_fonts() as $slug => $font) {
         $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Theme', 'pds-blocks') . ')';
     }
 
     //===> Custom Fonts: added below by name and CSS URL <===//
-    $custom_fonts = pds_custom_fonts();
+    $custom_fonts = phenix_custom_fonts();
     foreach ($custom_fonts as $slug => $font) {
         $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Custom', 'pds-blocks') . ')';
     }
@@ -28,17 +28,17 @@
     ];
 
     //===> Get Current Fonts <===//
-    $current_fonts = (array) get_option("pds_fonts");
-    $current_fonts['icon'] = (array) get_option("pds_icon_font");
+    $current_fonts = (array) get_option("phenix_fonts");
+    $current_fonts['icon'] = (array) get_option("phenix_icon_font");
 
     //===> Get Google Fonts <===//
-    if (get_option("pds_gfonts") === "on") {
+    if (get_option("phenix_gfonts") === "on") {
         $google_fonts = null;
-        $api_key = (string) get_option('pds_gfonts_api_key');
+        $api_key = (string) get_option('phenix_gfonts_api_key');
 
         //===> With the site's own API key: the live list, cached for 7 days <===//
         if ($api_key) {
-            $cached_fonts = get_transient('pds_google_fonts_list');
+            $cached_fonts = get_transient('phenix_google_fonts_list');
             if (is_array($cached_fonts)) {
                 $google_fonts = $cached_fonts;
             } else {
@@ -47,14 +47,14 @@
                 if ($json_array && isset($json_array->items)) {
                     $google_fonts = array();
                     foreach ($json_array->items as $value) { $google_fonts[$value->family] = $value->family; }
-                    set_transient('pds_google_fonts_list', $google_fonts, 7 * DAY_IN_SECONDS);
+                    set_transient('phenix_google_fonts_list', $google_fonts, 7 * DAY_IN_SECONDS);
                 }
             }
         }
 
         //===> No key, or the API failed: the bundled list (npm run fonts:google), with no request <===//
         if (!$google_fonts) {
-            $bundled = json_decode((string) file_get_contents(PDS_BLOCKS_PATH . 'assets/json/google-fonts.json'), true);
+            $bundled = json_decode((string) file_get_contents(PHENIX_BLOCKS_PATH . 'assets/json/google-fonts.json'), true);
             $google_fonts = is_array($bundled) ? array_combine($bundled, $bundled) : array();
         }
 
@@ -71,7 +71,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[primary]" value="<?php echo esc_attr($current_fonts["primary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -87,7 +87,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[secondary]" value="<?php echo esc_attr($current_fonts["secondary"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -103,7 +103,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (LTR)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[style]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -123,7 +123,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Primary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[primary_rtl]" value="<?php echo esc_attr($current_fonts["primary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Primary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -139,7 +139,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Secondary Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[secondary_rtl]" value="<?php echo esc_attr($current_fonts["secondary_rtl"]);?>" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Secondary Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -155,7 +155,7 @@
             <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Style Font","pds-blocks"); ?> (RTL)</label>
             <!-- Form Control -->
             <div class="control-icon pxi-typography mb-5">
-                <select name="pds_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
+                <select name="phenix_fonts[style_rtl]" class="px-select form-control radius-sm fs-13" data-search="1" data-placeholder="<?php echo esc_attr__('Style Font', 'pds-blocks'); ?>">
                     <?php 
                         foreach ($fonts_list as $key => $value) {
                             $is_selected = "";
@@ -174,10 +174,10 @@
         <label class="mb-10 weight-medium fs-14"><?php echo esc_html__("Icons Font","pds-blocks"); ?></label>
         <!-- Form Control -->
         <div class="control-icon pxi-star-half mb-15">
-            <select name="pds_icon_font" value="<?php echo esc_attr(get_option("pds_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Icons Font', 'pds-blocks'); ?>">
+            <select name="phenix_icon_font" value="<?php echo esc_attr(get_option("phenix_icon_font"));?>" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Icons Font', 'pds-blocks'); ?>">
                 <?php
-                    //===> Saved font is selected; old names map like pds_assets() does; anything else shows the default (fontawesome-7-free) <===//
-                    $current_icon_font = (string) get_option("pds_icon_font");
+                    //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
+                    $current_icon_font = (string) get_option("phenix_icon_font");
                     $legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-6-free', 'fontawesome-5-free' => 'fontawesome-6-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-6-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');
                     if (isset($legacy_icon_fonts[$current_icon_font])) { $current_icon_font = $legacy_icon_fonts[$current_icon_font]; }
                     if (!isset($fonts_list_icon[$current_icon_font])) { $current_icon_font = "fontawesome-7-free"; }
@@ -192,9 +192,9 @@
         <!-- Divider -->
         <div class="pdt-10 mb-10 divider-b"></div>
         <?php
-            pds_toggle_controls(array(
+            phenix_toggle_controls(array(
                 array(
-                    "name"  => 'pds_gfonts',
+                    "name"  => 'phenix_gfonts',
                     "title" => __('Enable Google Fonts', 'pds-blocks'),
                 )
             ));
@@ -218,11 +218,11 @@
             <div class="row gpx-10 mb-10">
                 <!-- Form Control -->
                 <div class="col-12 col-md-4 control-icon pxi-typography">
-                    <input type="text" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($font['name']); ?>" class="form-control radius-sm fs-13" placeholder="<?php echo esc_attr__('Font Name, e.g. Tajawal', 'pds-blocks'); ?>">
+                    <input type="text" name="phenix_custom_fonts[<?php echo esc_attr($index); ?>][name]" value="<?php echo esc_attr($font['name']); ?>" class="form-control radius-sm fs-13" placeholder="<?php echo esc_attr__('Font Name, e.g. Tajawal', 'pds-blocks'); ?>">
                 </div>
                 <!-- Form Control -->
                 <div class="col-12 col-md-8 control-icon pxi-link">
-                    <input type="url" name="pds_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.css">
+                    <input type="url" name="phenix_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.css">
                 </div>
             </div>
             <?php endforeach; ?>

@@ -118,12 +118,12 @@ Never edit `assets/css/` or `assets/js/` by hand: change `src/` and rebuild.
 
 | Function | Purpose |
 | --- | --- |
-| `pds_cpt_create()` / `pds_tax_create()` | Register custom post types and taxonomies |
-| `pds_metabox_create()` | Add meta boxes and fields |
-| `pds_add_pattern()` | Register a block pattern |
-| `pds_add_api()` | Register a REST route (writes need a capability check and a nonce) |
-| `pds_add_admin_page()` | Add an admin page |
-| `pds_toggle_controls()` | Turn block controls on or off |
+| `phenix_cpt_create()` / `phenix_tax_create()` | Register custom post types and taxonomies |
+| `phenix_metabox_create()` | Add meta boxes and fields |
+| `phenix_add_pattern()` | Register a block pattern |
+| `phenix_add_api()` | Register a REST route (writes need a capability check and a nonce) |
+| `phenix_add_admin_page()` | Add an admin page |
+| `phenix_toggle_controls()` | Turn block controls on or off |
 
 Hooks, options and the full PHP and JavaScript reference are in the [Developer docs](https://design.phenixthemes.com/developer/).
 
