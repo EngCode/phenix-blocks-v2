@@ -26,7 +26,7 @@ phenix_add_api(array(
 | `api_props` | the `args` of the POST/PUT/PATCH routes |
 | `get_method` | callback for GET (`WP_REST_Server::READABLE`) |
 | `set_method` | callback for POST, PUT and PATCH |
-| `read_prem` | `permission_callback` of the GET route; when it's left out, `write_prem` is used |
+| `read_prem` | `permission_callback` of the GET route; when it's left out, `write_prem` is used; without both, only administrators |
 | `write_prem` | `permission_callback` of the POST, PUT and PATCH routes |
 
 Make `write_prem` check a capability and the REST nonce (`X-WP-Nonce`), as the plugin's own `/options` route does. Before 2.0.0-alpha.2 (and 1.5.12), `read_prem` was ignored and reading used `write_prem`.

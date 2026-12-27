@@ -248,6 +248,9 @@ if (!function_exists('phenix_sanitize_option_value')) :
                 $clean = phenix_clean_value($value);
                 if (isset($value['code'])) $clean['code'] = trim(wp_kses_post(is_scalar($value['code']) ? (string) $value['code'] : ''));
                 if (isset($value['image'])) $clean['image'] = is_scalar($value['image']) ? esc_url_raw((string) $value['image']) : '';
+                //===> Printed in a style attribute: one CSS value each, or empty for the default <===//
+                if (isset($value['background'])) $clean['background'] = phenix_css_value($value['background']);
+                if (isset($value['size'])) $clean['size'] = phenix_css_value($value['size'], 'size');
                 return $clean;
 
             //===> Old Data Manager patterns: block markup, filtered unless the user may post any HTML <===//
@@ -267,6 +270,89 @@ if (!function_exists('phenix_sanitize_option_value')) :
 
         return phenix_clean_value($value);
     }
+endif;
+
+//====> One CSS Value <====//
+if (!function_exists('phenix_css_value')) :
+    /**
+     * A saved value that is safe as the value of one CSS property: a color, a gradient, a length or var(--name).
+     * Anything else gives an empty string: a second declaration, a quote, a comment, url() or any function not in the list.
+     * @since Phenix Blocks 2.0.1
+     * @param mixed $value the saved value
+     * @param string $type "color" (colors and gradients) or "size" (one length)
+     * @return string
+    */
+    function phenix_css_value($value, $type = 'color') {
+        $value = is_scalar($value) ? trim((string) $value) : '';
+        if ($value === '' || strlen($value) > 500) return '';
+
+        //===> Letters, numbers and # % . , ( ) + - * / _ only; no comments; no space between a function and its bracket; every bracket closed <===//
+        if (!preg_match('/^[A-Za-z0-9#%.,()+*\/_ -]+$/D', $value) || preg_match('#/\*|\*/|//|[A-Za-z]\s+\(#', $value)) return '';
+        $open = 0;
+        foreach (str_split($value) as $char) {
+            if ($char === '(') $open++;
+            if ($char === ')' && --$open < 0) return '';
+        }
+        if ($open !== 0) return '';
+
+        //===> The CSS functions of this type, and no others <===//
+        $allowed = array('', 'var', 'calc', 'min', 'max', 'clamp');
+        if ($type !== 'size') $allowed = array_merge($allowed, array(
+            'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'linear-gradient', 'radial-gradient',
+            'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient',
+        ));
+        preg_match_all('/([A-Za-z0-9_-]*)\(/', $value, $functions);
+        if (array_diff(array_map('strtolower', $functions[1]), $allowed)) return '';
+
+        //===> A size is one length: 3.5rem, 80px, 50%, var(--size), calc(1rem + 2vw) <===//
+        if ($type === 'size' && !preg_match('/^(?:0|auto|\d*\.?\d+(?:[a-z]{1,5}|%)|(?:var|calc|min|max|clamp)\(.*\))$/iD', $value)) return '';
+
+        return $value;
+    }
+endif;
+
+//====> Google Font Names <====//
+if (!function_exists('phenix_google_fonts_clean')) :
+    /**
+     * The font names of a Google Fonts list (the API's answer or its cached copy) that look like a font name: at most 60 letters,
+     * numbers, spaces and hyphens, and at most 4000 names
+     * @since Phenix Blocks 2.0.1
+     * @return array name => name
+    */
+    function phenix_google_fonts_clean($names) {
+        $fonts = array();
+        foreach (is_array($names) ? $names : array() as $name) {
+            if (!is_string($name) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9 _-]{0,59}$/D', $name)) continue;
+            $fonts[$name] = $name;
+            if (count($fonts) >= 4000) break;
+        }
+        return $fonts;
+    }
+
+    /**
+     * The live list of Google Fonts for the site's own API key, cached for 7 days; empty when there is no key or no usable answer
+     * (tried again after 5 minutes)
+     * @since Phenix Blocks 2.0.1
+     * @return array name => name
+    */
+    function phenix_google_fonts_live() {
+        $api_key = (string) get_option('phenix_gfonts_api_key');
+        if ($api_key === '') return array();
+        $cached = get_transient('phenix_google_fonts_list');
+        if (is_array($cached)) return phenix_google_fonts_clean($cached);
+
+        //===> Only a 200 answer with a list of fonts counts <===//
+        $response = wp_safe_remote_get('https://www.googleapis.com/webfonts/v1/webfonts?key=' . rawurlencode($api_key), array('timeout' => 10));
+        $answer   = is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200 ? null : json_decode(wp_remote_retrieve_body($response), true);
+        $items    = is_array($answer) && is_array($answer['items'] ?? null) ? $answer['items'] : array();
+        $fonts    = phenix_google_fonts_clean(array_map(function ($item) { return is_array($item) ? ($item['family'] ?? '') : ''; }, $items));
+
+        set_transient('phenix_google_fonts_list', $fonts, $fonts ? 7 * DAY_IN_SECONDS : 5 * MINUTE_IN_SECONDS);
+        return $fonts;
+    }
+
+    //===> A new key asks again <===//
+    add_action('update_option_phenix_gfonts_api_key', function () { delete_transient('phenix_google_fonts_list'); });
 endif;
 
 //====> Font Name for CSS <====//

@@ -2,7 +2,9 @@
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     $loadingOptions = (array) get_option('phenix_loading');
     if (empty($loadingOptions["image"])) { $loadingOptions["image"] = PHENIX_BLOCKS_URL . 'assets/img/loading.svg'; }
-    if(!isset($loadingOptions["size"])) {$loadingOptions["size"] = "3.5rem";}
+    //===> Printed as CSS in the preview: one safe value each, or the default <===//
+    $loadingOptions["size"]       = phenix_css_value($loadingOptions["size"] ?? '', 'size') ?: "3.5rem";
+    $loadingOptions["background"] = phenix_css_value($loadingOptions["background"] ?? '');
 ?>
 <!-- Loading Screen -->
 <h3 class="fs-16 mb-10"><?php echo esc_html__("Loading Screen", "pds-blocks");?></h3>

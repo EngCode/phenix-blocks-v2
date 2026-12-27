@@ -83,21 +83,22 @@ if (!class_exists('Phenix_Updater')) :
                 if (!empty($release['prerelease']) && !self::includePrereleases()) continue;
 
                 $version = ltrim((string) ($release['tag_name'] ?? ''), 'vV');
-                if ($version === '' || (int) $version !== $major) continue;
+                if (!preg_match('/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/D', $version) || (int) $version !== $major) continue;
 
                 $package = '';
                 foreach ((array) ($release['assets'] ?? array()) as $asset) {
-                    if (preg_match('/^pds-blocks-[^\/]+\.zip$/', (string) ($asset['name'] ?? ''))) { $package = (string) $asset['browser_download_url']; break; }
+                    if (preg_match('/^pds-blocks-[^\/]+\.zip$/', (string) ($asset['name'] ?? ''))) { $package = (string) ($asset['browser_download_url'] ?? ''); break; }
                 }
-                if ($package === '') continue;
+                //===> Only a file of this repository's own releases <===//
+                if (stripos($package, 'https://github.com/' . self::REPO . '/releases/download/') !== 0) continue;
 
                 if ($best === null || version_compare($version, $best['version'], '>')) {
                     $best = array(
                         'version'   => $version,
                         'package'   => esc_url_raw($package),
                         'url'       => esc_url_raw((string) ($release['html_url'] ?? 'https://github.com/' . self::REPO . '/releases')),
-                        'notes'     => (string) ($release['body'] ?? ''),
-                        'published' => (string) ($release['published_at'] ?? ''),
+                        'notes'     => substr((string) ($release['body'] ?? ''), 0, 50000),
+                        'published' => sanitize_text_field((string) ($release['published_at'] ?? '')),
                     );
                 }
             }

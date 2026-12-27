@@ -256,8 +256,12 @@ msgid "Custom Fonts"
 msgstr "Custom Fonts"
 
 #: admin/panels/fonts-settings.php
-msgid "Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font."
-msgstr "أضف خطًا باسمه وبرابط ملف CSS يحتوي على قواعد ‎@font-face الخاصة به (أو رابط CSS من Google Fonts). يجب أن يطابق الاسم قيمة font-family في ذلك الملف. احفظ، ثم اختره في الأعلى. امسح الاسم لإزالة خطه."
+msgid "Add a font by its name and the address of its font file (woff2, woff, ttf or otf; https, or a file in this site's uploads). Save, then pick it above. Clear a name to remove its font."
+msgstr "أضف خطًا باسمه وبعنوان ملف الخط (woff2 أو woff أو ttf أو otf؛ برابط https أو ملف في مجلد رفع هذا الموقع). احفظ، ثم اختره في الأعلى. امسح الاسم لإزالة خطه."
+
+#: admin/panels/fonts-settings.php
+msgid "The address of a CSS file with @font-face rules works too (or a Google Fonts CSS link). The name must match the font-family in that file."
+msgstr "يمكن أيضًا استخدام عنوان ملف CSS يحتوي على قواعد ‎@font-face (أو رابط CSS من Google Fonts). يجب أن يطابق الاسم قيمة font-family في ذلك الملف."
 
 #: admin/panels/fonts-settings.php
 msgid "Font Name, e.g. Tajawal"
@@ -988,6 +992,15 @@ msgid "The theme has no template %s for this post type (see list-templates)."
 msgstr "The theme has no template %s for this post type (see list-templates)."
 
 #: inc/pds-abilities.php
+msgid "parent must be the id of a post of the same type, and the type must have parents."
+msgstr "parent must be the id of a post of the same type, and the type must have parents."
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s must be the id of an image in the media library (see upload-media)."
+msgstr "%s must be the id of an image in the media library (see upload-media)."
+
+#: inc/pds-abilities.php
 #, php-format
 msgid "%s is not a custom field of this post type (see list-data)."
 msgstr "%s is not a custom field of this post type (see list-data)."
@@ -1043,11 +1056,6 @@ msgstr "%s must be the id of a published page."
 
 #: inc/pds-abilities.php
 #, php-format
-msgid "%s must be the id of an image in the media library (see upload-media)."
-msgstr "%s must be the id of an image in the media library (see upload-media)."
-
-#: inc/pds-abilities.php
-#, php-format
 msgid "The theme has no menu location %s (see get-site)."
 msgstr "The theme has no menu location %s (see get-site)."
 
@@ -1067,6 +1075,10 @@ msgid "Item %d: parent must be the position of an earlier item."
 msgstr "Item %d: parent must be the position of an earlier item."
 
 #: inc/pds-abilities.php
+msgid "The menu needs a name."
+msgstr "The menu needs a name."
+
+#: inc/pds-abilities.php
 msgid "The active theme is not a block theme; its templates are PHP files."
 msgstr "The active theme is not a block theme; its templates are PHP files."
 
@@ -1077,6 +1089,10 @@ msgstr "The theme has no template with this name."
 #: inc/pds-abilities.php
 msgid "The theme has no template with this name (see list-templates)."
 msgstr "The theme has no template with this name (see list-templates)."
+
+#: inc/pds-abilities.php
+msgid "You are not allowed to edit this template."
+msgstr "You are not allowed to edit this template."
 
 #: inc/pds-abilities.php
 msgid "data must be base64 image bytes."

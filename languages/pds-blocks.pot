@@ -254,7 +254,11 @@ msgid "Custom Fonts"
 msgstr ""
 
 #: admin/panels/fonts-settings.php
-msgid "Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font."
+msgid "Add a font by its name and the address of its font file (woff2, woff, ttf or otf; https, or a file in this site's uploads). Save, then pick it above. Clear a name to remove its font."
+msgstr ""
+
+#: admin/panels/fonts-settings.php
+msgid "The address of a CSS file with @font-face rules works too (or a Google Fonts CSS link). The name must match the font-family in that file."
 msgstr ""
 
 #: admin/panels/fonts-settings.php
@@ -986,6 +990,15 @@ msgid "The theme has no template %s for this post type (see list-templates)."
 msgstr ""
 
 #: inc/pds-abilities.php
+msgid "parent must be the id of a post of the same type, and the type must have parents."
+msgstr ""
+
+#: inc/pds-abilities.php
+#, php-format
+msgid "%s must be the id of an image in the media library (see upload-media)."
+msgstr ""
+
+#: inc/pds-abilities.php
 #, php-format
 msgid "%s is not a custom field of this post type (see list-data)."
 msgstr ""
@@ -1041,11 +1054,6 @@ msgstr ""
 
 #: inc/pds-abilities.php
 #, php-format
-msgid "%s must be the id of an image in the media library (see upload-media)."
-msgstr ""
-
-#: inc/pds-abilities.php
-#, php-format
 msgid "The theme has no menu location %s (see get-site)."
 msgstr ""
 
@@ -1065,6 +1073,10 @@ msgid "Item %d: parent must be the position of an earlier item."
 msgstr ""
 
 #: inc/pds-abilities.php
+msgid "The menu needs a name."
+msgstr ""
+
+#: inc/pds-abilities.php
 msgid "The active theme is not a block theme; its templates are PHP files."
 msgstr ""
 
@@ -1074,6 +1086,10 @@ msgstr ""
 
 #: inc/pds-abilities.php
 msgid "The theme has no template with this name (see list-templates)."
+msgstr ""
+
+#: inc/pds-abilities.php
+msgid "You are not allowed to edit this template."
 msgstr ""
 
 #: inc/pds-abilities.php

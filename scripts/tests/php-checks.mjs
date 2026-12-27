@@ -7,7 +7,7 @@
  * new       a site that never ran Phenix Blocks: WordPress's own output stays as it is, from the first request
  * existing  a site that ran it and never saved the switches keeps them; its own choices stay
  * from-1.9.0  a site with option names without a prefix gets all its settings under the phenix_ names, once
- * features  Posts Query URLs, custom fields, import and export, settings, and every name starts with phenix_
+ * features  Posts Query URLs, custom fields, import and export, settings, CSS values and fonts, and every name starts with phenix_
  * old-names a theme made for 2.0.0 or older: its pds_ functions, options, hooks, AJAX actions and handles (GitHub package)
  * updated   (with --old) a site with saved settings moves from the older version to this one
  * woocommerce  (with --woo) cart, quick view and their old AJAX actions
@@ -52,7 +52,7 @@ const sites = {
     existing: [store(site200), activate(main), check('existing site', 'existing')],
     choices: [store({ ...site200, pds_remove_menu_ids: '', pds_image_sizes: ['', 'medium'], phenix_excerpt_length: 44, pds_excerpt_length: 33 }), activate(main), check('existing site with choices', 'choices')],
     'from-1.9.0': [store(site190), activate(main), check('site from 1.9.0', 'from-1.9.0'), check('site from 1.9.0, next request', 'from-1.9.0')],
-    features: [activate(main), ...['posts query', 'custom fields', 'import and export', 'settings', 'names'].map(name => check(name, 'features'))],
+    features: [activate(main), ...['posts query', 'custom fields', 'import and export', 'settings', 'css and fonts', 'names'].map(name => check(name, 'features'))],
     ...(legacy ? { 'old-names': [store({ ...site200, pds_types: site190.pds_types, pds_excerpt_length: 33 }), mkdir, write('mu-plugins/px-first.php', "function pds_px_to_rem($size, $base = 16) { return 'mine'; }"),
         activate(main), php(`${load} file_put_contents(get_stylesheet_directory() . '/functions.php', ${JSON.stringify(oldTheme).replace(/\$/g, '\\$')}, FILE_APPEND);`), check('old names', 'old-names')] } : {}),
     ...(old ? { updated: [activate('pds-old/pds-blocks.php'), check('old version, settings', 'updated'), check('old version, output', 'updated'), activate(main), check('updated version', 'updated')] } : {}),

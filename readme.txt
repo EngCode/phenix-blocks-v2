@@ -134,6 +134,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * Every function, option, hook and handle starts with phenix_. Your settings are copied to the new names.
 * A new site keeps the output of WordPress, the theme and other plugins as it is; every clean-up is a switch you turn on. Existing sites keep what they had.
 * New switch for excerpts, archive titles and widget styles.
+* Custom fonts take the address of a font file; the plugin writes the font rule itself.
+* The loading screen, custom fonts and menu colors accept only one safe CSS value each.
+* Fixed: the abilities for AI agents check every post, image and page id they are given.
 * Fixed: links with ?post_type= only show public content in a Posts Query.
 * Fixed: custom fields, imported posts and settings are cleaned more strictly, without losing quotes or backslashes.
 

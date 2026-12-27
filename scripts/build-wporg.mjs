@@ -95,6 +95,15 @@ const changes = {
         return text.replace(/\r?\n/g, text.includes('\r\n') ? '\r\n' : '\n');
     },
     'readme.txt': text => swap(text, /^=== .* ===/, `=== ${pluginName} ===`, 'The readme title'),
+    //===> Custom fonts are font files only: no stylesheet from a saved address <===//
+    'inc/pds-assets.php': text => {
+        text = strip(text, /^[ \t]*\/\/===> GitHub package only: the URL of a stylesheet.*\r?\n[ \t]*if \(!\$url\) \$url = \$address;\r?\n/m, 'The stylesheet address of a custom font');
+        return strip(text, /^[ \t]*\} else if \(\$format === 'css'\) \{\r?\n.*\r?\n/m, 'The stylesheet of a custom font');
+    },
+    'admin/panels/fonts-settings.php': text => {
+        text = strip(text, /^.*"The address of a CSS file with @font-face rules works too.*\r?\n/m, 'The help text about stylesheets');
+        return swap(text, /placeholder="https:\/\/example\.com\/fonts\/tajawal\.woff2"/, '$& pattern="https?://.+\\.(woff2|woff|ttf|otf)(\\?.*)?"', 'The font address field');
+    },
     'src/blocks/blocks.php': text => strip(text, /^[ \t]*'custom-code'\s*=>.*\r?\n/m, 'The Custom Code block entry'),
     'assets/js/blocks/blocks-manifest.php': text => strip(text, /^\t'custom-code' => array\([\s\S]*?^\t\),?\r?\n/m, 'The Custom Code block metadata'),
     'assets/json/block-schemas.json': text => {
@@ -118,16 +127,48 @@ const changes = {
     },
 };
 
+//===> Check a Finished File: the package's own text domain in every call, no name with the old prefix, no stylesheet from a setting <===//
+const problems = [];
+let calls = 0;
+const gettext = /\b(?:__|_e|_x|_ex|_n|_nx|_n_noop|_nx_noop|esc_html__|esc_html_e|esc_html_x|esc_attr__|esc_attr_e|esc_attr_x|translate|load_plugin_textdomain|wp_set_script_translations)\)?\s*\(/;
+const inspect = (file, text) => {
+    const add = (what, index) => problems.push(`${file}:${text.slice(0, index).split('\n').length} ${what}`);
+    //===> "pds-blocks" as the last argument or as a "textdomain" <===//
+    for (const found of text.matchAll(file.endsWith('.php') ? /,\s*(['"])pds-blocks\1\s*[,)]/g : /,\s*(['"])pds-blocks\1\s*\)/g)) if (gettext.test(text.slice(Math.max(0, found.index - 1000), found.index).split(';').pop())) add('text domain pds-blocks', found.index);
+    for (const found of text.matchAll(/textdomain['"]?\s*(?::|=>)\s*(['"])(?!phenix-blocks\1)[^'"]*\1/g)) add('block text domain', found.index);
+    calls += [...text.matchAll(/,\s*(['"])phenix-blocks\1\s*\)/g)].length;
+    if (!file.endsWith('.php')) return;
+    //===> A gettext call in PHP whose text domain is missing or another one <===//
+    for (const found of text.matchAll(/(?<![\w>:$])(?:__|_e|_x|_ex|_n|_nx|esc_html__|esc_html_e|esc_html_x|esc_attr__|esc_attr_e|esc_attr_x)\(/g)) {
+        let depth = 0, quote = '', end = found.index + found[0].length - 1;
+        for (; end < text.length; end++) {
+            const char = text[end];
+            if (quote) { if (char === '\\') end++; else if (char === quote) quote = ''; continue; }
+            if (char === '"' || char === "'") quote = char;
+            else if (char === '(') depth++;
+            else if (char === ')' && --depth === 0) break;
+        }
+        if (!/,\s*(['"])phenix-blocks\1\s*$/.test(text.slice(found.index, end))) add('gettext call without the text domain', found.index);
+    }
+    for (const found of text.matchAll(/\b(?:function\s+&?|class\s+|define\(\s*['"]|add_option\(\s*['"]|update_option\(\s*['"]|register_setting\([^)]*['"]|wp_ajax_(?:nopriv_)?|(?:do_action|apply_filters)\(\s*['"])pds_\w*/gi)) add('a name with the old prefix', found.index);
+};
+
 //===> Zip them under the slug, with the main file named after it <===//
 const zip = new AdmZip();
 for (const file of files) {
     let content = fs.readFileSync(file);
     if (changes[file]) content = Buffer.from(changes[file](content.toString('utf8')));
     if (/\.(php|js|json)$/.test(file)) content = Buffer.from(textDomain(content.toString('utf8')));
+    if (/\.(php|js|json)$/.test(file)) inspect(file === 'pds-blocks.php' ? `${slug}.php` : file, content.toString('utf8'));
     zip.addFile(`${slug}/${file === 'pds-blocks.php' ? `${slug}.php` : file}`, content);
 }
+
+//===> The header, the folder and the main file agree with the text domain <===//
+const main = zip.getEntry(`${slug}/${slug}.php`)?.getData().toString('utf8') || '';
+if (!new RegExp(`^[ \\t]*\\*?[ \\t]*Text Domain:[ \\t]*${slug}[ \\t]*\\r?$`, 'm').test(main)) problems.push(`${slug}.php: the Text Domain header is not ${slug}`);
+if (problems.length) { console.error(`The package has ${problems.length} problem(s):\n  ${problems.slice(0, 30).join('\n  ')}`); process.exit(1); }
 
 const output = path.join('dist', `${slug}-${version}-wporg.zip`);
 fs.mkdirSync('dist', { recursive: true });
 zip.writeZip(output);
-console.log(`${output}: ${files.length} files, ${(fs.statSync(output).size / 1048576).toFixed(1)} MB`);
+console.log(`${output}: ${files.length} files, ${(fs.statSync(output).size / 1048576).toFixed(1)} MB; text domain ${slug} in all ${calls} calls`);

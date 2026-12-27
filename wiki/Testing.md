@@ -56,7 +56,7 @@ It does not click through the controls in the sidebar, and it does not check how
 
 ## Renderer golden tests
 
-`npm run test:php` runs PHP checks on fresh WordPress Playground sites (no server needed, under a minute): a new site and an existing site (what the optimizer changes, the stored switches), Posts Query URL parameters, custom field saving (lists, repeaters, private fields, backslashes), an import/export round trip and the settings cleaning. `-- --old <folder of an older version>` adds an update from that version, `-- --only new` runs one site, `-- --plugin <folder>` checks another build. Scripts: `scripts/tests/php-checks.mjs` and `php-checks.php`; any PHP warning fails a run.
+`npm run test:php` (`-- --old <folder>` updates a site from an older version, `-- --woo <folder>` adds WooCommerce, `-- --plugin <folder>` tests an unzipped package) runs PHP checks on fresh WordPress Playground sites (no server needed, under a minute): a new site and an existing site (what the optimizer changes, the stored switches), a site from 1.9.0, a theme with old names, CSS values and custom fonts, Posts Query URL parameters, custom field saving (lists, repeaters, private fields, backslashes), an import/export round trip and the settings cleaning. `-- --old <folder of an older version>` adds an update from that version, `-- --only new` runs one site, `-- --plugin <folder>` checks another build. Scripts: `scripts/tests/php-checks.mjs` and `php-checks.php`; any PHP warning fails a run.
 
 `npm run test:renderer` runs the JavaScript `OptionsRenderer` in Node (no WordPress, no browser, under a second) and compares its output with stored results. CI runs it in the **Build and checks** job.
 

@@ -12,7 +12,7 @@
         $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Theme', 'pds-blocks') . ')';
     }
 
-    //===> Custom Fonts: added below by name and CSS URL <===//
+    //===> Custom Fonts: added below by name and font file <===//
     $custom_fonts = phenix_custom_fonts();
     foreach ($custom_fonts as $slug => $font) {
         $fonts_list[$slug] = $font['name'] . ' (' . esc_html__('Custom', 'pds-blocks') . ')';
@@ -33,29 +33,12 @@
 
     //===> Get Google Fonts <===//
     if (get_option("phenix_gfonts") === "on") {
-        $google_fonts = null;
-        $api_key = (string) get_option('phenix_gfonts_api_key');
-
         //===> With the site's own API key: the live list, cached for 7 days <===//
-        if ($api_key) {
-            $cached_fonts = get_transient('phenix_google_fonts_list');
-            if (is_array($cached_fonts)) {
-                $google_fonts = $cached_fonts;
-            } else {
-                $json_data = wp_remote_get("https://www.googleapis.com/webfonts/v1/webfonts?key=" . urlencode($api_key));
-                $json_array = is_wp_error($json_data) ? null : json_decode(wp_remote_retrieve_body($json_data));
-                if ($json_array && isset($json_array->items)) {
-                    $google_fonts = array();
-                    foreach ($json_array->items as $value) { $google_fonts[$value->family] = $value->family; }
-                    set_transient('phenix_google_fonts_list', $google_fonts, 7 * DAY_IN_SECONDS);
-                }
-            }
-        }
+        $google_fonts = phenix_google_fonts_live();
 
         //===> No key, or the API failed: the bundled list (npm run fonts:google), with no request <===//
         if (!$google_fonts) {
-            $bundled = json_decode((string) file_get_contents(PHENIX_BLOCKS_PATH . 'assets/json/google-fonts.json'), true);
-            $google_fonts = is_array($bundled) ? array_combine($bundled, $bundled) : array();
+            $google_fonts = phenix_google_fonts_clean(json_decode((string) file_get_contents(PHENIX_BLOCKS_PATH . 'assets/json/google-fonts.json'), true));
         }
 
         //===> Merge with Local Fonts <===//
@@ -207,7 +190,8 @@
         <div class="pd-20 border-1 border-alpha-15 border-dashed bg-offwhite-primary radius-sm">
             <!-- Headline -->
             <label class="mb-5 weight-medium fs-14"><?php echo esc_html__("Custom Fonts", "pds-blocks"); ?></label>
-            <p class="control-hint mb-15 color-gray fs-12"><?php echo esc_html__("Add a font by its name and the URL of a CSS file with its @font-face rules (or a Google Fonts CSS link). The name must match the font-family in that file. Save, then pick it above. Clear a name to remove its font.", "pds-blocks"); ?></p>
+            <p class="control-hint mb-15 color-gray fs-12"><?php echo esc_html__("Add a font by its name and the address of its font file (woff2, woff, ttf or otf; https, or a file in this site's uploads). Save, then pick it above. Clear a name to remove its font.", "pds-blocks"); ?></p>
+            <p class="control-hint mb-15 color-gray fs-12"><?php echo esc_html__("The address of a CSS file with @font-face rules works too (or a Google Fonts CSS link). The name must match the font-family in that file.", "pds-blocks"); ?></p>
             <?php
                 //===> Saved Fonts and One Empty Row <===//
                 $custom_rows   = array_values($custom_fonts);
@@ -222,7 +206,7 @@
                 </div>
                 <!-- Form Control -->
                 <div class="col-12 col-md-8 control-icon pxi-link">
-                    <input type="url" name="phenix_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.css">
+                    <input type="url" name="phenix_custom_fonts[<?php echo esc_attr($index); ?>][url]" value="<?php echo esc_attr($font['url']); ?>" class="form-control radius-sm fs-13" placeholder="https://example.com/fonts/tajawal.woff2">
                 </div>
             </div>
             <?php endforeach; ?>

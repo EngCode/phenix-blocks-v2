@@ -109,8 +109,8 @@ The settings below the switch are saved in `phenix_loading` and shown in a live 
 - **Type**: an image or your own code
 - the image
 - **Text** and **Show Loading Text**
-- **Size**
-- **Background**
+- **Size**: one CSS length, such as `3.5rem`, `80px` or `calc(2rem + 2vw)`
+- **Background**: a CSS color, a gradient or `var(--name)`. An image address (`url()`) is not accepted; anything that is not one color or gradient is left out and the default is used
 - **Show Progress Bar**
 - **Custom Loading**: uses the theme's `template-parts/loading.php`
 

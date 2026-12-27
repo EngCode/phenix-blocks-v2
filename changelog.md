@@ -11,9 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Every name starts with `phenix_`** instead of `pds_`: functions, options, hooks, AJAX actions and globals; classes start with `Phenix_`, constants with `PHENIX_`, style and script handles and admin page addresses with `phenix-`. Your settings are copied to the new names on the first page load. The GitHub version still answers to the old names, so themes keep working without a change; the WordPress.org version has only the new ones. See [Old names](https://design.phenixthemes.com/migration/#old-names).
 - **The theme scan** (`scripts/scan-old-names.php`) lists the `pds_` names a theme uses, and no longer reports code inside `if (!function_exists(…))` blocks that hold an `else`.
 - **A new site keeps the output of WordPress, the theme and other plugins as it is.** Header Optimizer, Contact Form 7, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name and Post Title as Missing Image Alt are off until you turn them on, and all image sizes are generated. A site that already ran Phenix Blocks keeps everything it had, also the switches it never saved.
-- **New switch: Excerpts, Archive Titles and Widgets Clean-up** (`pds_output_cleaner`) for what ran on every site without one: the excerpt length and its `...`, archive titles without "Category:", the Recent Comments widget style, the CDN attributes on assets of the theme and other plugins, and the Comments and Updates shortcuts in the admin menu. On for existing sites, off for new ones.
+- **New switch: Excerpts, Archive Titles and Widgets Clean-up** (`phenix_output_cleaner`) for what ran on every site without one: the excerpt length and its `...`, archive titles without "Category:", the Recent Comments widget style, the CDN attributes on assets of the theme and other plugins, and the Comments and Updates shortcuts in the admin menu. On for existing sites, off for new ones.
+
+- **Custom Fonts take a font file** (woff2, woff, ttf or otf) and the plugin writes the `@font-face` rule. The GitHub version still accepts the address of a CSS file; the WordPress.org version accepts font files only.
+- **Loading screen**: Size is one CSS length and Background one color or gradient. A background with `url()` is no longer used; choose the image in the panel instead.
 
 ### Fixed
+- **Navigation block**: a color saved in the block can no longer add other CSS to the menu.
+- **Abilities for agents**: `upload-media` attaches an image only to a post the user can edit, parent pages, featured images and menu pages are checked, and media files, templates and global styles can't be changed through the content abilities.
+- **Google Fonts list**: only valid font names of a good answer are stored, and a failed request is not repeated on every visit of the page.
+- **Font variables** are printed once per page instead of twice, also when no font file is loaded.
+- **GitHub updates** come only from files of the plugin's own releases.
+- **`phenix_add_api()`** without a permission makes a route for administrators, not for everyone.
 - **Posts Query and the URL**: `?post_type=` and taxonomy parameters only reach public post types and taxonomies, in the blocks built in the editor and in the older ones.
 - **Custom fields**: a list value is saved as a clean list, and backslashes and quotes are kept in normal, repeater and private fields.
 - **Import**: a posts file is cleaned as soon as it is read, and only the fields an export holds are kept. Block markup and custom fields come back unchanged.

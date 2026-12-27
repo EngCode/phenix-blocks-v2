@@ -38,7 +38,7 @@ Everything about loading CSS, JavaScript and fonts is in `inc/pds-assets.php`. T
 
 For each font:
 
-1. If the value is a theme font (`phenix_theme_fonts()`: each `fonts/*.css` of the child theme, then the parent) or a custom font (`phenix_custom_fonts()`: the `phenix_custom_fonts` option, rows of `name` and `url` saved from Design Fonts → Custom Fonts and cleaned by `phenix_sanitize_custom_fonts()`), its CSS file loads, and its own name is the font family. A custom font wins over a theme font with the same slug.
+1. If the value is a theme font (`phenix_theme_fonts()`: each `fonts/*.css` of the child theme, then the parent) or a custom font (`phenix_custom_fonts()`: the `phenix_custom_fonts` option, rows of `name` and `url` saved from Design Fonts → Custom Fonts and cleaned by `phenix_sanitize_custom_fonts()` on save and on read), its own name is the font family. A theme font loads its CSS file. A custom font is a font file: `phenix_font_file_format()` accepts woff2, woff, ttf and otf from https or the uploads folder, and `phenix_font_face()` writes the `@font-face` rule, printed before the font variables. The GitHub package also loads a stylesheet address; `scripts/build-wporg.mjs` removes that part from the WordPress.org package. A custom font wins over a theme font with the same slug.
 2. Otherwise, if it is one of the bundled fonts (the `$custom_fonts` list, files in `assets/webfonts/<name>.css`), that file loads.
 3. Otherwise, if **Enable Google Fonts** (`phenix_gfonts`) is on, the Google Fonts CSS URL loads, with weights 100 to 900.
 4. Otherwise, nothing loads, and the name falls back to the system font in CSS.

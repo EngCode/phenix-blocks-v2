@@ -9,8 +9,8 @@
 
     //===> Define Elements <===//
     $loading_opts = (array) get_option('phenix_loading');
-    $background   = !empty($loading_opts['background']) ? $loading_opts['background'] : 'var(--body-bg, #fff)';
-    $size         = !empty($loading_opts['size']) ? $loading_opts['size'] : '3.5rem';
+    $background   = phenix_css_value($loading_opts['background'] ?? '') ?: 'var(--body-bg, #fff)';
+    $size         = phenix_css_value($loading_opts['size'] ?? '', 'size') ?: '3.5rem';
     $image        = !empty($loading_opts['image']) ? $loading_opts['image'] : PHENIX_BLOCKS_URL . 'assets/img/loading.svg';
     $type         = isset($loading_opts['type']) ? $loading_opts['type'] : 'image';
     $show_text    = isset($loading_opts['showText']) && $loading_opts['showText'] === 'on';

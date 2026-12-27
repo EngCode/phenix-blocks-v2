@@ -170,27 +170,58 @@ endif;
 //=====> Custom Fonts from the Settings <=====//
 if (!function_exists('phenix_custom_fonts')) :
 	/**
-	 * Text fonts added in Design Fonts → Custom Fonts (the phenix_custom_fonts option): a name and the URL of a CSS file with its @font-face rules
+	 * Text fonts added in Design Fonts → Custom Fonts (the phenix_custom_fonts option): a name and the URL of a font file, checked again as it is read
 	 * @since Phenix Blocks 2.0.0
-	 * @return array slug => array(name, url)
+	 * @return array slug => array(name, url, format); format is "css" for a stylesheet
 	*/
 
     function phenix_custom_fonts() {
         $fonts = array();
-        foreach ((array) get_option('phenix_custom_fonts', array()) as $font) {
-            if (!is_array($font) || empty($font['name']) || empty($font['url'])) continue;
-            $name = trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', (string) $font['name']));
-            if (!$name || !sanitize_title($name)) continue;
-            $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $font['url']);
+        foreach (phenix_sanitize_custom_fonts(get_option('phenix_custom_fonts', array())) as $font) {
+            $fonts[sanitize_title($font['name'])] = $font + array('format' => phenix_font_file_format($font['url']) ?: 'css');
         }
         return $fonts;
+    }
+endif;
+
+//=====> Font Files <=====//
+if (!function_exists('phenix_font_file_format')) :
+	/**
+	 * The @font-face format of a font file's URL: woff2, woff, ttf or otf, from an https address or from the site's own uploads.
+	 * Empty for any other URL.
+	 * @since Phenix Blocks 2.0.1
+	 * @return string
+	*/
+
+    function phenix_font_file_format($url) {
+        //===> The URL is printed inside url("…"): none of the characters that could end it <===//
+        if (!is_string($url) || !preg_match('#^https?://[^\s"\'()\\\\<>;{}]+$#Di', $url)) return '';
+        $uploads = trailingslashit(wp_get_upload_dir()['baseurl']);
+        if (stripos($url, 'https://') !== 0 && !str_starts_with($url, $uploads)) return '';
+
+        $formats = array('woff2' => 'woff2', 'woff' => 'woff', 'ttf' => 'truetype', 'otf' => 'opentype');
+        return $formats[strtolower(pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION))] ?? '';
+    }
+
+	/**
+	 * The @font-face rule of a custom font file, written from its cleaned name and URL. A file named "variable" (or "-vf") covers every weight.
+	 * @since Phenix Blocks 2.0.1
+	 * @return string
+	*/
+
+    function phenix_font_face($name, $url) {
+        $format = phenix_font_file_format($url);
+        $name   = phenix_css_font_name($name);
+        if (!$format || !$name) return '';
+        $weight = preg_match('/variable|[-_]vf\b/i', basename((string) wp_parse_url($url, PHP_URL_PATH))) ? 'font-weight:100 900;' : '';
+        return '@font-face{font-family:"' . $name . '";src:url("' . $url . '") format("' . $format . '");' . $weight . 'font-display:swap}';
     }
 endif;
 
 //=====> Sanitize the Custom Fonts Setting <=====//
 if (!function_exists('phenix_sanitize_custom_fonts')) :
 	/**
-	 * Keep the Custom Fonts rows that have a name and an http(s) CSS URL; a row with an empty name is removed
+	 * Keep the Custom Fonts rows that have a name and the URL of a font file; a row with an empty name is removed
 	 * @since Phenix Blocks 2.0.0
 	 * @return array
 	*/
@@ -202,7 +233,10 @@ if (!function_exists('phenix_sanitize_custom_fonts')) :
             if (!is_array($row) || !is_string($row['name'] ?? null) || !is_string($row['url'] ?? null)) continue;
             //===> The name is printed in the inline font CSS: keep letters, digits, spaces, hyphens and underscores <===//
             $name = isset($row['name']) ? trim(preg_replace('/[^\p{L}\p{N} _-]/u', '', sanitize_text_field(wp_unslash($row['name'])))) : '';
-            $url  = isset($row['url']) ? esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https')) : '';
+            $address = esc_url_raw(trim(wp_unslash($row['url'])), array('http', 'https'));
+            $url  = phenix_font_file_format($address) ? $address : '';
+            //===> GitHub package only: the URL of a stylesheet with @font-face rules (scripts/build-wporg.mjs removes the next line) <===//
+            if (!$url) $url = $address;
             if (!$name || !$url || !sanitize_title($name)) continue;
             //===> One Row per Font Name <===//
             $fonts[sanitize_title($name)] = array('name' => $name, 'url' => $url);
@@ -224,7 +258,7 @@ if (!function_exists('phenix_assets')) :
         $prim_font; $sec_font; $style_font;
         $final_files = array();
         $assets_url = plugin_dir_url(__DIR__)."assets/";
-        $icons_font  = get_option("phenix_icon_font");
+        $icons_font  = sanitize_key((string) get_option("phenix_icon_font"));
         
         // Default to Font Awesome v7 Free if not set
         if (empty($icons_font)) {
@@ -267,7 +301,15 @@ if (!function_exists('phenix_assets')) :
         //===> Loop on the Fonts <===//
         foreach ($current_fonts['text'] as $key => $value) {
             //===> Define the Font File <===//
-            if (isset($extra_fonts[$value])) {
+            if (!is_string($value) || !isset($extra_fonts[$value])) $value = phenix_css_font_name($value);
+            $format = $extra_fonts[$value]['format'] ?? '';
+            if ($format && $format !== 'css') {
+                //===> A font file: no stylesheet to load, its @font-face rule is printed with the font variables <===//
+                $final_files[$key] = false;
+                $final_files['faces'][$value] = phenix_font_face(ucwords(str_replace('-', ' ', $extra_fonts[$value]['name'])), $extra_fonts[$value]['url']);
+            } else if ($format === 'css') {
+                $final_files[$key] = $extra_fonts[$value]['url'];
+            } else if (isset($extra_fonts[$value])) {
                 $final_files[$key] = $extra_fonts[$value]['url'];
             } else if (is_array($fonts_list) && in_array($value, $custom_fonts, true)) {
                 $final_files[$key] = $assets_url. 'webfonts/'.$value.'.css';
@@ -334,15 +376,18 @@ if (!function_exists('phenix_assets')) :
         }
 
         //===> Load Primary Font <===//
-        wp_enqueue_style('phenix-primary-font', $assets_files['primary'], array('phenix'), $version);
+        $assets_files += array('primary' => false, 'secondary' => false, 'style' => false, 'faces' => array());
+        //===> Registered first: a font file has no stylesheet, and the handle still prints the font variables <===//
+        wp_register_style('phenix-primary-font', $assets_files['primary'], array('phenix'), $version);
+        wp_enqueue_style('phenix-primary-font');
 
         //===> Load Secondary Font <===//
-        if (isset($assets_files['primary']) && $assets_files['primary'] !== $assets_files['secondary']) {
+        if ($assets_files['secondary'] && $assets_files['primary'] !== $assets_files['secondary']) {
             wp_enqueue_style('phenix-secondary-font', $assets_files['secondary'], array('phenix'), $version);
         }
         
         //===> Load Style Font <===//
-        if (isset($assets_files['style']) && $assets_files['style'] !== $assets_files['primary']) {
+        if ($assets_files['style'] && $assets_files['style'] !== $assets_files['primary']) {
             wp_enqueue_style('phenix-style-font', $assets_files['style'], array('phenix'), $version);
         }
 
@@ -352,7 +397,8 @@ if (!function_exists('phenix_assets')) :
         }
 
         //===> Set Font Css Settings <===//
-        if (!wp_style_is('phenix-fonts-variables', 'enqueued')) {
+        //===> Once per page: the front end runs this function twice (wp_enqueue_scripts and enqueue_block_assets) <===//
+        if (!preg_grep('/--primary-font/', array_filter((array) wp_styles()->get_data('phenix-primary-font', 'after'), 'is_string'))) {
             //=====> Font Names, safe inside the style tag <====//
             $primary_name   = phenix_css_font_name($assets_files['primary_name']);
             $secondary_name = phenix_css_font_name($assets_files['secondary_name']);
@@ -363,15 +409,12 @@ if (!function_exists('phenix_assets')) :
             $primary_stack   = $primary_name !== $secondary_name ? $primary_name.', '.$secondary_name : $primary_name;
             $secondary_stack = $primary_name !== $secondary_name ? $secondary_name.', '.$primary_name : $secondary_name;
 
-            wp_add_inline_style('phenix-primary-font', 'body, :root {
+            wp_add_inline_style('phenix-primary-font', implode('', $assets_files['faces']) . 'body, :root {
                     --primary-font: '.$primary_stack.';
                     --secondary-font: '.$secondary_stack.';
                     --style-font: '.$style_name.', '.$primary_name.';
                     --icons-font: "'.$icons_name.'";
                 }');
-
-            //=====> Set Font Css Settings <====//
-            wp_style_add_data('phenix-fonts-variables', 'enqueued', true);
         }
     };
 

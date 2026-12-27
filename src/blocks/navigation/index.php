@@ -21,6 +21,9 @@ function phenix_navigation_render($block_attributes, $content) {
     $menuClasses = " reset-list"; $hover_mode = ""; $nav_style = ""; $menu_id = ""; $menu_attrs = ""; $count_badge = "";
     $effect_type = ""; $classNames = "px-navigation"; $mobile_mode = ""; $arrow_icon = ""; $text_align = "";
 
+    //===> A color class (color-primary, bg-primary) becomes a variable in the style attribute: only the characters of a class <===//
+    $clean_slug = function ($value) { return preg_replace('/[^A-Za-z0-9 _-]/', '', is_scalar($value) ? (string) $value : ''); };
+
     // if (isset($block_attributes["className"])) $classNames .= " ".$block_attributes["className"];
 
     //===> Dynamic Data Setter <===//
@@ -84,11 +87,11 @@ function phenix_navigation_render($block_attributes, $content) {
                         } 
                         //===> <===//
                         elseif($sub_option === "color") {
-                            $nav_style .= "--color:".str_replace('color-', 'var(--wp--preset--color--',$sub_value).");"; 
+                            $nav_style .= "--color:".str_replace('color-', 'var(--wp--preset--color--', $clean_slug($sub_value)).");"; 
                         } 
                         //===> <===//
                         elseif($sub_option === "color_hvr") {
-                            $nav_style .= "--color-hvr:".str_replace('color-', 'var(--wp--preset--color--',$sub_value).");";
+                            $nav_style .= "--color-hvr:".str_replace('color-', 'var(--wp--preset--color--', $clean_slug($sub_value)).");";
                         }
                         //====> Other Classes <===//
                         else {
@@ -118,11 +121,11 @@ function phenix_navigation_render($block_attributes, $content) {
                     //====> Normal Background <====//
                     if ($sub_option === "background") {
                         $background_color = $sub_value['value'];
-                        $nav_style .= "--background:".str_replace('bg-', 'var(--wp--preset--color--',$sub_value['value']).");";
+                        $nav_style .= "--background:".str_replace('bg-', 'var(--wp--preset--color--', $clean_slug($sub_value['value'] ?? '')).");";
                     }
                     //====> Hover Background <====//
                     elseif ($sub_option === "background_hvr") {
-                        $nav_style .= "--background-hvr:".str_replace('bg-', 'var(--wp--preset--color--',$sub_value['value']).");";
+                        $nav_style .= "--background-hvr:".str_replace('bg-', 'var(--wp--preset--color--', $clean_slug($sub_value['value'] ?? '')).");";
                     }
                 };
             }

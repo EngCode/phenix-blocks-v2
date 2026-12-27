@@ -244,6 +244,79 @@ switch ($check) {
         break;
 
     //===> Settings: each option has a type and a cleaner that keeps what the screens save <===//
+    case 'css and fonts':
+        wp_set_current_user(1);
+        $GLOBALS['pagenow'] = 'options.php';
+        phenix_create_options();
+        $wporg = !file_exists(PHENIX_BLOCKS_PATH . 'inc/pds-legacy.php');
+
+        //===> One CSS Value: what the loading screen panel can save, and what must not pass <===//
+        foreach (array('#fff', '#0C97F980', 'red', 'transparent', 'var(--body-bg, #fff)', 'var(--wp--preset--color--primary)', 'rgba(0,0,0,.5)', 'rgb(0 0 0 / 50%)', 'hsl(200 50% 50%)', 'linear-gradient(135deg, #0C97F9 0%, rgba(26,105,244,.8) 100%)', 'radial-gradient(circle at 50% 50%, #fff, #000)', 'color-mix(in srgb, var(--primary-color) 50%, white)') as $value) $same($value, phenix_css_value($value), "CSS value kept: {$value}");
+        foreach (array('red;position:fixed', 'red}body{display:none', 'url(https://example.test/x.png)', 'URL (x)', 'expression(alert(1))', 'image-set(x)', 'var(--a', 'a)b(', '</style><script>', '"red"', "red\\3b x", 'red/*x*/', "red\nblue:1", array('red'), 'attr(x)', str_repeat('a', 501)) as $value) $same('', phenix_css_value($value), 'CSS value refused: ' . substr(wp_json_encode($value), 0, 40));
+        foreach (array('3.5rem', '80px', '50%', '.5em', '0', 'auto', 'var(--size)', 'clamp(2rem, 5vw, 4rem)', 'calc(1rem + 2vw)') as $value) $same($value, phenix_css_value($value, 'size'), "size kept: {$value}");
+        foreach (array('3.5rem;color:red', 'red', '10px 20px', 'rgb(0,0,0)', 'calc(1px)}', '10') as $value) $same('', phenix_css_value($value, 'size'), "size refused: {$value}");
+
+        //===> The Loading Screen: cleaned on save, and an old bad value is not printed <===//
+        $loading = sanitize_option('phenix_loading', array('type' => 'code', 'background' => 'red;position:fixed', 'size' => '80px', 'code' => '<b style="color:red;position:expression(1)" onclick="x()">Hi</b><style>body{display:none}</style><script>x()</script><iframe src="x"></iframe>'));
+        $same(array('', '80px'), array($loading['background'], $loading['size']), 'loading screen CSS is cleaned on save');
+        $same(false, (bool) preg_match('/<style|<script|<iframe|onclick|expression/i', $loading['code']), 'its Custom HTML has no style, script or event code');
+        $GLOBALS['wpdb']->update($GLOBALS['wpdb']->options, array('option_value' => serialize(array('type' => 'image', 'background' => 'red;position:fixed', 'size' => '1px;color:red'))), array('option_name' => 'phenix_loading'));
+        wp_cache_flush();
+        ob_start(); include PHENIX_BLOCKS_PATH . 'inc/loading.php'; $loader = ob_get_clean();
+        $same(array(true, true, false), array(str_contains($loader, 'background: var(--body-bg, #fff);'), str_contains($loader, 'width: 3.5rem;'), str_contains($loader, 'position:fixed')), 'an old bad value is not printed');
+
+        //===> Navigation Block: colors from its attributes stay one variable <===//
+        $nav = render_block(array('blockName' => 'phenix/navigation', 'attrs' => array('menu_id' => 'x', 'typography' => array('color' => 'color-primary'), 'style' => array('background' => array('type' => 'color', 'value' => 'bg-dark);position:fixed;inset:0;x:('))), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array()));
+        $same(array(true, false), array(str_contains($nav, '--color:var(--wp--preset--color--primary);'), str_contains($nav, 'position:fixed')), 'navigation colors cannot add a declaration');
+
+        //===> Custom Fonts: font files, and stylesheets only in the GitHub package <===//
+        $uploads = wp_get_upload_dir()['baseurl'];
+        $rows = sanitize_option('phenix_custom_fonts', array(
+            array('name' => 'Px File', 'url' => 'https://example.test/f.woff2?v=1'), array('name' => 'Px Local', 'url' => $uploads . '/px-variable.ttf'),
+            array('name' => 'Px Http', 'url' => 'http://example.test/f.woff2'), array('name' => 'Px Css', 'url' => 'https://example.test/f.css'), array('name' => 'Px Js', 'url' => 'javascript:alert(1)//.woff2'),
+        ));
+        $same($wporg ? array('Px File', 'Px Local') : array('Px File', 'Px Local', 'Px Http', 'Px Css'), array_column($rows, 'name'), 'custom font addresses');
+        $same(array('woff2', 'truetype', '', '', ''), array_map('phenix_font_file_format', array('https://example.test/a.WOFF2', $uploads . '/a.ttf', 'https://example.test/a.css', 'https://example.test/a").woff2', 'http://example.test/a.woff2')), 'font file formats');
+        //===> Stored before the check: another stylesheet is not loaded in the WordPress.org package <===//
+        $GLOBALS['wpdb']->replace($GLOBALS['wpdb']->options, array('option_name' => 'phenix_custom_fonts', 'option_value' => serialize(array(array('name' => 'Px File', 'url' => 'https://example.test/f.woff2'), array('name' => 'Px Css', 'url' => 'https://example.test/f.css'))), 'autoload' => 'on'));
+        wp_cache_flush();
+        update_option('phenix_gfonts', '');
+        update_option('phenix_fonts', array('primary' => 'px-file', 'secondary' => 'px-css', 'style' => 'px-file', 'primary_rtl' => 'px-file', 'secondary_rtl' => 'px-css', 'style_rtl' => 'px-file'));
+        set_current_screen('front');
+        do_action('wp_enqueue_scripts');
+        ob_start(); wp_print_styles(array('phenix-primary-font', 'phenix-secondary-font')); $printed = ob_get_clean();
+        $same(1, preg_match_all('/@font-face\{font-family:"Px File";src:url\("https:\/\/example\.test\/f\.woff2"\) format\("woff2"\);font-display:swap\}/', $printed), 'the font face is written by the plugin, once');
+        $same(!$wporg, str_contains($printed, 'example.test/f.css'), 'a stylesheet address loads only in the GitHub package');
+        $same(true, str_contains($printed, '--primary-font: Px File'), 'the font variables');
+
+        //===> Google Fonts List: only a good answer is stored, and the cached list is cleaned <===//
+        update_option('phenix_gfonts_api_key', 'key');
+        $answer = array(500, '{"items":[{"family":"Bad"}]}');
+        add_filter('pre_http_request', function () use (&$answer) { return array('headers' => array(), 'body' => $answer[1], 'response' => array('code' => $answer[0], 'message' => ''), 'cookies' => array(), 'filename' => null); });
+        $same(array(), phenix_google_fonts_live(), 'an error answer gives no fonts');
+        $answer = array(200, '{"items":[{"family":"Cairo"},{"family":"<script>x"},{"family":["a"]},"x",{"family":"' . str_repeat('a', 61) . '"},{"family":"Noto Sans Arabic"}]}');
+        delete_transient('phenix_google_fonts_list');
+        $same(array('Cairo', 'Noto Sans Arabic'), array_values(phenix_google_fonts_live()), 'only font names are kept');
+        $same(array('Cairo', 'Noto Sans Arabic'), array_values(get_transient('phenix_google_fonts_list')), 'and stored');
+        set_transient('phenix_google_fonts_list', array('Cairo' => 'Cairo', 'x' => '"><img src=x>'));
+        $same(array('Cairo'), array_values(phenix_google_fonts_live()), 'an old cached list is cleaned');
+        update_option('phenix_gfonts_api_key', 'key2');
+        $same(false, get_transient('phenix_google_fonts_list'), 'a new key asks again');
+
+        //===> A Route without Permissions Is for Administrators <===//
+        $server = rest_get_server();
+        phenix_add_api(array('api_slug' => '/px-open', 'api_props' => array(), 'get_method' => '__return_true', 'set_method' => '__return_true'));
+        wp_set_current_user(0);
+        $same(array(401, 401), array(rest_do_request(new WP_REST_Request('GET', '/pds-blocks/v2/px-open'))->get_status(), rest_do_request(new WP_REST_Request('POST', '/pds-blocks/v2/px-open'))->get_status()), 'a route without permissions is closed to visitors');
+
+        //===> GitHub Updater: only this repository's own files <===//
+        if (class_exists('Phenix_Updater')) {
+            $release = function ($version, $file) { return array('tag_name' => $version, 'assets' => array(array('name' => 'pds-blocks-2.9.0.zip', 'browser_download_url' => $file))); };
+            $repo = 'https://github.com/' . Phenix_Updater::REPO . '/releases/download/v2.9.0/pds-blocks-2.9.0.zip';
+            $same(array('2.9.0', null, null), array(Phenix_Updater::pickRelease(array($release('v2.9.0', $repo)))['version'] ?? null, Phenix_Updater::pickRelease(array($release('v2.9.0', 'https://example.test/pds-blocks-2.9.0.zip'))), Phenix_Updater::pickRelease(array($release('2.9"><b>', $repo)))), 'updater package address');
+        }
+        break;
+
     case 'settings':
         wp_set_current_user(1);
         $GLOBALS['pagenow'] = 'options.php';
@@ -258,7 +331,7 @@ switch ($check) {
         $same(array(), array_diff(phenix_switch_options(), $names), 'every switch is in the options list');
         $same('AIza_x-1', sanitize_option('phenix_gfonts_api_key', ' AIza_x-1"><'), 'API key');
         $same('ui-icons-rounded', sanitize_option('phenix_icon_font', 'ui-icons-rounded'), 'icon font');
-        $same(array(array('name' => 'خط Name', 'url' => 'https://example.test/f.css')), sanitize_option('phenix_custom_fonts', array(array('name' => 'خط Name', 'url' => 'https://example.test/f.css'), array('name' => 'Bad', 'url' => 'javascript:1'), array('name' => array('x'), 'url' => 'x'), 'text')), 'custom fonts');
+        $same(array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2')), sanitize_option('phenix_custom_fonts', array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2'), array('name' => 'Bad', 'url' => 'javascript:1'), array('name' => array('x'), 'url' => 'x'), 'text')), 'custom fonts');
         $same(array('', 'medium', '1536x1536'), sanitize_option('phenix_image_sizes', array('', 'medium', '1536x1536')), 'image sizes');
 
         //===> Export, then Import into the Same Site: nothing changes <===//
