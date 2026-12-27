@@ -95,6 +95,59 @@ function pds_posts_query_filter_bar($query, $content) {
         . $content . '</div>';
 }
 
+//==== Post Type in the URL ====//
+/**
+ * The post type a visitor chose in the URL of a search (?post_type=product, or ?post_type[]= for more than one): only
+ * registered types with public pages, so a link never lists the posts of a private type. "any" means every such type that is
+ * part of the site's search. '' when the URL has none, or none that is allowed.
+ * @since Phenix Blocks 2.0.1
+ * @return string|array
+*/
+function pds_query_url_post_type() {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+    $types = isset($_GET['post_type']) ? map_deep(wp_unslash($_GET['post_type']), 'sanitize_key') : '';
+    if ($types === 'any') $types = array_values(get_post_types(array('exclude_from_search' => false)));
+
+    $allowed = array();
+    foreach ((array) $types as $type) {
+        if (is_string($type) && post_type_exists($type) && is_post_type_viewable($type)) $allowed[$type] = $type;
+    }
+    if (!$allowed) return '';
+    return count($allowed) === 1 ? reset($allowed) : array_values($allowed);
+}
+
+//==== Taxonomies in the URL ====//
+/**
+ * The tax_query clauses of the taxonomy terms in the URL of a search (?category=news,events or ?category[]=news): only
+ * taxonomies of the post type that have public pages, by term slug.
+ * @since Phenix Blocks 2.0.1
+ * @return array
+*/
+function pds_query_url_taxonomies($post_type) {
+    $clauses = array();
+    $types   = $post_type === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $post_type;
+
+    foreach (get_object_taxonomies($types) as $taxonomy) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+        if (!isset($_GET[$taxonomy]) || !is_taxonomy_viewable($taxonomy)) continue;
+
+        //===> Comma Separated Text or a List; Only Text Items <===//
+        $terms = map_deep(wp_unslash($_GET[$taxonomy]), 'sanitize_text_field'); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+        $terms = array_filter(is_array($terms) ? $terms : explode(',', $terms), 'is_string');
+        $terms = array_values(array_filter(array_map('trim', $terms), 'strlen'));
+        if (!$terms) continue;
+
+        $clauses[] = array(
+            'terms' => $terms,
+            'operator' => 'IN',
+            'field' => 'slug',
+            'taxonomy' => $taxonomy,
+            'include_children' => true,
+        );
+    }
+    return $clauses;
+}
+
 //==== Search Post Type ====//
 /**
  * The post type of a search without one in the block or the URL: the types of the page's own search ("any" unless a
@@ -227,8 +280,9 @@ function pds_posts_query_args($query) {
             $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
 
             //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $url_post_type = pds_query_url_post_type();
+            if ($url_post_type !== '') {
+                $query['post_type'] = $url_post_type;
             }
 
             //===> Set Default Type <===//
@@ -243,26 +297,7 @@ function pds_posts_query_args($query) {
             }
 
             //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
-                //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-                //===> Support Comma Separated & Array Params, each term sanitized <===//
-                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
-                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
-                $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
-
-                //===> Add the Taxonomy to the Query <===//
-                if (count($url_terms) > 0) {
-                    $query['tax_query'][] = array(
-                        'terms' => $url_terms,
-                        'operator' => 'IN',
-                        'field' => 'slug',
-                        'taxonomy' => $taxonomy,
-                        'include_children' => true,
-                    );
-                }
-            }
+            foreach (pds_query_url_taxonomies($query['post_type']) as $url_taxonomy) $query['tax_query'][] = $url_taxonomy;
         }
         //===> if its Disable Delete the Prop <===//
         else { unset($query['s']); }
@@ -492,8 +527,9 @@ function pds_query_render_legacy($block_attributes) {
             $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
 
             //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $url_post_type = pds_query_url_post_type();
+            if ($url_post_type !== '') {
+                $query['post_type'] = $url_post_type;
             }
 
             //===> Set Default Type <===//
@@ -508,26 +544,7 @@ function pds_query_render_legacy($block_attributes) {
             }
 
             //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
-                //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-                //===> Support Comma Separated & Array Params, each term sanitized <===//
-                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
-                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
-                $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
-
-                //===> Add the Taxonomy to the Query <===//
-                if (count($url_terms) > 0) {
-                    $query['tax_query'][] = array(
-                        'terms' => $url_terms,
-                        'operator' => 'IN',
-                        'field' => 'slug',
-                        'taxonomy' => $taxonomy,
-                        'include_children' => true,
-                    );
-                }
-            }
+            foreach (pds_query_url_taxonomies($query['post_type']) as $url_taxonomy) $query['tax_query'][] = $url_taxonomy;
         }
         //===> if its Disable Delete the Prop <===//
         else { unset($query['s']); }
@@ -553,7 +570,7 @@ function pds_query_render_legacy($block_attributes) {
 
     //==== Start Query =====//
     //===> A search of the block's own post type stays empty without results: the page's own search may have other types <===//
-    $own_search = isset($the_query, $query['s']) && $wp_query->is_search() && !isset($_GET['post_type']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $own_search = isset($the_query, $query['s']) && $wp_query->is_search() && pds_query_url_post_type() === '';
     if (isset($the_query) && $the_query->have_posts() || !$own_search && have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
