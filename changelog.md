@@ -5,7 +5,7 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.1] — Unreleased
+## [2.0.1] — 2026-12-28
 
 ### Changed
 - **Every name starts with `phenix_`** instead of `pds_`: functions, options, hooks, AJAX actions and globals; classes start with `Phenix_`, constants with `PHENIX_`, style and script handles and admin page addresses with `phenix-`. Your settings are copied to the new names on the first page load. The GitHub version still answers to the old names, so themes keep working without a change; the WordPress.org version has only the new ones. See [Old names](https://design.phenixthemes.com/migration/#old-names).

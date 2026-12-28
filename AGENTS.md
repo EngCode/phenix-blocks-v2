@@ -4,10 +4,10 @@
 > How the code works is in the internals pages in `wiki/` (published as the [GitHub wiki](https://github.com/EngCode/phenix-blocks-v2/wiki)). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-24
+- **Last updated:** 2026-12-28
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
-  - `main` is the v2 line (current version 2.0.0).
+  - `main` is the v2 line (current version 2.0.1).
   - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks). 1.9.3 is its last planned release; only a must-fix problem on running sites gets another one (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
