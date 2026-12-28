@@ -22,8 +22,8 @@
             <!-- Fields List: rendered by admin/field-builder.js -->
             <?php
                 $phenix_fb_post_types = array();
-                foreach (get_post_types(array('public' => true), 'objects') as $post_type) {
-                    if ($post_type->name !== 'attachment') $phenix_fb_post_types[] = array($post_type->name, $post_type->labels->name);
+                foreach (get_post_types(array('public' => true), 'objects') as $phenix_post_type) {
+                    if ($phenix_post_type->name !== 'attachment') $phenix_fb_post_types[] = array($phenix_post_type->name, $phenix_post_type->labels->name);
                 }
             ?>
             <div class="pds-fb" data-field-builder data-post-types="<?php echo esc_attr(wp_json_encode($phenix_fb_post_types)); ?>">
@@ -64,18 +64,18 @@
                     <label class="pds-dm-label"><?php echo esc_html__('Post Types', 'pds-blocks'); ?></label>
                     <select name="post_types" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Post Types', 'pds-blocks'); ?>" multiple>
                         <?php
-                            foreach (get_post_types(array('public' => true), 'objects') as $post_type) {
-                                if ($post_type->name === 'attachment') continue;
-                                echo '<option value="'.esc_attr($post_type->name).'">'.esc_html($post_type->labels->name).'</option>';
+                            foreach (get_post_types(array('public' => true), 'objects') as $phenix_post_type) {
+                                if ($phenix_post_type->name === 'attachment') continue;
+                                echo '<option value="'.esc_attr($phenix_post_type->name).'">'.esc_html($phenix_post_type->labels->name).'</option>';
                             }
                         ?>
                     </select>
                     <label class="pds-dm-label"><?php echo esc_html__('Taxonomies', 'pds-blocks'); ?></label>
                     <select name="taxonomies" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Taxonomies', 'pds-blocks'); ?>" multiple>
                         <?php
-                            foreach (get_taxonomies(array('public' => true), 'objects') as $taxonomy) {
-                                if ($taxonomy->name === 'post_format') continue;
-                                echo '<option value="'.esc_attr($taxonomy->name).'">'.esc_html($taxonomy->labels->name).'</option>';
+                            foreach (get_taxonomies(array('public' => true), 'objects') as $phenix_taxonomy) {
+                                if ($phenix_taxonomy->name === 'post_format') continue;
+                                echo '<option value="'.esc_attr($phenix_taxonomy->name).'">'.esc_html($phenix_taxonomy->labels->name).'</option>';
                             }
                         ?>
                     </select>

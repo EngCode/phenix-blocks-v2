@@ -609,6 +609,7 @@ if (!function_exists('phenix_data_manager_embed')) :
         wp_enqueue_script('phenix-data-manager-embed');
         wp_add_inline_script('phenix-data-manager-embed', "(function(){if(window.parent===window)return;var send=function(type){window.parent.postMessage({source:'phenix-data-manager',type:type},window.location.origin);},original=window.fetch;window.fetch=function(url,options){if(options&&options.method&&String(options.method).toUpperCase()!=='GET')send('saved');return original.apply(this,arguments);};document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!document.querySelector('.px-modal.active'))send('escape');},true);})();");
     }
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load assets; no action is taken
     if (is_admin() && isset($_GET['page'], $_GET['phenix-embed']) && sanitize_key(wp_unslash($_GET['page'])) === 'phenix-data-collection') {
         add_action('admin_enqueue_scripts', 'phenix_data_manager_embed', 20);
         add_filter('admin_body_class', function ($classes) { return $classes.' pds-embed'; });

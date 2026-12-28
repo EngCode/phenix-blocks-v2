@@ -50,9 +50,9 @@
                         <select name="post_types" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('None', 'pds-blocks'); ?>" multiple>
                             <?php
                                 //===> Public Post Types, Without Media <===//
-                                foreach (get_post_types(array('public' => true), 'objects') as $post_type) {
-                                    if ($post_type->name === 'attachment') continue;
-                                    echo '<option value="' . esc_attr($post_type->name) . '">' . esc_html($post_type->labels->name) . '</option>';
+                                foreach (get_post_types(array('public' => true), 'objects') as $phenix_post_type) {
+                                    if ($phenix_post_type->name === 'attachment') continue;
+                                    echo '<option value="' . esc_attr($phenix_post_type->name) . '">' . esc_html($phenix_post_type->labels->name) . '</option>';
                                 }
                             ?>
                         </select>

@@ -41,10 +41,10 @@
                         <select name="post_type" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Post Type', "pds-blocks");?>">
                             <option value="all"><?php echo esc_html__('All Post Types', "pds-blocks"); ?></option>
                             <?php
-                                $post_types = get_post_types(array('public'=> true), 'objects');
-                                foreach ($post_types as $post_type) {
-                                    if ($post_type->name !== "attachment") {
-                                        echo '<option value="' . esc_attr($post_type->name) . '">' . esc_html($post_type->labels->name) . '</option>';
+                                $phenix_post_types = get_post_types(array('public'=> true), 'objects');
+                                foreach ($phenix_post_types as $phenix_post_type) {
+                                    if ($phenix_post_type->name !== "attachment") {
+                                        echo '<option value="' . esc_attr($phenix_post_type->name) . '">' . esc_html($phenix_post_type->labels->name) . '</option>';
                                     }
                                 };
                             ?>
@@ -94,10 +94,10 @@
                     <div class="control-icon pxi-copy">
                         <select name="post_type" class="px-select form-control radius-sm fs-13" data-placeholder="<?php echo esc_html__('Post Type', "pds-blocks");?>">
                             <?php
-                                $post_types = get_post_types(array('public'=> true), 'objects');
-                                foreach ($post_types as $post_type) {
-                                    if ($post_type->name !== "attachment") {
-                                        echo '<option value="' . esc_attr($post_type->name) . '">' . esc_html($post_type->labels->name) . '</option>';
+                                $phenix_post_types = get_post_types(array('public'=> true), 'objects');
+                                foreach ($phenix_post_types as $phenix_post_type) {
+                                    if ($phenix_post_type->name !== "attachment") {
+                                        echo '<option value="' . esc_attr($phenix_post_type->name) . '">' . esc_html($phenix_post_type->labels->name) . '</option>';
                                     }
                                 };
                             ?>

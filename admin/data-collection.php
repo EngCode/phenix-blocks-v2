@@ -1,8 +1,8 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     //====> Shared Options <====//
-    $assets_url = plugin_dir_url(__FILE__);
-    $icons_url = str_replace('admin/', 'assets/img/blocks/core/', $assets_url);
+    $phenix_assets_url = plugin_dir_url(__FILE__);
+    $phenix_icons_url = str_replace('admin/', 'assets/img/blocks/core/', $phenix_assets_url);
 
     //===> Data Panel Head (PB-542): title, description, search, import, export and Add New <===//
     if (!function_exists('phenix_data_panel_head')) :

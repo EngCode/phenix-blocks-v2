@@ -50,9 +50,9 @@
                         <select name="taxonomies" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('Tags', 'pds-blocks'); ?>" multiple>
                             <?php
                                 //===> Public Taxonomies, Without Post Formats <===//
-                                foreach (get_taxonomies(array('public' => true), 'objects') as $taxonomy) {
-                                    if ($taxonomy->name === 'post_format') continue;
-                                    echo '<option value="' . esc_attr($taxonomy->name) . '">' . esc_html($taxonomy->labels->name) . '</option>';
+                                foreach (get_taxonomies(array('public' => true), 'objects') as $phenix_taxonomy) {
+                                    if ($phenix_taxonomy->name === 'post_format') continue;
+                                    echo '<option value="' . esc_attr($phenix_taxonomy->name) . '">' . esc_html($phenix_taxonomy->labels->name) . '</option>';
                                 }
                             ?>
                         </select>
@@ -68,8 +68,8 @@
                             <option value=""><?php echo esc_html__('Default', 'pds-blocks'); ?></option>
                             <?php
                                 //===> Editor Patterns and the Inserter's Registered Patterns (PB-315) <===//
-                                foreach (phenix_get_template_choices() as $value => $title) {
-                                    echo '<option value="' . esc_attr($value) . '">' . esc_html($title) . '</option>';
+                                foreach (phenix_get_template_choices() as $phenix_value => $phenix_title) {
+                                    echo '<option value="' . esc_attr($phenix_value) . '">' . esc_html($phenix_title) . '</option>';
                                 }
                             ?>
                         </select>
@@ -97,7 +97,7 @@
                         <select name="supports" class="px-select form-control small radius-sm fs-13" data-placeholder="<?php echo esc_attr__('None', 'pds-blocks'); ?>" multiple>
                             <?php
                                 //===> Post Type Features; the ones registered before PB-543 are on by default <===//
-                                $supports = array(
+                                $phenix_supports = array(
                                     'title'           => array(__('Title', 'pds-blocks'), true),
                                     'editor'          => array(__('Content', 'pds-blocks'), true),
                                     'thumbnail'       => array(__('Featured Image', 'pds-blocks'), true),
@@ -110,8 +110,8 @@
                                     'custom-fields'   => array(__('Custom Fields', 'pds-blocks'), false),
                                     'post-formats'    => array(__('Post Formats', 'pds-blocks'), false),
                                 );
-                                foreach ($supports as $value => $support) {
-                                    echo '<option value="' . esc_attr($value) . '"' . ($support[1] ? ' selected data-default' : '') . '>' . esc_html($support[0]) . '</option>';
+                                foreach ($phenix_supports as $phenix_value => $phenix_support) {
+                                    echo '<option value="' . esc_attr($phenix_value) . '"' . ($phenix_support[1] ? ' selected data-default' : '') . '>' . esc_html($phenix_support[0]) . '</option>';
                                 }
                             ?>
                         </select>

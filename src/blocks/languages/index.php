@@ -64,7 +64,9 @@ if (!function_exists('phenix_languages_list')) :
 
         //===> WPML <===//
         elseif ($plugin === 'WPML') {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a hook of WPML
             $current = apply_filters('wpml_current_language', null);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a hook of WPML
             foreach ((array) apply_filters('wpml_active_languages', null, array('skip_missing' => $skip_missing ? 1 : 0)) as $key => $item) {
                 $code = $item['language_code'] ?? $item['code'] ?? $key;
                 $languages[] = array(

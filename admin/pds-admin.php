@@ -359,11 +359,11 @@
 
             //===> Register Strings for Translation <===//
             if (function_exists('pll_register_string')) {
-                pll_register_string("pds-blocks", $phenix_post_type["label"]);
-                if (phenix_data_label_singular($phenix_post_type)) pll_register_string("pds-blocks", phenix_data_label_singular($phenix_post_type));
+                pll_register_string("phenix-blocks", $phenix_post_type["label"]);
+                if (phenix_data_label_singular($phenix_post_type)) pll_register_string("phenix-blocks", phenix_data_label_singular($phenix_post_type));
 
                 if (isset($phenix_post_type["rewrite"])) {
-                    pll_register_string("pds-blocks", $phenix_post_type["rewrite"]);
+                    pll_register_string("phenix-blocks", $phenix_post_type["rewrite"]);
                 }
             }
         }
@@ -385,8 +385,8 @@
             if(isset($phenix_taxonomy['enable']) && $phenix_taxonomy['enable'] == true) { phenix_tax_create($phenix_taxonomy); }
             //===> Register String for Translation <===//
             if (function_exists('pll_register_string')) {
-                pll_register_string("pds-blocks", $phenix_taxonomy["label"]);
-                if (phenix_data_label_singular($phenix_taxonomy)) pll_register_string("pds-blocks", phenix_data_label_singular($phenix_taxonomy));
+                pll_register_string("phenix-blocks", $phenix_taxonomy["label"]);
+                if (phenix_data_label_singular($phenix_taxonomy)) pll_register_string("phenix-blocks", phenix_data_label_singular($phenix_taxonomy));
             }
         }
     endif;

@@ -1,8 +1,8 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     //====> Shared Options <====//
-    $assets_url = plugin_dir_url(__FILE__);
-    $icons_url  = str_replace('admin/panels', 'assets/img/blocks/core/', $assets_url);
+    $phenix_assets_url = plugin_dir_url(__FILE__);
+    $phenix_icons_url  = str_replace('admin/panels', 'assets/img/blocks/core/', $phenix_assets_url);
 ?>
 <!-- Grid Layout -->
 <div class="row" id="menu_locations_form">
