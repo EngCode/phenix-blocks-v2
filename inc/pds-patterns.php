@@ -9,7 +9,7 @@
 defined('ABSPATH') || exit;
 
 //===> Pattern Markup: Translations, Home URL and Images <===//
-if (!function_exists('pds_blocks_pattern_markup')) :
+if (!function_exists('phenix_blocks_pattern_markup')) :
 	/**
 	 * Writes the translation of each pattern string into the saved markup: as a JSON value in block comments and as escaped text in the HTML. Links on the placeholder home become the site's home URL, and placeholder images the plugin's pattern images.
 	 * @since Phenix Blocks 2.0.0
@@ -17,11 +17,11 @@ if (!function_exists('pds_blocks_pattern_markup')) :
 	 * @param array  $strings English text => its translation
 	 * @return string
 	*/
-	function pds_blocks_pattern_markup($markup, $strings = array()) {
+	function phenix_blocks_pattern_markup($markup, $strings = array()) {
 		//===> URLs <===//
 		$markup = str_replace(
 			array('https://pds-pattern-home.invalid/', 'https://pds-pattern-images.invalid/'),
-			array(trailingslashit(esc_url(home_url('/'))), esc_url(PDS_BLOCKS_URL . 'assets/img/patterns/')),
+			array(trailingslashit(esc_url(home_url('/'))), esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/')),
 			$markup
 		);
 
@@ -50,24 +50,24 @@ if (!function_exists('pds_blocks_pattern_markup')) :
 endif;
 
 //===> Register the Patterns <===//
-if (!function_exists('pds_blocks_patterns')) :
+if (!function_exists('phenix_blocks_patterns')) :
 	/**
 	 * Registers the Phenix section and page patterns (patterns/list.php); each pattern's file is read only when its content is needed
 	 * @since Phenix Blocks 2.0.0
 	 * @return void
 	*/
-	function pds_blocks_patterns() {
-		$file = PDS_BLOCKS_PATH . 'patterns/list.php';
+	function phenix_blocks_patterns() {
+		$file = PHENIX_BLOCKS_PATH . 'patterns/list.php';
 		if (!file_exists($file)) return;
 		$registry = WP_Block_Patterns_Registry::get_instance();
 
 		foreach ((array) include $file as $slug => $pattern) {
 			$name = 'pds-blocks/' . $slug;
-			$path = PDS_BLOCKS_PATH . 'patterns/' . $slug . '.php';
+			$path = PHENIX_BLOCKS_PATH . 'patterns/' . $slug . '.php';
 			if ($registry->is_registered($name) || !file_exists($path)) continue;
 			register_block_pattern($name, array_merge($pattern, array('filePath' => $path, 'viewportWidth' => 1400)));
 		}
 	}
 
-	add_action('init', 'pds_blocks_patterns', 20);
+	add_action('init', 'phenix_blocks_patterns', 20);
 endif;

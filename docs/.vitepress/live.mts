@@ -81,7 +81,7 @@ export const liveExamples = (md: MarkdownRenderer): void => {
 const served = [/^css\/phenix(-utils)?(-rtl)?\.css$/, /^css\/animations\//, /^js\/phenix\.js$/, /^lib\//, /^webfonts\/(fontawesome-6-free\.css|font-awesome-6-free\/|somar-sans)/, /^img\/(patterns\/|px-logo\/|placeholder)/];
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png' };
 
-//===> The Colors a Site Gets when Its Theme Sets None: pds_theme_json_palette() <===//
+//===> The Colors a Site Gets when Its Theme Sets None: phenix_theme_json_palette() <===//
 const palette = (): string => {
     const colors = [...fs.readFileSync(path.resolve(docsRoot, '../inc/pds-theme-json.php'), 'utf8').matchAll(/'([\w-]+)'\s*=> array\('(#\w+)'/g)];
     if (!colors.length) throw new Error('docs: no colors found in inc/pds-theme-json.php');

@@ -5,7 +5,7 @@
  *
  * - Each tree is serialized with the blocks' own save() and checked by skills/phenix-blocks/scripts/check.mjs.
  * - Every Text and Accordion Trigger content and Button label is made translatable: the pattern file lists it with _x(), and
- *   pds_blocks_pattern_markup() (inc/pds-patterns.php) writes the translation into the block comment and the HTML.
+ *   phenix_blocks_pattern_markup() (inc/pds-patterns.php) writes the translation into the block comment and the HTML.
  * - Page patterns (scripts/patterns/patterns.json "pages") are lists of section pattern references.
  * - Links to https://pds-pattern-home.invalid/ become the site's home URL, and images on
  *   https://pds-pattern-images.invalid/ the plugin's assets/img/patterns/ URL.
@@ -49,7 +49,7 @@ for (const name of trees) {
     const info = meta.sections[slug];
     if (!info) { console.error(`patterns: ${slug} has no entry in patterns.json`); process.exit(1); }
     const markup = readFileSync(join(out, `${slug}.html`), 'utf8').trim();
-    if (markup.includes('PDS_PATTERN')) { console.error(`patterns: ${slug} contains the heredoc marker`); process.exit(1); }
+    if (markup.includes('PHENIX_PATTERN')) { console.error(`patterns: ${slug} contains the heredoc marker`); process.exit(1); }
     const list = [...strings(JSON.parse(readFileSync(join(root, 'trees', name), 'utf8')))];
 
     //===> Each string must appear as a whole JSON value in a block comment and as whole element text <===//
@@ -59,9 +59,9 @@ for (const name of trees) {
 
     const table = list.map(text => `\t${php(text)} => _x(${php(text)}, 'pattern text', 'pds-blocks'),`).join('\n');
     writeFileSync(join('patterns', `${slug}.php`), header(info.title, 'section') +
-        `$pds_strings = array(\n${table}\n);\n\n` +
-        `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation\n` +
-        `echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'\n${markup}\nPDS_PATTERN, $pds_strings);\n`);
+        `$phenix_strings = array(\n${table}\n);\n\n` +
+        `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation\n` +
+        `echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'\n${markup}\nPHENIX_PATTERN, $phenix_strings);\n`);
     written.push(slug);
 }
 
@@ -71,7 +71,7 @@ for (const [slug, page] of Object.entries(meta.pages)) {
     const markup = page.sections.map(section => `<!-- wp:pattern {"slug":"pds-blocks/${section}"} /-->`).join('\n\n');
     writeFileSync(join('patterns', `${slug}.php`), header(page.title, 'page') +
         `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static pattern references\n` +
-        `echo <<<'PDS_PATTERN'\n${markup}\nPDS_PATTERN;\n`);
+        `echo <<<'PHENIX_PATTERN'\n${markup}\nPHENIX_PATTERN;\n`);
     written.push(slug);
 }
 

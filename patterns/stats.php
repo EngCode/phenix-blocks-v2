@@ -8,7 +8,7 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'Projects delivered' => _x('Projects delivered', 'pattern text', 'pds-blocks'),
 	'Years of experience' => _x('Years of experience', 'pattern text', 'pds-blocks'),
 	'Clients who return' => _x('Clients who return', 'pattern text', 'pds-blocks'),
@@ -16,8 +16,8 @@ $pds_strings = array(
 	'Average reply time' => _x('Average reply time', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"Stats: four numbers"},"size":"container-xl","isSection":true,"typography":{"color":"color-white"},"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":70,"pdb-md":70,"background":{"type":"color","value":"bg-primary"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull color-white pdt-50 pdb-50 pdt-md-70 pdb-md-70 bg-primary"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"equals":"on","cols":"2","cols-lg":"4","gpy":30}} -->
 <div class="wp-block-phenix-row row on row-cols-2 row-cols-lg-4 gpy-30"><!-- wp:phenix/column {"typography":{"align":"tx-align-center"}} -->
@@ -61,4 +61,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

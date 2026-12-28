@@ -21,17 +21,17 @@ For theme and plugin developers who build on Phenix Blocks.
 
 | Page | Helper |
 |---|---|
-| [Post Types](./tools/post-types) | `pds_cpt_create()` |
-| [Taxonomies](./tools/taxonomies) | `pds_tax_create()` |
-| [Meta Boxes](./tools/meta-boxes) | `pds_metabox_create()`: custom fields for posts and terms |
-| [Block Patterns](./tools/patterns) | `pds_add_pattern()` and the pattern categories |
-| [Admin Pages](./tools/admin-pages) | `pds_add_admin_page()` |
-| [Switch Controls](./tools/toggle-controls) | `pds_toggle_controls()` |
-| [API End-Point](./tools/api-end-point-creator) | `pds_add_api()` and the plugin's `/options` endpoint |
-| [Custom Functions](./tools/custom-functions) | `pds_pagination()`, `pds_get_post_views()`, patterns and theme parts, Contact Form 7 dynamic selects |
-| [Countries API](./tools/countries-list-api) | the `pds_countries_list` option |
-| [Get Users Roles](./tools/get-users-roles-list) | the `pds_users_roles` option |
-| [Theme Scripts and Overrides](./tools/theme-scripts) | `window.Phenix` from a theme, `PDS_WP_KEY`, replacing functions, template parts |
+| [Post Types](./tools/post-types) | `phenix_cpt_create()` |
+| [Taxonomies](./tools/taxonomies) | `phenix_tax_create()` |
+| [Meta Boxes](./tools/meta-boxes) | `phenix_metabox_create()`: custom fields for posts and terms |
+| [Block Patterns](./tools/patterns) | `phenix_add_pattern()` and the pattern categories |
+| [Admin Pages](./tools/admin-pages) | `phenix_add_admin_page()` |
+| [Switch Controls](./tools/toggle-controls) | `phenix_toggle_controls()` |
+| [API End-Point](./tools/api-end-point-creator) | `phenix_add_api()` and the plugin's `/options` endpoint |
+| [Custom Functions](./tools/custom-functions) | `phenix_pagination()`, `phenix_get_post_views()`, patterns and theme parts, Contact Form 7 dynamic selects |
+| [Countries API](./tools/countries-list-api) | the `phenix_countries_list` option |
+| [Get Users Roles](./tools/get-users-roles-list) | the `phenix_users_roles` option |
+| [Theme Scripts and Overrides](./tools/theme-scripts) | `window.Phenix` from a theme, `PHENIX_WP_KEY`, replacing functions, template parts |
 
 ## How the plugin works
 

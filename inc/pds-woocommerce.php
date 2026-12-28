@@ -14,24 +14,24 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //=====> WooCommerce Check <=====//
-if (!function_exists('pds_woocommerce_support')) :
+if (!function_exists('phenix_woocommerce_support')) :
 	/**
 	 * Check if WooCommerce is active and enqueue extension
 	 * @since Phenix Blocks 2.0.0
 	 * @return void
 	*/
 
-    function pds_woocommerce_support() {
+    function phenix_woocommerce_support() {
         //====> Check if WooCommerce is Active <====//
         if (!class_exists('WooCommerce')) return;
 
         //====> define props <====//
-        $version = PDS_BLOCKS_VERSION;
+        $version = PHENIX_BLOCKS_VERSION;
         $assets_url = plugin_dir_url(__DIR__)."assets/";
 
         //====> Enqueue WooCommerce Extension JS <====//
         wp_enqueue_script(
-            'pds-woocommerce',
+            'phenix-woocommerce',
             $assets_url . 'js/woocommerce.js',
             array('phenix'), // depends on core phenix
             $version,
@@ -39,18 +39,18 @@ if (!function_exists('pds_woocommerce_support')) :
         );
     }
 
-    add_action('wp_enqueue_scripts', 'pds_woocommerce_support');
-    add_action('enqueue_block_assets', 'pds_woocommerce_support');
+    add_action('wp_enqueue_scripts', 'phenix_woocommerce_support');
+    add_action('enqueue_block_assets', 'phenix_woocommerce_support');
 endif;
 
 //=====> Add WooCommerce Body Class <=====//
-if (!function_exists('pds_woocommerce_body_class')) :
-    function pds_woocommerce_body_class($classes) {
+if (!function_exists('phenix_woocommerce_body_class')) :
+    function phenix_woocommerce_body_class($classes) {
         if (class_exists('WooCommerce')) {
             $classes[] = 'pds-woocommerce';
         }
         return $classes;
     }
 
-    add_filter('body_class', 'pds_woocommerce_body_class');
+    add_filter('body_class', 'phenix_woocommerce_body_class');
 endif;

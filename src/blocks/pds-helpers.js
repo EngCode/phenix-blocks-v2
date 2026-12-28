@@ -8,7 +8,7 @@
 //====> Create Window Object <====//
 window.PhenixBlocks = {
     //====> Bundled Placeholder Image (assets/img/placeholder-<ratio>.svg), for the previews of blocks without an image <====//
-    placeholder : (ratio) => `${window.PDS_WP_KEY?.assetsBasePath || ''}img/placeholder-${ratio}.svg`,
+    placeholder : (ratio) => `${window.PHENIX_WP_KEY?.assetsBasePath || ''}img/placeholder-${ratio}.svg`,
 
     //====> Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json <====//
     OptionsRenderer : (options) => {
@@ -17,7 +17,7 @@ window.PhenixBlocks = {
 
         //===> Define Options <===//
         const {attributes, blockProps, isSave, hasColors, isColumn, isGrid} = options;
-        const map = window.pdsOptionsMap;
+        const map = window.phenixOptionsMap;
         const flags = {isColumn, isGrid, isSave, hasColors};
 
         //===> Rendering Helpers <===//
@@ -241,7 +241,7 @@ window.PhenixBlocks = {
         return {blockProps, container};
     },
 
-    //===> Custom Spacing: CSS for padding, margin and position values off the scale (same rules as PDS_Spacing_Collector) <===//
+    //===> Custom Spacing: CSS for padding, margin and position values off the scale (same rules as Phenix_Spacing_Collector) <===//
     customSpacing : (classNames) => {
         //===> Find the Canvas Document <===//
         const canvas = document.querySelector('iframe[name="editor-canvas"]'),
@@ -249,7 +249,7 @@ window.PhenixBlocks = {
         if (!doc?.head || !classNames) return;
 
         //===> Rules Printed in this Document <===//
-        const rules = doc.pdsCustomSpacing || (doc.pdsCustomSpacing = {}),
+        const rules = doc.phenixCustomSpacing || (doc.phenixCustomSpacing = {}),
               screens = {sm: 500, md: 768, lg: 1200, xl: 1400},
               sides = {top: 'top', bottom: 'bottom', start: 'inline-start', end: 'inline-end'},
               dirs = {t: 'top', b: 'bottom', s: 'start', e: 'end'},
@@ -289,10 +289,10 @@ window.PhenixBlocks = {
         if (!added) return;
 
         //===> Print the Rules (base first, then screens small to large) <===//
-        let style = doc.getElementById('pds-custom-spacing-editor');
+        let style = doc.getElementById('phenix-custom-spacing-editor');
         if (!style) {
             style = doc.createElement('style');
-            style.id = 'pds-custom-spacing-editor';
+            style.id = 'phenix-custom-spacing-editor';
             doc.head.appendChild(style);
         }
 
@@ -604,5 +604,5 @@ if (window.wp?.hooks && window.wp?.compose && window.wp?.blockEditor && window.w
             el(BlockEdit, props),
             el(wp.blockEditor.InspectorAdvancedControls, null, el(HtmlAttributesPanel, props))
         );
-    }, 'withPdsHtmlAttributes'));
+    }, 'withPhenixHtmlAttributes'));
 }

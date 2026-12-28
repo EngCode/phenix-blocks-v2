@@ -13,13 +13,16 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_navigation_render($block_attributes, $content) {
+function phenix_navigation_render($block_attributes, $content) {
     //===> Start Collecting Data <===//
     $markup = ''; ob_start();
 
     //===> Define Options Data <===//
     $menuClasses = " reset-list"; $hover_mode = ""; $nav_style = ""; $menu_id = ""; $menu_attrs = ""; $count_badge = "";
     $effect_type = ""; $classNames = "px-navigation"; $mobile_mode = ""; $arrow_icon = ""; $text_align = "";
+
+    //===> A color class (color-primary, bg-primary) becomes a variable in the style attribute: only the characters of a class <===//
+    $clean_slug = function ($value) { return preg_replace('/[^A-Za-z0-9 _-]/', '', is_scalar($value) ? (string) $value : ''); };
 
     // if (isset($block_attributes["className"])) $classNames .= " ".$block_attributes["className"];
 
@@ -30,7 +33,7 @@ function pds_navigation_render($block_attributes, $content) {
         if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
     
         //===> if its a Normal Values that should be string <===//
-        elseif (pds_is_normal_value($option_value)) {
+        elseif (phenix_is_normal_value($option_value)) {
             //===> Menu ID <===//
             if ($option_name === "menu_id") { $menu_id = 'data-id="'.esc_attr($option_value).'"'; }
             //===> Wrapper Classes <===//
@@ -57,38 +60,38 @@ function pds_navigation_render($block_attributes, $content) {
         }
 
         //===> for Boolean Options <===//
-        elseif (pds_is_boolean_val($option_value) && $block_attributes[$option_name]) {
+        elseif (phenix_is_boolean_val($option_value) && $block_attributes[$option_name]) {
             //===> Dropdown Hover <===//
             if ($option_name === "hover") { $hover_mode = 'data-hover="'.esc_attr($option_value).'"'; }
             elseif ($option_name === "responsive") { $classNames = $classNames . (($block_attributes['collapse'] ?? 'md') === 'lg' ? " hidden-lg-down" : " hidden-md-down"); }
         }
 
         //===> if its object[group] Option like [style, typography, responsive] <===//
-        elseif (pds_is_object_val($option_value)) {
+        elseif (phenix_is_object_val($option_value)) {
             //===> loop on the Object Options <===//
             foreach ($option_value as $sub_option => $sub_value) {
                 //===> Check if the attribute is Set <===//
                 if (!isset($block_attributes[$option_name][$sub_option])) { continue; }
 
                 //===> Normal strings and Arrays <===//
-                elseif (pds_is_normal_value($sub_value)) {
+                elseif (phenix_is_normal_value($sub_value)) {
                     //===> Typography <===//
                     if ($option_name === "typography") {
                         //===> Font Size <===//
                         if($sub_option === "size") {
-                            $nav_style .= "--font-size:".pds_px_to_rem(str_replace("fs-", "", $sub_value)).";"; 
+                            $nav_style .= "--font-size:".phenix_px_to_rem(str_replace("fs-", "", $sub_value)).";"; 
                         } 
                         //===>  <===//
                         elseif($sub_option === "height") {
-                            $nav_style .= "--height:".pds_px_to_rem($sub_value).";";
+                            $nav_style .= "--height:".phenix_px_to_rem($sub_value).";";
                         } 
                         //===> <===//
                         elseif($sub_option === "color") {
-                            $nav_style .= "--color:".str_replace('color-', 'var(--wp--preset--color--',$sub_value).");"; 
+                            $nav_style .= "--color:".str_replace('color-', 'var(--wp--preset--color--', $clean_slug($sub_value)).");"; 
                         } 
                         //===> <===//
                         elseif($sub_option === "color_hvr") {
-                            $nav_style .= "--color-hvr:".str_replace('color-', 'var(--wp--preset--color--',$sub_value).");";
+                            $nav_style .= "--color-hvr:".str_replace('color-', 'var(--wp--preset--color--', $clean_slug($sub_value)).");";
                         }
                         //====> Other Classes <===//
                         else {
@@ -103,26 +106,26 @@ function pds_navigation_render($block_attributes, $content) {
                         if($sub_option === "padding") {
                             //===> With Icons Mode <===//
                             if ($block_attributes['items_icon_op'] === true) {
-                                $nav_style .= "--space-in: 0px; padding-right:". pds_px_to_rem($sub_value)."; padding-left:". pds_px_to_rem($sub_value).";";
+                                $nav_style .= "--space-in: 0px; padding-right:". phenix_px_to_rem($sub_value)."; padding-left:". phenix_px_to_rem($sub_value).";";
                             } 
                             //===> Normal Mode <===//
                             else {
-                                $nav_style .= "--space-in:".pds_px_to_rem($sub_value).';';
+                                $nav_style .= "--space-in:".phenix_px_to_rem($sub_value).';';
                             }
                         }
                     }
                 }
 
                 //===> for Object Options <===//
-                elseif (pds_is_object_val($sub_value) && $option_name === "style") {
+                elseif (phenix_is_object_val($sub_value) && $option_name === "style") {
                     //====> Normal Background <====//
                     if ($sub_option === "background") {
                         $background_color = $sub_value['value'];
-                        $nav_style .= "--background:".str_replace('bg-', 'var(--wp--preset--color--',$sub_value['value']).");";
+                        $nav_style .= "--background:".str_replace('bg-', 'var(--wp--preset--color--', $clean_slug($sub_value['value'] ?? '')).");";
                     }
                     //====> Hover Background <====//
                     elseif ($sub_option === "background_hvr") {
-                        $nav_style .= "--background-hvr:".str_replace('bg-', 'var(--wp--preset--color--',$sub_value['value']).");";
+                        $nav_style .= "--background-hvr:".str_replace('bg-', 'var(--wp--preset--color--', $clean_slug($sub_value['value'] ?? '')).");";
                     }
                 };
             }
@@ -130,7 +133,7 @@ function pds_navigation_render($block_attributes, $content) {
     }
 
     //===> Dropdown Styling (PB-190): CSS variables the submenus read <===//
-    $nav_style .= pds_navigation_dropdown_style($block_attributes['dropdown'] ?? array());
+    $nav_style .= phenix_navigation_dropdown_style($block_attributes['dropdown'] ?? array());
 
     //===> Toggle Button (PB-190): shown where the responsive menu is collapsed; opens the menu by its ID <===//
     $toggle_button = '';
@@ -159,7 +162,7 @@ function pds_navigation_render($block_attributes, $content) {
             //===> Create Menu <===//
             echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">';
                 //===> Get Categories List <===//
-                $categories = get_terms(array(
+                $categories = !phenix_query_taxonomy_allowed($block_attributes['menu_id']) ? array() : get_terms(array(
                     "parent" => 0,
                     'hide_empty' => false,
                     'taxonomy'   => $block_attributes['menu_id'],
@@ -210,7 +213,8 @@ function pds_navigation_render($block_attributes, $content) {
 
             $menu_query = new WP_Query(array(
                 'paged' => $paged,
-                'post_type' => $block_attributes['menu_id'],
+                'post_type' => $block_attributes['menu_id'] === '' || phenix_query_type_allowed($block_attributes['menu_id']) ? $block_attributes['menu_id'] : 'phenix-none',
+                'post_status' => phenix_query_statuses(),
                 'per_page'  => $block_attributes['items_count'],
             ));
             
@@ -222,7 +226,7 @@ function pds_navigation_render($block_attributes, $content) {
                     foreach ($menu_query->posts as $post) {
                         //===> Add Badge <===//
                         if ($block_attributes["count_badge"]) {
-                            $count_badge = '<span class="posts-count float-end">'.absint(pds_get_post_views($post->ID)).'</span>';
+                            $count_badge = '<span class="posts-count float-end">'.absint(phenix_get_post_views($post->ID)).'</span>';
                         };
                         //===> Create Item <===//
                         echo '<li><a href="'.esc_url(get_permalink($post->ID)).'">'.esc_html(get_the_title($post->ID)).wp_kses_post($count_badge).'</a></li>';
@@ -257,14 +261,14 @@ function pds_navigation_render($block_attributes, $content) {
 }
 
 //==== Dropdown Styling ====//
-if (!function_exists('pds_navigation_dropdown_style')) :
+if (!function_exists('phenix_navigation_dropdown_style')) :
     /**
      * Dropdown options of the Navigation block (PB-190) as CSS variables for its submenus: colors are theme palette
      * names (color-* / bg-*), sizes are numbers in px, shadow is none / small / medium / large
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_navigation_dropdown_style($dropdown) {
+    function phenix_navigation_dropdown_style($dropdown) {
         if (!is_array($dropdown) || !$dropdown) return '';
         $style = '';
         $palette = function ($value) {
@@ -272,7 +276,7 @@ if (!function_exists('pds_navigation_dropdown_style')) :
             return is_string($value) && preg_match('/^(?:color|bg)-([a-z0-9-]+)$/', $value, $found) ? 'var(--wp--preset--color--'.$found[1].')' : '';
         };
         $size = function ($value) {
-            return is_numeric($value) && (float) $value >= 0 ? pds_px_to_rem((float) $value) : '';
+            return is_numeric($value) && (float) $value >= 0 ? phenix_px_to_rem((float) $value) : '';
         };
         $map = array(
             'background' => array('--dropdown-background', $palette), 'background_hvr' => array('--dropdown-background-hvr', $palette),

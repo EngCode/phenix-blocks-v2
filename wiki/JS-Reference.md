@@ -82,7 +82,7 @@ Editor helpers from `src/blocks/pds-helpers.js`, loaded before every block edito
 |---|---|
 | `placeholder` | Bundled Placeholder Image (assets/img/placeholder-&lt;ratio&gt;.svg), for the previews of blocks without an image |
 | `OptionsRenderer` | Options Renderer: block attributes to classes, data-* attributes and styles, by the rules of src/blocks/options-map.json |
-| `customSpacing` | Custom Spacing: CSS for padding, margin and position values off the scale (same rules as PDS_Spacing_Collector) |
+| `customSpacing` | Custom Spacing: CSS for padding, margin and position values off the scale (same rules as Phenix_Spacing_Collector) |
 | `valueHandler` | Normal Values Handler |
 | `setObject` | Responsive Values Handler |
 | `set_value` | Regular Values |
@@ -101,7 +101,7 @@ Option lists from `src/blocks/pds-data-list.js`, used by the editor controls.
 
 `button`, `lightbox`, `container_tags`, `nav_tags`, `html_tags`, `container_sizes`, `media_options`, `queries`, `textElements`, `palette`, `paletteText`, `animations`, `effects`, `component_sizes`, `sizes_range`, `styles`, `typography`
 
-## `window.PdsAdmin` (5)
+## `window.PhenixAdmin` (5)
 
 Admin page helpers from `admin/scripts.js` (plugin admin pages only).
 

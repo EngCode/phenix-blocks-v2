@@ -8,7 +8,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Posts Type [Creation] <====//
-if (!function_exists('pds_metabox_create')) :
+if (!function_exists('phenix_metabox_create')) :
     /**
      * Register new Custom Post Types
      * @since Phenix Blocks 1.0
@@ -16,13 +16,13 @@ if (!function_exists('pds_metabox_create')) :
     */
 
     //===> Field Options <===//
-    if (!function_exists('pds_metabox_field_options')) :
+    if (!function_exists('phenix_metabox_field_options')) :
         /**
          * Options of a select, multi-select, radio or checkbox field: an array value => label, or post_type:type1,type2 for published posts
          * @since Phenix Blocks 2.0.0
          * @return array
         */
-        function pds_metabox_field_options($metabox) {
+        function phenix_metabox_field_options($metabox) {
             $options = array();
             if (!isset($metabox["options"])) return $options;
 
@@ -61,25 +61,25 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Fields Saved as "Nothing" When Left Empty <===//
-    if (!function_exists('pds_metabox_clears_when_empty')) :
+    if (!function_exists('phenix_metabox_clears_when_empty')) :
         /**
          * Field types that send nothing when empty (unchecked, nothing chosen), so their meta is deleted on save
          * @since Phenix Blocks 2.0.0
          * @return bool
         */
-        function pds_metabox_clears_when_empty($type) {
+        function phenix_metabox_clears_when_empty($type) {
             return in_array($type, array("option-switch", "option-checkbox", "option-radio", "multi-select"), true);
         }
     endif;
 
     //===> One Field: label, control and help text (PB-545: also inside repeater rows, with the row's input name) <===//
-    if (!function_exists('pds_metabox_field_html')) :
+    if (!function_exists('phenix_metabox_field_html')) :
         /**
          * Markup of one custom field with every value escaped; $name is the input name, $value its value
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return string
         */
-        function pds_metabox_field_html($field, $name, $value, $has_value = true, $depth = 0) {
+        function phenix_metabox_field_html($field, $name, $value, $has_value = true, $depth = 0) {
             //===> Field Data <===//
             $field = (array) $field;
             $type  = $field["type"] ?? "text";
@@ -113,7 +113,7 @@ if (!function_exists('pds_metabox_create')) :
 
             //===> Repeater: rows of sub-fields, nested repeaters included <===//
             else if ($type === "repeater") {
-                $field_html = $label_html.pds_metabox_repeater_html($field, $name, $value, $depth);
+                $field_html = $label_html.phenix_metabox_repeater_html($field, $name, $value, $depth);
             }
 
             //===> Select and Multi-Select: name[] and multiple, the saved value is an array <===//
@@ -121,7 +121,7 @@ if (!function_exists('pds_metabox_create')) :
                 $is_multiple = $type === "multi-select";
                 $selected_values = $is_multiple ? array_map('strval', (array) ($value ?: array())) : array();
                 $field_html = $label_html.'<select name="'.esc_attr($name).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_class.'"'.$required.'>';
-                foreach (pds_metabox_field_options($field) as $option_value => $option_label) {
+                foreach (phenix_metabox_field_options($field) as $option_value => $option_label) {
                     if ($is_multiple && $option_value === '') continue;
                     $is_selected = $is_multiple ? in_array((string) $option_value, $selected_values, true) : $scalar === (string) $option_value;
                     $field_html .= '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
@@ -131,7 +131,7 @@ if (!function_exists('pds_metabox_create')) :
 
             //===> Radio Buttons: one input per option (Yes / No when the field has no options) <===//
             else if ($type === "option-radio") {
-                $options = pds_metabox_field_options($field);
+                $options = phenix_metabox_field_options($field);
                 if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
                 $field_html = $label_html.'<div class="pds-choices mb-20">';
                 foreach ($options as $option_value => $option_label) {
@@ -144,7 +144,7 @@ if (!function_exists('pds_metabox_create')) :
 
             //===> Checkboxes: one per option (saved as an array), or a single yes/no checkbox without options <===//
             else if ($type === "option-checkbox") {
-                $options = pds_metabox_field_options($field);
+                $options = phenix_metabox_field_options($field);
                 if (empty($options)) {
                     $checked = ($value === 'yes' || $value === true) ? 'checked' : '';
                     $field_html = '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($name).'" value="yes" '.$checked.' /> <span>'.esc_html($label).'</span></label>';
@@ -179,13 +179,13 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Repeater: saved rows, a <template> row for new ones and nested repeaters (PB-545) <===//
-    if (!function_exists('pds_metabox_repeater_html')) :
+    if (!function_exists('phenix_metabox_repeater_html')) :
         /**
          * Rows of a repeater field; a new row is the template with its __rowN__ token replaced by a number (admin/fields.js)
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return string
         */
-        function pds_metabox_repeater_html($field, $name, $rows, $depth = 0) {
+        function phenix_metabox_repeater_html($field, $name, $rows, $depth = 0) {
             //===> Rows and Sub-Fields <===//
             $sub_fields = array_map(function ($sub) { return (array) $sub; }, (array) ($field["sub_fields"] ?? array()));
             //===> Rows stored as a serialized string: arrays only, objects are never rebuilt <===//
@@ -199,7 +199,7 @@ if (!function_exists('pds_metabox_create')) :
                 foreach ($sub_fields as $sub) {
                     if (empty($sub["name"])) continue;
                     $has  = array_key_exists($sub["name"], $row);
-                    $html .= pds_metabox_field_html($sub, $name.'['.$index.']['.$sub["name"].']', $has ? $row[$sub["name"]] : '', $has, $depth + 1);
+                    $html .= phenix_metabox_field_html($sub, $name.'['.$index.']['.$sub["name"].']', $has ? $row[$sub["name"]] : '', $has, $depth + 1);
                 }
                 $html .= '</div><button type="button" class="pds-repeater-remove" title="'.esc_attr__("Remove row", "pds-blocks").'" aria-label="'.esc_attr__("Remove row", "pds-blocks").'"><span aria-hidden="true">&times;</span></button></div>';
                 return $html;
@@ -207,7 +207,7 @@ if (!function_exists('pds_metabox_create')) :
 
             //===> Output: a marker so an empty repeater is saved as empty, the rows, the template and the add button <===//
             $html  = '<div class="pds-repeater" data-token="'.esc_attr($token).'" data-next="'.count($rows).'">';
-            if ($depth === 0) $html .= '<input type="hidden" name="'.esc_attr($name).'_pds_rows" value="1" />';
+            if ($depth === 0) $html .= '<input type="hidden" name="'.esc_attr($name).'_phenix_rows" value="1" />';
             $html .= '<div class="pds-repeater-rows">';
             foreach ($rows as $index => $row) $html .= $row_html($index, $row);
             $html .= '</div>';
@@ -219,13 +219,13 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Create Fields <===//
-    if (!function_exists('pds_metabox_fields_create')) :
+    if (!function_exists('phenix_metabox_fields_create')) :
         /**
          * Custom-field markup of one meta box group for a post or a term, with every value escaped
          * @since Phenix Blocks 1.0
          * @return string
         */
-        function pds_metabox_fields_create($metabox_group, $term) {
+        function phenix_metabox_fields_create($metabox_group, $term) {
             $output = '';
             foreach ($metabox_group["fields"] as $field) {
                 $field = (array) $field;
@@ -240,7 +240,7 @@ if (!function_exists('pds_metabox_create')) :
                     $value     = $has_value ? get_post_meta(get_the_ID(), $field["name"], true) : '';
                 }
 
-                $output .= pds_metabox_field_html($field, $field["name"], $value, $has_value);
+                $output .= phenix_metabox_field_html($field, $field["name"], $value, $has_value);
             }
 
             //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
@@ -249,14 +249,16 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Clean a Field Value Before Saving (post and term meta) <===//
-    if (!function_exists('pds_metabox_clean_value')) :
+    if (!function_exists('phenix_metabox_clean_value')) :
         /**
-         * Sanitise a posted custom-field value by its field type
+         * Sanitise a custom-field value (unslashed) by its field type; a list of choices comes back as a plain list of text
          * @since Phenix Blocks 2.0.0
          * @return mixed
         */
-        function pds_metabox_clean_value($type, $raw_value) {
-            if (is_array($raw_value)) return array_map('sanitize_text_field', $raw_value);
+        function phenix_metabox_clean_value($type, $raw_value) {
+            //===> Multiple Choices: a new list, without the posted keys and anything that is not a single value <===//
+            if (is_array($raw_value)) return array_values(array_map('sanitize_text_field', array_filter($raw_value, 'is_scalar')));
+            if (!is_scalar($raw_value)) return '';
             switch ($type) {
                 case "textarea":
                 case "editor":   return sanitize_textarea_field($raw_value);
@@ -272,13 +274,13 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Clean Repeater Rows: each row keeps its sub-fields (nested repeaters included), empty rows are dropped <===//
-    if (!function_exists('pds_metabox_clean_rows')) :
+    if (!function_exists('phenix_metabox_clean_rows')) :
         /**
          * Sanitise posted repeater rows by their sub-field types
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return array
         */
-        function pds_metabox_clean_rows($sub_fields, $rows, $depth = 0) {
+        function phenix_metabox_clean_rows($sub_fields, $rows, $depth = 0) {
             if (!is_array($rows) || $depth > 5) return array();
             $clean = array();
             foreach ($rows as $row) {
@@ -290,8 +292,8 @@ if (!function_exists('pds_metabox_create')) :
                     $key  = $sub["name"] ?? '';
                     $type = $sub["type"] ?? 'text';
                     if ($key === '') continue;
-                    if ($type === 'repeater') $value = pds_metabox_clean_rows($sub["sub_fields"] ?? array(), $row[$key] ?? array(), $depth + 1);
-                    else $value = isset($row[$key]) ? pds_metabox_clean_value($type, $row[$key]) : '';
+                    if ($type === 'repeater') $value = phenix_metabox_clean_rows($sub["sub_fields"] ?? array(), $row[$key] ?? array(), $depth + 1);
+                    else $value = isset($row[$key]) ? phenix_metabox_clean_value($type, $row[$key]) : '';
                     if ($value !== '' && $value !== array() && $value !== null) $filled = true;
                     $item[$key] = $value;
                 }
@@ -302,14 +304,14 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Save One Field From the Posted Form: update, delete or leave it (posts and terms) <===//
-    if (!function_exists('pds_metabox_save_field')) :
+    if (!function_exists('phenix_metabox_save_field')) :
         /**
          * Save a posted custom field as post or term meta ($meta_type is post or term)
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return void
         */
-        function pds_metabox_save_field($meta_type, $object_id, $field) {
-            // phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- the callers verify the group nonce and capability; values go through pds_metabox_clean_value()/pds_metabox_clean_rows(), and stay slashed because update_metadata() unslashes them
+        function phenix_metabox_save_field($meta_type, $object_id, $field) {
+            // phpcs:disable WordPress.Security.NonceVerification.Missing -- the callers verify the group nonce and the capability
             $field = (array) $field;
             $name  = $field["name"] ?? '';
             $type  = $field["type"] ?? 'text';
@@ -317,17 +319,19 @@ if (!function_exists('pds_metabox_create')) :
 
             //===> Repeater: the rows, or nothing when the form had the repeater and no rows <===//
             if ($type === "repeater") {
-                if (!isset($_POST[$name]) && !isset($_POST[$name.'_pds_rows'])) return;
-                $rows = pds_metabox_clean_rows($field["sub_fields"] ?? array(), $_POST[$name] ?? array());
-                if ($rows) update_metadata($meta_type, $object_id, $name, $rows);
+                if (!isset($_POST[$name]) && !isset($_POST[$name.'_phenix_rows'])) return;
+                $rows = phenix_metabox_clean_rows($field["sub_fields"] ?? array(), isset($_POST[$name]) ? wp_unslash($_POST[$name]) : array()); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- phenix_metabox_clean_rows() cleans each value by its field type
+                //===> Slashed again: update_metadata() unslashes what it saves <===//
+                if ($rows) update_metadata($meta_type, $object_id, $name, wp_slash($rows));
                 else delete_metadata($meta_type, $object_id, $name);
                 return;
             }
 
             //===> Other Fields <===//
             if (isset($_POST[$name])) {
-                update_metadata($meta_type, $object_id, $name, pds_metabox_clean_value($type, $_POST[$name]));
-            } else if (pds_metabox_clears_when_empty($type)) {
+                $value = phenix_metabox_clean_value($type, wp_unslash($_POST[$name])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- phenix_metabox_clean_value() cleans it by the field type
+                update_metadata($meta_type, $object_id, $name, wp_slash($value));
+            } else if (phenix_metabox_clears_when_empty($type)) {
                 //===> Unchecked switch or checkbox, no radio or multi-select choice: a field with a default keeps an empty value <===//
                 if (isset($field["default"]) && $field["default"] !== '') update_metadata($meta_type, $object_id, $name, '');
                 else delete_metadata($meta_type, $object_id, $name);
@@ -337,13 +341,13 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> REST Schema of One Field (PB-546): strings, arrays of strings for multiple choices, repeaters as arrays of objects <===//
-    if (!function_exists('pds_metabox_rest_schema')) :
+    if (!function_exists('phenix_metabox_rest_schema')) :
         /**
          * The REST schema of a custom field, by its type; repeater rows follow their sub-fields
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return array
         */
-        function pds_metabox_rest_schema($field, $depth = 0) {
+        function phenix_metabox_rest_schema($field, $depth = 0) {
             $field = (array) $field;
             $type  = $field["type"] ?? 'text';
 
@@ -352,7 +356,7 @@ if (!function_exists('pds_metabox_create')) :
                 $properties = array();
                 if ($depth < 5) foreach ((array) ($field["sub_fields"] ?? array()) as $sub) {
                     $sub = (array) $sub;
-                    if (!empty($sub["name"])) $properties[$sub["name"]] = pds_metabox_rest_schema($sub, $depth + 1);
+                    if (!empty($sub["name"])) $properties[$sub["name"]] = phenix_metabox_rest_schema($sub, $depth + 1);
                 }
                 return array('type' => 'array', 'items' => array('type' => 'object', 'properties' => $properties, 'additionalProperties' => false));
             }
@@ -368,29 +372,28 @@ if (!function_exists('pds_metabox_create')) :
     endif;
 
     //===> Clean a Value Written Through the REST API (and any update of the meta), by the field's type <===//
-    if (!function_exists('pds_metabox_rest_clean')) :
+    if (!function_exists('phenix_metabox_rest_clean')) :
         /**
-         * Sanitise a custom field value: repeater rows by their sub-fields, other values by pds_metabox_clean_value()
+         * Sanitise a custom field value: repeater rows by their sub-fields, other values by phenix_metabox_clean_value()
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return mixed
         */
-        function pds_metabox_rest_clean($field, $value) {
+        function phenix_metabox_rest_clean($field, $value) {
             $field = (array) $field;
             $type  = $field["type"] ?? 'text';
-            if ($type === 'repeater') return pds_metabox_clean_rows($field["sub_fields"] ?? array(), is_array($value) ? $value : array());
-            if (is_array($value)) return array_values(array_map('sanitize_text_field', array_filter($value, 'is_scalar')));
-            return pds_metabox_clean_value($type, is_scalar($value) ? (string) $value : '');
+            if ($type === 'repeater') return phenix_metabox_clean_rows($field["sub_fields"] ?? array(), is_array($value) ? $value : array());
+            return phenix_metabox_clean_value($type, is_scalar($value) ? (string) $value : $value);
         }
     endif;
 
     //===> Register a Group's Fields in the REST API (PB-546): post and term meta, editable by who can edit the post or term <===//
-    if (!function_exists('pds_metabox_rest_register')) :
+    if (!function_exists('phenix_metabox_rest_register')) :
         /**
          * register_post_meta() / register_term_meta() for each field of a group; keys starting with _ stay private
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return void
         */
-        function pds_metabox_rest_register($metabox_group) {
+        function phenix_metabox_rest_register($metabox_group) {
             $metabox_group = (array) $metabox_group;
             $datatype      = (array) ($metabox_group["datatype"] ?? array("post_types"));
 
@@ -400,13 +403,13 @@ if (!function_exists('pds_metabox_create')) :
                 if (!is_string($name) || $name === '' || $name[0] === '_') continue;
 
                 //===> Shared Arguments <===//
-                $schema = pds_metabox_rest_schema($field);
+                $schema = phenix_metabox_rest_schema($field);
                 $args   = array(
                     'type'              => $schema['type'],
                     'single'            => true,
                     'description'       => sanitize_text_field($field["label"] ?? $name),
                     'show_in_rest'      => array('schema' => $schema),
-                    'sanitize_callback' => function ($value) use ($field) { return pds_metabox_rest_clean($field, $value); },
+                    'sanitize_callback' => function ($value) use ($field) { return phenix_metabox_rest_clean($field, $value); },
                 );
 
                 //===> Post Types: meta shows in REST only where the post type supports custom-fields <===//
@@ -431,7 +434,7 @@ if (!function_exists('pds_metabox_create')) :
      * @since Phenix Blocks 1.0
      * @return void
     */
-    function pds_metabox_create ($metaboxes) {
+    function phenix_metabox_create ($metaboxes) {
         //===> for Each Metabox as Group <===//
         foreach($metaboxes as $metabox_group) {
             //===> Check for Data: switched-off groups and groups without fields are skipped <===//
@@ -443,7 +446,7 @@ if (!function_exists('pds_metabox_create')) :
             $metabox_group["taxonomies"] = (array) ($metabox_group["taxonomies"] ?? array());
 
             //===> Fields in the REST API, after the post types and taxonomies are registered (PB-546) <===//
-            add_action('init', function () use ($metabox_group) { pds_metabox_rest_register($metabox_group); }, 99);
+            add_action('init', function () use ($metabox_group) { phenix_metabox_rest_register($metabox_group); }, 99);
 
             //===> Register Post Types Metaboxes <===//
             if (in_array("post_types", $metabox_group["datatype"])) {
@@ -458,7 +461,7 @@ if (!function_exists('pds_metabox_create')) :
                             //===> Create Nonce Field <===//
                             wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                             //===> Create Fields <===//
-                            echo pds_metabox_fields_create($metabox_group, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
+                            echo phenix_metabox_fields_create($metabox_group, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
                         }, $post_type, $position, 'high', 0);
                     }
                 });
@@ -472,7 +475,7 @@ if (!function_exists('pds_metabox_create')) :
                     if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $post_id;
 
                     //===> Save Fields <===//
-                    foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('post', $post_id, $field);
+                    foreach ($metabox_group["fields"] as $field) phenix_metabox_save_field('post', $post_id, $field);
                 });
             } 
 
@@ -485,7 +488,7 @@ if (!function_exists('pds_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<tr class="form-field term-group-wrap"><th scope="row"><label for="custom_field">' . esc_html($metabox_group["label"]) . '</label></th>';
-                        echo '<td>'. pds_metabox_fields_create($metabox_group, $term) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
+                        echo '<td>'. phenix_metabox_fields_create($metabox_group, $term) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
                     });
         
                     //====> Display Metaboxes in Creating Mode<=====//
@@ -494,7 +497,7 @@ if (!function_exists('pds_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<div class="form-field fluid ">';
-                            echo pds_metabox_fields_create($metabox_group, $term); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by pds_metabox_fields_create(), escaped where it prints values
+                            echo phenix_metabox_fields_create($metabox_group, $term); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
                         echo '</div>';
                     });
         
@@ -506,7 +509,7 @@ if (!function_exists('pds_metabox_create')) :
                         if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
-                        foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);
+                        foreach ($metabox_group["fields"] as $field) phenix_metabox_save_field('term', $term_id, $field);
                     });
 
                     //====> Save Metaboxes in Creating Mode <=====//
@@ -517,7 +520,7 @@ if (!function_exists('pds_metabox_create')) :
                         if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST[$metabox_group["name"] . '_nonce'])), basename(__FILE__))) return $term_id;
         
                         //===> Save Fields <===//
-                        foreach ($metabox_group["fields"] as $field) pds_metabox_save_field('term', $term_id, $field);
+                        foreach ($metabox_group["fields"] as $field) phenix_metabox_save_field('term', $term_id, $field);
                     });
                 }
             }

@@ -1,7 +1,7 @@
 /*
  * ===> Visibility Option (PB-523): who sees a Group, Container or Grid Column
  * Replaces the Logic Content block. The value is saved in the block comment only (the visibility attribute, skipped by
- * the renderer), so the saved markup does not change; pds_blocks_visibility_render() hides the block on the front end.
+ * the renderer), so the saved markup does not change; phenix_blocks_visibility_render() hides the block on the front end.
  * In the editor the block stays visible, with a label (pds-editor-canvas.css).
 */
 
@@ -32,5 +32,5 @@ if (!hasFilter('editor.BlockListBlock', 'pds-blocks/visibility-marker')) {
         const visibility = props.attributes?.visibility;
         if (!VISIBILITY_BLOCKS.includes(props.name) || !visibility) return <BlockListBlock {...props} />;
         return <BlockListBlock {...props} className={`${props.className || ''} pds-visibility-${visibility}`.trim()} />;
-    }, 'withPdsVisibilityMarker'));
+    }, 'withPhenixVisibilityMarker'));
 }

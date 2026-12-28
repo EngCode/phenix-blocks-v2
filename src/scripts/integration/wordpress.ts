@@ -3,7 +3,7 @@
 */
 /*====> Import Phenix <====*/
 import Phenix, { PhenixElements } from "..";
-declare var wp:any, PDS_WP_KEY:any, window:any;
+declare var wp:any, PHENIX_WP_KEY:any, window:any;
 declare var noUiSlider: any;
 
 /*====> Phenix Blocks Script <====*/
@@ -255,9 +255,9 @@ if (Phenix) Phenix(document).on("DOMContentLoaded", (loaded) => {
                         //====> Disable Form <====//
                         submitButton.classList.remove('px-loading-inline');
                         //===> Redirect to Success <===//
-                        const sourceParameter = window.location.href.replace(PDS_WP_KEY.site, '');
+                        const sourceParameter = window.location.href.replace(PHENIX_WP_KEY.site, '');
                         const successSlug = form.querySelector('[name="success_slug"]')?.value || 'success';
-                        window.location.href = `${PDS_WP_KEY.site ? PDS_WP_KEY.site + `/${successSlug}}` : `/${successSlug}`}`;
+                        window.location.href = `${PHENIX_WP_KEY.site ? PHENIX_WP_KEY.site + `/${successSlug}}` : `/${successSlug}`}`;
                     }).catch(error => {
                         //===> Show Error Message <===//
                         Phenix(document).notifications({
@@ -296,10 +296,10 @@ if (Phenix) Phenix(document).on("DOMContentLoaded", (loaded) => {
         if(!document.body.getAttribute('itemtype')) document.body.setAttribute('itemtype', "https://schema.org/WebPage");
 
         //====> Create Placeholder Keywords <=====//
-        let pds_meta_description = document.querySelector('.entry-content p:first-of-type')?.textContent.substring(0, 160);
+        let phenix_meta_description = document.querySelector('.entry-content p:first-of-type')?.textContent.substring(0, 160);
 
         //====> S.E.O : Missing Meta <====//
-        if (!document.head.querySelector('meta[name="description"]')) Phenix(document.head).insert('append', `<meta name="description" content="${pds_meta_description}">`);
+        if (!document.head.querySelector('meta[name="description"]')) Phenix(document.head).insert('append', `<meta name="description" content="${phenix_meta_description}">`);
 
         //====> Inputs do not have a discernible name <====//
         Phenix('input:not([title]):not([type="submit"]), select:not([title])').forEach((element:HTMLElement) => {
@@ -355,7 +355,7 @@ if (Phenix) Phenix(document).on("DOMContentLoaded", (loaded) => {
         if (document.querySelector('#wpadminbar')) Phenix('body').css({ "padding": "0", 'padding-top' : '32px', "margin-top": "-24px"});
         
         //===> Set Logo Link <===//
-        Phenix(".wp-block-phenix-logo").setAttributes({"href": PDS_WP_KEY?.site || "/"});
+        Phenix(".wp-block-phenix-logo").setAttributes({"href": PHENIX_WP_KEY?.site || "/"});
     }
 
     /*====> for Admin Panel <====*/

@@ -1,8 +1,8 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     //===> Optimization Panel <===//
-    if (!function_exists('pds_optimization_panel')) {
-        function pds_optimization_panel() {
+    if (!function_exists('phenix_optimization_panel')) {
+        function phenix_optimization_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -16,8 +16,8 @@
     }
 
     //===> Image Sizes Panel <===//
-    if (!function_exists('pds_image_sizes_panel')) {
-        function pds_image_sizes_panel() {
+    if (!function_exists('phenix_image_sizes_panel')) {
+        function phenix_image_sizes_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -31,16 +31,16 @@
     }
 
     //====> Create the Page <====//
-    if (function_exists('pds_add_admin_page')) :
+    if (function_exists('phenix_add_admin_page')) :
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo pds_add_admin_page(
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
+        echo phenix_add_admin_page(
             //==> Page Title <==//
             __('Optimization', 'pds-blocks'),
             //==> Page Description <==//
             __('front-end optimization, plugin assets, image sizes and updates.', 'pds-blocks'),
             //==> Options Form Slug <==//
-            'pds-optimization',
+            'phenix-optimization',
             //==> Tabs List <==//
             array(
                 //==> Tabs Panel <==//
@@ -48,14 +48,14 @@
                     "title" => __('Optimization', 'pds-blocks'),
                     "slug"  => "pds-optimization-options",
                     "icon"  => "pxi-trending-up",
-                    "content" => 'pds_optimization_panel',
+                    "content" => 'phenix_optimization_panel',
                 ),
                 //==> Tabs Panel <==//
                 array(
                     "title" => __('Image Sizes', 'pds-blocks'),
                     "slug"  => "pds-image-sizes",
                     "icon"  => "pxi-image",
-                    "content" => 'pds_image_sizes_panel',
+                    "content" => 'phenix_image_sizes_panel',
                 ),
             ),
             //==> Show Submit Button <==//

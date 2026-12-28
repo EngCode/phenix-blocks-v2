@@ -8,14 +8,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //==== The Site's Languages ====//
-if (!function_exists('pds_languages_plugin')) :
+if (!function_exists('phenix_languages_plugin')) :
     /**
      * The active translation plugin the Languages block reads: Polylang, WPML or TranslatePress ('' for none).
      * Polylang comes first: it also answers some WPML functions.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_languages_plugin() {
+    function phenix_languages_plugin() {
         if (function_exists('pll_the_languages')) return 'Polylang';
         if (defined('ICL_SITEPRESS_VERSION')) return 'WPML';
         if (function_exists('trp_custom_language_switcher')) return 'TranslatePress';
@@ -23,18 +23,18 @@ if (!function_exists('pds_languages_plugin')) :
     }
 endif;
 
-if (!function_exists('pds_languages_list')) :
+if (!function_exists('phenix_languages_list')) :
     /**
      * The languages of the site, or of the block's own list (PB-182), each with the link to the current page in that language.
      * $settings: the block's languages attribute (source, custom, hideCurrent, hideMissing). hideCurrent is left to the Language Link.
      * Each language: name, code, locale (for lang and hreflang), url, flag (an image address of the translation plugin) and current.
-     * Filterable with pds_languages, for another translation plugin. Values are not escaped here.
+     * Filterable with phenix_languages, for another translation plugin. Values are not escaped here.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return array
     */
-    function pds_languages_list($settings = array()) {
+    function phenix_languages_list($settings = array()) {
         $settings = (array) $settings;
-        $plugin = pds_languages_plugin();
+        $plugin = phenix_languages_plugin();
         $skip_missing = !empty($settings['hideMissing']);
         $languages = array();
 
@@ -64,7 +64,9 @@ if (!function_exists('pds_languages_list')) :
 
         //===> WPML <===//
         elseif ($plugin === 'WPML') {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a hook of WPML
             $current = apply_filters('wpml_current_language', null);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- a hook of WPML
             foreach ((array) apply_filters('wpml_active_languages', null, array('skip_missing' => $skip_missing ? 1 : 0)) as $key => $item) {
                 $code = $item['language_code'] ?? $item['code'] ?? $key;
                 $languages[] = array(
@@ -87,19 +89,19 @@ if (!function_exists('pds_languages_list')) :
             }
         }
 
-        return (array) apply_filters('pds_languages', $languages, $settings, $plugin);
+        return (array) apply_filters('phenix_languages', $languages, $settings, $plugin);
     }
 endif;
 
 //==== A Language in a Saved Button ====//
-if (!function_exists('pds_language_button')) :
+if (!function_exists('phenix_language_button')) :
     /**
      * Write a language into the saved Language Button or Language Link: the flag, the name or code, and (for links) the address,
      * lang and hreflang. The current language gets is-active and aria-current.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_language_button($html, $language, $attributes, $is_link) {
+    function phenix_language_button($html, $language, $attributes, $is_link) {
         $name = wp_strip_all_tags((string) ($language['name'] ?? ''));
         $code = strtoupper((string) ($language['code'] ?? ''));
         $flag = !isset($attributes['flag']) || $attributes['flag'] ? esc_url((string) ($language['flag'] ?? '')) : '';
@@ -144,20 +146,20 @@ if (!function_exists('pds_language_button')) :
 endif;
 
 //==== The Languages in the Editor ====//
-if (!function_exists('pds_languages_editor_data')) :
+if (!function_exists('phenix_languages_editor_data')) :
     /**
-     * Pass the site's languages and the translation plugin's name to the editor as window.pdsLanguages, for the block's preview.
+     * Pass the site's languages and the translation plugin's name to the editor as window.phenixLanguages, for the block's preview.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_languages_editor_data() {
+    function phenix_languages_editor_data() {
         $languages = array_map(function ($language) {
             return array('name' => (string) $language['name'], 'code' => (string) $language['code'], 'flag' => esc_url_raw((string) $language['flag']), 'current' => !empty($language['current']));
-        }, array_values(pds_languages_list()));
-        wp_add_inline_script('pds-blocks-logic', 'window.pdsLanguages = ' . wp_json_encode(array('plugin' => pds_languages_plugin(), 'languages' => $languages)) . ';', 'before');
+        }, array_values(phenix_languages_list()));
+        wp_add_inline_script('phenix-blocks-logic', 'window.phenixLanguages = ' . wp_json_encode(array('plugin' => phenix_languages_plugin(), 'languages' => $languages)) . ';', 'before');
     }
 
-    add_action('enqueue_block_editor_assets', 'pds_languages_editor_data');
+    add_action('enqueue_block_editor_assets', 'phenix_languages_editor_data');
 endif;
 
 //==== Block Render ====//
@@ -166,8 +168,8 @@ endif;
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_languages_render($attributes, $content) {
-    $languages = pds_languages_list($attributes['languages'] ?? array());
+function phenix_languages_render($attributes, $content) {
+    $languages = phenix_languages_list($attributes['languages'] ?? array());
     $others = array_filter($languages, function ($language) { return empty($language['current']); });
     if (empty($others)) return '';
 

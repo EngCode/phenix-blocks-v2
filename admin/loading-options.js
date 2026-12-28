@@ -11,21 +11,21 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.px-custom-uploader .uploader-btn').forEach(button => button.addEventListener('click', PxWpUploader));
 
     //===> Type: image or custom code <===//
-    on('#pds_loading_type', 'change', event => {
+    on('#phenix_loading_type', 'change', event => {
         const isImage = event.target.value === 'image';
         preview.querySelector('.loading-image')?.classList.toggle('hidden', !isImage);
         preview.querySelector('.loading-code')?.classList.toggle('hidden', isImage);
-        document.querySelector('#pds_loading_code')?.classList.toggle('hidden', isImage);
+        document.querySelector('#phenix_loading_code')?.classList.toggle('hidden', isImage);
     });
 
     //===> Text, code and background <===//
-    on('#pds_loading_text', 'change', event => preview.querySelector('.loading-text').textContent = event.target.value);
-    on('#pds_loading_code textarea', 'change', event => preview.querySelector('.loading-code').innerHTML = event.target.value);
-    on('#pds_loading_background input', 'change', event => {
+    on('#phenix_loading_text', 'change', event => preview.querySelector('.loading-text').textContent = event.target.value);
+    on('#phenix_loading_code textarea', 'change', event => preview.querySelector('.loading-code').innerHTML = event.target.value);
+    on('#phenix_loading_background input', 'change', event => {
         preview.style.background = event.target.value;
-        document.querySelector('#pds_loading_background .btn').style.background = event.target.value;
+        document.querySelector('#phenix_loading_background .btn').style.background = event.target.value;
     });
 
     //===> Show or hide the text <===//
-    on('#pds_loading_showText', 'change', event => preview.querySelector('.loading-text').classList.toggle('hidden', !event.target.checked));
+    on('#phenix_loading_showText', 'change', event => preview.querySelector('.loading-text').classList.toggle('hidden', !event.target.checked));
 });

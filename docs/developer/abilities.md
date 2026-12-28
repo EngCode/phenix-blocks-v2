@@ -30,10 +30,12 @@ All of them are in the category `phenix-blocks` and named `pds-blocks/…`. On W
 | `pds-blocks/set-menu` | Creates a menu (`name`) from `items` (each a `page_id` or a `url`, a `title`, and `parent` as the position of an earlier item), or replaces the items of the menu with that name, and assigns it to a `location`. A Phenix Navigation block shows the menu of its location, or the menu whose name or slug is its `menu_id`. | Users who can edit theme options |
 | `pds-blocks/list-templates` | Lists the block theme's templates and template parts: the parts each one uses, whether it prints a page title (`prints_title`), and the templates a page can use. With `name` (and `type`: `part` or `template`), returns that template's markup. | Users who can edit theme options |
 | `pds-blocks/update-template` | Saves the site's own copy of a template or part (`name`, `type`, `content`) after the markup check, as the Site Editor does. **Appearance → Editor** can reset it to the theme's file. | Users who can edit theme options |
-| `pds-blocks/upload-media` | Adds an image to the media library from a public `url`, or from `data` (the image bytes in base64, up to the upload limit), with `title`, `alt` and an optional `post_id`. JPEG, PNG, GIF, WebP or AVIF, read from the file. Returns the `id` and `url`. A URL on a local or private address is refused. | Users who can upload files |
+| `pds-blocks/upload-media` | Adds an image to the media library from a public `url`, or from `data` (the image bytes in base64, up to the upload limit), with `title`, `alt` and an optional `post_id`. JPEG, PNG, GIF, WebP or AVIF, read from the file. Returns the `id` and `url`. A URL on a local or private address is refused. | Users who can upload files; with `post_id`, edit rights on that post |
 | `pds-blocks/create-post-type` | Adds a Data Manager post type: `name`, `label`, `label_singular`, `supports`, `taxonomies`, `menu_icon`, `public`, `has_archive`, `hierarchical`. | Administrators (`manage_options`) |
 | `pds-blocks/create-taxonomy` | Adds a Data Manager taxonomy: `name`, `label`, `label_singular`, `post_types`, `public`, `hierarchical`. | Administrators |
 | `pds-blocks/create-field-group` | Adds a Data Manager field group: `name`, `label`, `post_types`, `taxonomies`, `position`, and `fields` (each with `name`, `type`, `label`, and optional `placeholder`, `default`, `help`, `required`, `options`). | Administrators |
+
+Every id is checked: `parent` must be a post of the same type that has parents, `featured_image` an image you can see, a menu's `page_id` a published page, and the `post_id` of `upload-media` a post you can edit. Media files, templates, global styles and fonts can't be read or changed with the content abilities.
 
 A name that is already in use (a post type, taxonomy or field group) is refused. New post types and taxonomies are registered on the next request, and everything the abilities add can be edited in **Phenix Blocks → Data Manager**.
 
@@ -68,7 +70,7 @@ With the MCP Adapter, the default MCP server lists the abilities through its `di
 The abilities are public (listed in REST and MCP) by default. To keep them for PHP code only:
 
 ```php
-add_filter('pds_abilities_public', '__return_false');
+add_filter('phenix_abilities_public', '__return_false');
 ```
 
 The permission checks are the same either way: a user can only do through an ability what they could do in the admin.

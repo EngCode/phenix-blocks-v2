@@ -13,7 +13,7 @@ phenix/query        the query settings (query, template_part)
 
 This is the shape the editor creates (`src/blocks/query/edit.js`). A Posts Query with no inner blocks is a block saved before 2.0 and renders the old way: always give it the Row and the Card.
 
-The `query` attribute holds the `WP_Query` arguments, with a few of its own (`pds_posts_query_args()`):
+The `query` attribute holds the `WP_Query` arguments, with a few of its own (`phenix_posts_query_args()`):
 
 | Key | Value |
 |---|---|
@@ -21,12 +21,12 @@ The `query` attribute holds the `WP_Query` arguments, with a few of its own (`pd
 | `per_page` | a number as text: `"6"` |
 | `order`, `orderby` | `DESC`/`ASC`; `date`, `title`, `menu_order`, `rand`, `meta_value`, `meta_value_num` … |
 | `meta_key` | the field to sort by, with a Meta Value order only |
-| `pagination` | `true` prints page links (`pds_pagination()`) after the posts; `pagination_container`, `pagination_buttons`, `pagination_normal_btn`, `pagination_active_btn`, `pagination_next_icon`, `pagination_prev_icon` set its classes |
+| `pagination` | `true` prints page links (`phenix_pagination()`) after the posts; `pagination_container`, `pagination_buttons`, `pagination_normal_btn`, `pagination_active_btn`, `pagination_next_icon`, `pagination_prev_icon` set its classes |
 | `taxonomies-types`, `<taxonomy>-terms` | filter by terms: `"taxonomies-types": ["category"], "category-terms": ["7"]` (term IDs) |
 | `s` | `true` on a search page: the keywords and taxonomy filters come from the URL |
 | `filter_taxonomy` … | the Filter Bar: buttons above the posts that filter by term without reloading (`filter_all`, `filter_bar`, `filter_button`, `filter_normal`, `filter_active` set its text and classes). Not on a slider |
 
-`template_part` set to a theme file (`cards/blog` for `template-parts/cards/blog.php`) prints that file for each post instead of the Card's blocks; leave the Card empty then. The slug goes through `pds_blocks_template_slug()`.
+`template_part` set to a theme file (`cards/blog` for `template-parts/cards/blog.php`) prints that file for each post instead of the Card's blocks; leave the Card empty then. The slug goes through `phenix_blocks_template_slug()`.
 
 ## Taxonomies and Users Query
 

@@ -7,14 +7,14 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Default Options <====//
-if (!function_exists('pds_add_api')) :
+if (!function_exists('phenix_add_api')) :
     /**
      * Register a REST route under pds-blocks/v2 with one callback for reading and one for writing
      * @since Phenix Blocks 1.0
      * @return void
     */
 
-    function pds_add_api($options) {
+    function phenix_add_api($options) {
         /*===> Options List 
           **** api_slug,
           **** api_props,
@@ -27,7 +27,9 @@ if (!function_exists('pds_add_api')) :
         //=> read_prem  : who can read (GET); falls back to write_prem when it's not set.
         //=> write_prem : who can write (POST/PUT/PATCH).
         //=> Example: is_user_logged_in (logged-in users), __return_true (everyone).
-        $read_prem = isset($options['read_prem']) ? $options['read_prem'] : $options['write_prem'];
+        //=> With neither, only administrators: WordPress opens a route without a permission callback to everyone.
+        $write_prem = $options['write_prem'] ?? function () { return current_user_can('manage_options'); };
+        $read_prem  = $options['read_prem'] ?? $write_prem;
 
         //===> Register Options <===//
         register_rest_route('pds-blocks/v2', $options['api_slug'], array(
@@ -45,7 +47,7 @@ if (!function_exists('pds_add_api')) :
                 'callback' => $options['set_method'],
                 'args'     => $options['api_props'],
                 //====> Set Access Permission <====//
-                'permission_callback' => $options['write_prem'],
+                'permission_callback' => $write_prem,
             ),
             //===> [Editing] Mode <===//
             array(
@@ -53,7 +55,7 @@ if (!function_exists('pds_add_api')) :
                 'callback' => $options['set_method'],
                 'args'     => $options['api_props'],
                 //====> Set Access Permission <====//
-                'permission_callback' => $options['write_prem'],
+                'permission_callback' => $write_prem,
             )
         ));
     }

@@ -1,8 +1,8 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     //===> Settings Panel <===//
-    if (!function_exists('pds_fonts_panel')) {
-        function pds_fonts_panel() {
+    if (!function_exists('phenix_fonts_panel')) {
+        function phenix_fonts_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -16,8 +16,8 @@
     }
 
     //===> Loading Screen Panel <===//
-    if (!function_exists('pds_loading_panel')) {
-        function pds_loading_panel() {
+    if (!function_exists('phenix_loading_panel')) {
+        function phenix_loading_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -31,16 +31,16 @@
     }
 
     //====> Create the Page <====//
-    if (function_exists('pds_add_admin_page')) :
+    if (function_exists('phenix_add_admin_page')) :
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo pds_add_admin_page(
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
+        echo phenix_add_admin_page(
             //==> Page Title <==//
             __('Phenix Blocks Settings', 'pds-blocks'),
             //==> Page Description <==//
             __('here you can enable or disable phenix blocks plugin features and options.', 'pds-blocks'),
             //==> Options Form Slug <==//
-            'pds-admin',
+            'phenix-admin',
             //==> Tabs List <==//
             array(
                 //==> Tabs Panel <==//
@@ -48,14 +48,14 @@
                     "title" => __('Design Fonts', 'pds-blocks'),
                     "slug"  => "pds-settings",
                     "icon"  => "pxi-typography",
-                    "content" => 'pds_fonts_panel',
+                    "content" => 'phenix_fonts_panel',
                 ),
                 //==> Tabs Panel <==//
                 array(
                     "title" => __('Loading Screen', 'pds-blocks'),
                     "slug"  => "pds-loading",
                     "icon"  => "pxi-reset",
-                    "content" => 'pds_loading_panel',
+                    "content" => 'phenix_loading_panel',
                 ),
             ),
             //==> Show Submit Button <==//

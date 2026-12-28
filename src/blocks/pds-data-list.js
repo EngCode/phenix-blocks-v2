@@ -148,7 +148,6 @@ window.PhenixBlocks.dataLists = {
             { label: __trans('Default', 'pds-blocks'), value: '' },
             { label: __trans('ID', 'pds-blocks'), value: 'ID' },
             { label: __trans('Login', 'pds-blocks'), value: 'login' },
-            { label: __trans('Email', 'pds-blocks'), value: 'email' },
             { label: __trans('URL', 'pds-blocks'), value: 'url' },
             { label: __trans('Registered', 'pds-blocks'), value: 'registered' },
             { label: __trans('Display Name', 'pds-blocks'), value: 'display_name' },

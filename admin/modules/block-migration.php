@@ -14,28 +14,28 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> The Blocks the Migration Converts <====//
-if (!function_exists('pds_block_migration_pattern')) :
+if (!function_exists('phenix_block_migration_pattern')) :
     /**
      * Regex for a block saved in the old form: self-closing Posts Query, Taxonomies or Breadcrumb (no saved markup)
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return string
     */
-    function pds_block_migration_pattern() {
+    function phenix_block_migration_pattern() {
         return '#<!--\s+wp:phenix/(query|taxonomies|breadcrumb)(\s+\{(?:(?!-->)[\s\S])*?\})?\s+/-->#';
     }
 endif;
 
 //====> Find the Content That Holds Old Blocks <====//
-if (!function_exists('pds_block_migration_items')) :
+if (!function_exists('phenix_block_migration_items')) :
     /**
      * Posts of every type (not trashed, not revisions), templates and template parts that hold old blocks
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return array of {kind, id, title, type, rest, blocks: {name: count}, theme_file, edit}
     */
-    function pds_block_migration_items() {
+    function phenix_block_migration_items() {
         global $wpdb;
         $items = array();
-        $pattern = pds_block_migration_pattern();
+        $pattern = phenix_block_migration_pattern();
 
         $count = function ($content) use ($pattern) {
             $found = array();
@@ -95,15 +95,15 @@ if (!function_exists('pds_block_migration_items')) :
 endif;
 
 //====> Admin Screen <====//
-if (!function_exists('pds_block_migration_page')) :
+if (!function_exists('phenix_block_migration_page')) :
     /**
      * Design System → Block Migration: the list of old blocks, and the button that converts them (admin/block-migration.js)
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_block_migration_page() {
+    function phenix_block_migration_page() {
         if (!current_user_can('manage_options')) return;
-        $items = pds_block_migration_items();
+        $items = phenix_block_migration_items();
         $names = array('query' => __('Posts Query', 'pds-blocks'), 'taxonomies' => __('Taxonomies', 'pds-blocks'), 'breadcrumb' => __('Breadcrumb', 'pds-blocks'));
         ?>
         <div class="wrap pds-ui pds-admin-page">
@@ -150,39 +150,39 @@ if (!function_exists('pds_block_migration_page')) :
 endif;
 
 //====> Menu Entry <====//
-if (!function_exists('pds_block_migration_menu')) :
+if (!function_exists('phenix_block_migration_menu')) :
     /**
      * Design System → Block Migration
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_block_migration_menu() {
-        add_submenu_page('pds-admin', __('Block Migration', 'pds-blocks'), __('Block Migration', 'pds-blocks'), 'manage_options', 'pds-block-migration', 'pds_block_migration_page');
+    function phenix_block_migration_menu() {
+        add_submenu_page('phenix-admin', __('Block Migration', 'pds-blocks'), __('Block Migration', 'pds-blocks'), 'manage_options', 'phenix-block-migration', 'phenix_block_migration_page');
     }
 
-    add_action('admin_menu', 'pds_block_migration_menu', 100);
+    add_action('admin_menu', 'phenix_block_migration_menu', 100);
 endif;
 
 //====> Scripts: the Block Types and Their Deprecations, Without the Editor <====//
-if (!function_exists('pds_block_migration_scripts')) :
+if (!function_exists('phenix_block_migration_scripts')) :
     /**
      * On the Block Migration screen: the core blocks, every Phenix block's editor script (with its deprecations)
      * and admin/block-migration.js
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return void
     */
-    function pds_block_migration_scripts($hook) {
+    function phenix_block_migration_scripts($hook) {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reads the admin page slug to load scripts; no action is taken
-        if (!isset($_GET['page']) || sanitize_key(wp_unslash($_GET['page'])) !== 'pds-block-migration') return;
+        if (!isset($_GET['page']) || sanitize_key(wp_unslash($_GET['page'])) !== 'phenix-block-migration') return;
 
-        $handles = array('wp-blocks', 'wp-block-library', 'wp-api-fetch', 'wp-dom-ready', 'pds-blocks-logic', 'pds-blocks-legacy', 'pds-blocks-data');
+        $handles = array('wp-blocks', 'wp-block-library', 'wp-api-fetch', 'wp-dom-ready', 'phenix-blocks-logic', 'phenix-blocks-legacy', 'phenix-blocks-data');
         foreach (WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type) {
             if (strpos($name, 'phenix/') === 0) $handles = array_merge($handles, (array) $block_type->editor_script_handles);
         }
 
-        wp_enqueue_script('pds-block-migration', plugin_dir_url(__DIR__).'block-migration.js', array_values(array_unique($handles)), PDS_BLOCKS_VERSION, true);
-        wp_set_script_translations('pds-block-migration', 'pds-blocks');
+        wp_enqueue_script('phenix-block-migration', plugin_dir_url(__DIR__).'block-migration.js', array_values(array_unique($handles)), PHENIX_BLOCKS_VERSION, true);
+        wp_set_script_translations('phenix-block-migration', 'pds-blocks');
     }
 
-    add_action('admin_enqueue_scripts', 'pds_block_migration_scripts');
+    add_action('admin_enqueue_scripts', 'phenix_block_migration_scripts');
 endif;

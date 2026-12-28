@@ -1,6 +1,6 @@
 /*
  * ===> User Data Block Bindings Source (phenix/user-data), editor side.
- * The front end reads the values in PHP (pds_user_data_binding()); the editor shows the
+ * The front end reads the values in PHP (phenix_user_data_binding()); the editor shows the
  * user in the phenix/userId context, or the field's name when it can't read that user.
 */
 

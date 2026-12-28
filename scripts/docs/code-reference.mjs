@@ -2,7 +2,7 @@
  * Code reference for the wiki (wiki/PHP-Reference.md, wiki/JS-Reference.md), read from the source:
  *   - PHP: every named function and class method in admin/, inc/, src/ and pds-blocks.php, with the first line
  *     of its docblock (or the //===> comment above it) as the description.
- *   - JS: PhenixElements methods (src/scripts), window.PhenixBlocks helpers, PhenixBlocks.dataLists, window.PdsAdmin.
+ *   - JS: PhenixElements methods (src/scripts), window.PhenixBlocks helpers, PhenixBlocks.dataLists, window.PhenixAdmin.
  * File names only, no line numbers: they would make docs:check fail on every unrelated edit.
  */
 import fs from 'node:fs';
@@ -98,7 +98,7 @@ export const phpReference = (root) => {
     return { body, total, missing };
 };
 
-//===> JS: PhenixElements methods, PhenixBlocks helpers and data lists, PdsAdmin <===//
+//===> JS: PhenixElements methods, PhenixBlocks helpers and data lists, PhenixAdmin <===//
 export const jsReference = (root) => {
     const methods = [];
     for (const file of filesIn(root, ['src/scripts'], '.ts')) {
@@ -124,7 +124,7 @@ export const jsReference = (root) => {
     };
     const helpers = objectKeys('src/blocks/pds-helpers.js', 4);
     const lists = objectKeys('src/blocks/pds-data-list.js', 4);
-    const admin = (fs.readFileSync(path.join(root, 'admin/scripts.js'), 'utf8').match(/window\.PdsAdmin\s*=\s*\{([^}]*)\}/)?.[1] || '')
+    const admin = (fs.readFileSync(path.join(root, 'admin/scripts.js'), 'utf8').match(/window\.PhenixAdmin\s*=\s*\{([^}]*)\}/)?.[1] || '')
         .split(',').map(s => s.trim()).filter(Boolean);
 
     const body = [
@@ -142,7 +142,7 @@ export const jsReference = (root) => {
         'Option lists from `src/blocks/pds-data-list.js`, used by the editor controls.', '',
         lists.map(l => `\`${l.name}\``).join(', '),
         '',
-        `## \`window.PdsAdmin\` (${admin.length})`, '',
+        `## \`window.PhenixAdmin\` (${admin.length})`, '',
         'Admin page helpers from `admin/scripts.js` (plugin admin pages only).', '',
         admin.map(a => `\`${a}\``).join(', '),
     ].join('\n');

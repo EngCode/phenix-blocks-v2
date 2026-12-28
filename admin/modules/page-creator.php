@@ -8,7 +8,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> Default Options <====//
-if (!function_exists('pds_add_admin_page')) :
+if (!function_exists('phenix_add_admin_page')) :
     /**
      * Admin page with tabs (WordPress admin markup, styled by pds-admin.css under .pds-admin-page; no Phenix)
      * Panels may still use the Phenix layout class names: pds-admin.css styles the ones the plugin uses, inside .pds-admin-page only.
@@ -16,7 +16,7 @@ if (!function_exists('pds_add_admin_page')) :
      * @return string
     */
 
-    function pds_add_admin_page($page_title, $page_description, $form_page, $tabs_list, $submit_button) {
+    function phenix_add_admin_page($page_title, $page_description, $form_page, $tabs_list, $submit_button) {
         //===> Start Data <===//
         ob_start();
         $has_form = isset($submit_button) && $submit_button;

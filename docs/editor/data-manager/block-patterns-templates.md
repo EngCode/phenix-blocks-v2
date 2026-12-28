@@ -21,4 +21,4 @@ The first time an administrator opens the dashboard after the update, each patte
 
 In **Data Manager → Post Types**, **Pattern Template** lists every editor pattern and the patterns themes and plugins add. New posts of that type start with it. See [Custom Post Types](./custom-post-types).
 
-For developers: themes can still register patterns in code with `pds_add_pattern()`.
+For developers: themes can still register patterns in code with `phenix_add_pattern()`.

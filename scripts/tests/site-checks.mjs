@@ -2,7 +2,8 @@
  * Site checks (PB-265): the plugin running in WordPress, through the front end and the REST API.
  * Needs a site with the plugin active, an administrator logged in and WP_DEBUG on: `npm run test:server`.
  *
- *   node scripts/tests/site-checks.mjs [--url http://127.0.0.1:9400]
+ *   node scripts/tests/site-checks.mjs [--url http://127.0.0.1:9400] [--wporg]
+ * --wporg: the site runs the WordPress.org package, which has no Custom Code block and no old names; their checks are left out.
  *
  * 1. Activation: the /pds-blocks/v2/options endpoint answers with the bundled defaults, and refuses visitors.
  * 2. Rendering: each saved-block fixture is published as a page and opened as a visitor. The page must answer 200,
@@ -37,6 +38,7 @@ import { join } from 'node:path';
 
 const args = process.argv.slice(2);
 const url = (args[args.indexOf('--url') + 1] && args.includes('--url') ? args[args.indexOf('--url') + 1] : 'http://127.0.0.1:9400').replace(/\/$/, '');
+const wporg = args.includes('--wporg');
 const phpProblems = /<b>(Fatal error|Warning|Notice|Deprecated|Parse error)<\/b>:|(Fatal error|Warning|Notice|Deprecated): .* in \/wordpress\//;
 let failures = 0;
 const pass = text => console.log(`ok    ${text}`);
@@ -58,7 +60,7 @@ else {
     const missing = Object.keys(defaults).filter(key => !(key in options.data));
     missing.length > 5 ? fail(`options endpoint: ${missing.length} of ${Object.keys(defaults).length} default options missing (${missing.slice(0, 5).join(', ')} …)`)
         : pass(`options endpoint: ${Object.keys(options.data).length} options, defaults in place${missing.length ? ` (not served: ${missing.join(', ')})` : ''}`);
-    options.data.pds_gfonts_api_key ? fail('options endpoint: serves pds_gfonts_api_key') : null;
+    options.data.phenix_gfonts_api_key ? fail('options endpoint: serves phenix_gfonts_api_key') : null;
 }
 const anonymous = await visitor.get('/?rest_route=/pds-blocks/v2/options');
 [401, 403].includes(anonymous.status()) ? pass(`options endpoint refuses visitors (${anonymous.status()})`) : fail(`options endpoint answered ${anonymous.status()} to a visitor`);
@@ -93,25 +95,31 @@ for (const file of readdirSync('tests/fixtures/blocks').filter(name => name.ends
     else pass(`${file}: renders (${Math.round(result.html.length / 1024)} KB)`);
 }
 
+//===> Old Address of the Settings Page (GitHub package) <===//
+if (!wporg) {
+    await page.goto(`${url}/wp-admin/admin.php?page=pds-admin`);
+    page.url().includes('page=phenix-admin') ? pass('the old address of the settings page opens the new one') : fail(`the old address of the settings page: ${page.url()}`);
+}
+
 //===> 3. Spacing Collector: an off-scale value prints its CSS and keeps the responsive value of the same side <===//
 const spacing = await publish('Spacing collector', '<!-- wp:phenix/group {"style":{"pdt":"12","pdt-md":"20","mb":"7"}} -->\n<div class="wp-block-phenix-group pdt-12 pdt-md-20 mb-7"></div>\n<!-- /wp:phenix/group -->');
-const css = (spacing.html || '').match(/<style id="pds-custom-spacing(?:-late)?-inline-css"[^>]*>([\s\S]*?)<\/style>/)?.[1] || '';
+const css = (spacing.html || '').match(/<style id="phenix-custom-spacing(?:-late)?-inline-css"[^>]*>([\s\S]*?)<\/style>/)?.[1] || '';
 const needed = ['.pdt-12{', '.pdt-md-20{', '.mb-7{'].filter(rule => !css.replace(/\s+/g, '').includes(rule));
 spacing.error ? fail(`spacing collector: could not publish (${spacing.error})`)
-    : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no pds-custom-spacing style at all)'}`)
+    : needed.length ? fail(`spacing collector: no CSS for ${needed.join(', ')}${css ? '' : ' (no phenix-custom-spacing style at all)'}`)
     : pass('spacing collector: pdt-12, pdt-md-20 (same side) and mb-7 have CSS');
 
 //===> 4. A New Site Starts Clean (1.9.2): no post type entry and no demo patterns <===//
 const fresh = (await api('/pds-blocks/v2/options')).data || {};
 const core = (await api('/wp/v2/types/post?context=edit')).data;
 const empty = value => value && Object.keys(value).length === 0;
-!empty(fresh.pds_types) || !empty(fresh.pds_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.pds_types)}, ${fresh.pds_block_patterns?.length} patterns)`)
+!empty(fresh.phenix_types) || !empty(fresh.phenix_block_patterns) ? fail(`defaults: a new site has post types or old patterns (${JSON.stringify(fresh.phenix_types)}, ${fresh.phenix_block_patterns?.length} patterns)`)
     : core?.has_archive || core?.name !== 'Posts' ? fail(`defaults: the core Posts type is changed (${core?.name}, archive ${core?.has_archive})`)
     : pass('defaults: a new site keeps the core Posts and has no demo patterns');
 
 //===> 5. Old Stored Patterns (PB-199, PB-315): an import of older data still reaches the editor and the pattern block,
 // and opening the dashboard copies each pattern into an editor pattern <===//
-await api('/pds-blocks/v2/options', { method: 'POST', data: { pds_block_patterns: [{ title: 'Old Section', name: 'old-section', category: ['phenix'], content: '<!-- wp:paragraph {"className":"old-section"} --><p class="old-section">Old</p><!-- /wp:paragraph -->' }] } });
+await api('/pds-blocks/v2/options', { method: 'POST', data: { phenix_block_patterns: [{ title: 'Old Section', name: 'old-section', category: ['phenix'], content: '<!-- wp:paragraph {"className":"old-section"} --><p class="old-section">Old</p><!-- /wp:paragraph -->' }] } });
 await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: 'domcontentloaded', timeout: 120000 });
 await page.waitForFunction(() => window.wp?.apiFetch && window.wp?.blocks?.getBlockType?.('phenix/group'), null, { timeout: 120000 });
 const patterns = await api('/wp/v2/block-patterns/patterns');
@@ -141,8 +149,8 @@ const bound = await page.evaluate(() => {
         bind('phenix/media-element', {}, {src: {source: 'phenix/data', args: {key: 'image'}}, alt: {source: 'phenix/data', args: {key: 'title'}}}),
         bind('phenix/icon-element', {}, {icon: {source: 'phenix/data', args: {key: 'title'}}}),
         bind('phenix/icon-element', {className: 'icon-from-url'}, {icon: {source: 'phenix/data', args: {key: 'link'}}}),
-        bind('phenix/text', {content: 'Saved fallback', tagName: 'h3'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
-        bind('phenix/text', {content: '', tagName: 'h4'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'pds_missing_key'}}}),
+        bind('phenix/text', {content: 'Saved fallback', tagName: 'h3'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'phenix_missing_key'}}}),
+        bind('phenix/text', {content: '', tagName: 'h4'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: 'phenix_missing_key'}}}),
         bind('phenix/text', {content: 'Protected', tagName: 'h5'}, {content: {source: 'phenix/data', args: {key: 'meta', meta: '_edit_lock'}}}),
         unbound,
     ];
@@ -359,7 +367,7 @@ if (headPost.error) fail(`page head: could not publish (${headPost.error})`);
 else {
     await page.goto(`${url}/wp-admin/options-permalink.php`); //===> refresh the rewrite rules, then back to the editor for the next checks <===//
     await page.goto(`${url}/wp-admin/post-new.php`, { waitUntil: "domcontentloaded", timeout: 120000 });
-    await page.waitForFunction(() => window.wp?.blocks?.getBlockType("phenix/custom-code"), null, { timeout: 120000 });
+    await page.waitForFunction(() => window.wp?.blocks?.getBlockType("phenix/group"), null, { timeout: 120000 });
     const html = await (await visitor.get(headPost.data.link.replace(/^https?:\/\/[^/]+/, ''))).text();
     const problem = html.match(phpProblems);
     if (problem) fail(`page head: PHP ${problem[1] || problem[2]}`);
@@ -421,6 +429,7 @@ else {
 }
 
 //===> 13. Custom Code and the Core Blocks <===//
+if (!wporg) {
 const code = await page.evaluate(() => {
     const {createBlock, switchToBlockType, serialize} = wp.blocks;
     const round = (type, core, key) => {
@@ -456,6 +465,7 @@ else {
     const bodyAt = html.indexOf('pb524-body'), bodyStart = bodyAt > html.indexOf('<body') && bodyAt < html.indexOf('wp-skip-link') ? 'pb524-body' : html.slice(bodyAt - 200, bodyAt); //===> after <body> (and the admin bar), before the skip link and the page <===//
     (html.match(/pb524-body/g) || []).length === 1 && bodyStart.includes('pb524-body') ? pass('custom code: Print In Body Open prints once, at the top of <body>') : fail(`custom code: body code ${(html.match(/pb524-body/g) || []).length} times; top of body: ${bodyStart.slice(0, 300)}`);
     feet === 1 && footer.includes('pb524Footer') ? pass('custom code: Print In Page Footer prints once, after the content') : fail(`custom code: footer code found ${feet} times`);
+}
 }
 
 //===> 12. Visibility Option <===//
@@ -560,7 +570,7 @@ else {
     if (created.error) fail(`migration: could not publish (${created.error})`);
     else {
         const before = await (await visitor.get(`/?page_id=${created.data.id}`)).text();
-        await page.goto(`${url}/wp-admin/admin.php?page=pds-block-migration`, { waitUntil: 'domcontentloaded' });
+        await page.goto(`${url}/wp-admin/admin.php?page=phenix-block-migration`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => window.wp?.blocks?.getBlockType?.('phenix/query') && document.getElementById('pds-migration-run'), null, { timeout: 60000 });
         const listed = await page.evaluate(() => [...document.querySelectorAll('#pds-migration-list tbody tr')].some(row => row.textContent.includes('PB-111 Migration') && /Posts Query × 1/.test(row.textContent) && /Taxonomies × 1/.test(row.textContent) && /Breadcrumb × 1/.test(row.textContent)));
         listed ? pass('migration: the screen lists the page with its old blocks (dry run)') : fail('migration: the page is not listed with its 3 old blocks');

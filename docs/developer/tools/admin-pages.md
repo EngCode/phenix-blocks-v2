@@ -7,10 +7,10 @@ source_modified: 2025-01-10
 
 # Admin Pages
 
-`pds_add_admin_page()` builds a settings page with tabs, in the same look as the plugin's own **Design System** and **Data Manager** pages. It returns the page's HTML; you echo it from your menu page callback.
+`phenix_add_admin_page()` builds a settings page with tabs, in the same look as the plugin's own **Design System** and **Data Manager** pages. It returns the page's HTML; you echo it from your menu page callback.
 
 ```php
-pds_add_admin_page($page_title, $page_description, $form_page, $tabs_list, $submit_button);
+phenix_add_admin_page($page_title, $page_description, $form_page, $tabs_list, $submit_button);
 ```
 
 | Argument | Description |
@@ -36,7 +36,7 @@ add_action('admin_init', function () {
 
 //===> Page <===//
 function my_settings_page() {
-    echo pds_add_admin_page(
+    echo phenix_add_admin_page(
         __('My Settings', 'my-textdomain'),
         '',
         'pds-my-settings',
@@ -60,7 +60,7 @@ function my_general_panel() {
 ## Look and scripts
 
 - The page uses WordPress admin markup (`.wrap`, `nav-tab-wrapper`, `submit_button()`), styled by the plugin's `pds-admin.css` and `pds-phenix-ui.css` under `.pds-ui`. Phenix front-end CSS is not loaded.
-- Pages whose slug starts with `pds-` get the same styles and scripts as the plugin's own pages, including `phenix.js` (advanced selects with `.px-select`, uploaders, the repeater) and `admin/scripts.js` (tabs, notices).
-- With another slug, enqueue what your panels need yourself.
+- Pages whose slug starts with `phenix-` get the same styles and scripts as the plugin's own pages, including `phenix.js` (advanced selects with `.px-select`, uploaders, the repeater) and `admin/scripts.js` (tabs, notices).
+- With another slug, enqueue what your panels need yourself, or add your prefix with the [`phenix_admin_page_prefixes`](/developer/hooks#phenix-admin-page-prefixes) filter.
 
 The original post passed the returned HTML straight to `add_menu_page()` as its callback; that doesn't work, because `add_menu_page()` needs a callable.

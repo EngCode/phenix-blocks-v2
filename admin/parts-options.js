@@ -7,13 +7,13 @@
  *
  * Data Manager → Theme Parts (PB-545): the options of Theme Part and Card blocks.
  * The theme's options (its template-parts JSON files) are shown read-only; options added here are saved in
- * pds_parts_meta and complete the theme's (admin/pds-default.php merges them into pds_templates_meta).
+ * phenix_parts_meta and complete the theme's (admin/pds-default.php merges them into phenix_templates_meta).
 */
 document.addEventListener('DOMContentLoaded', () => {
     /*====> 01 - Data and Helpers <====*/
     const source = document.getElementById('pds-parts-data'),
           list   = document.querySelector('.pds-parts-list'),
-          form   = document.getElementById('pds_parts_form');
+          form   = document.getElementById('phenix_parts_form');
     if (!source || !list || !form) return;
 
     const __    = window.wp?.i18n?.__ || (text => text),
@@ -77,11 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const render_form = (focus) => {
         const part  = PARTS[editing.name],
               theme = Object.entries(part.theme || {});
-        form.querySelector('#pds_parts_form_title').innerHTML = `<bdi>${esc(editing.name)}</bdi>`;
+        form.querySelector('#phenix_parts_form_title').innerHTML = `<bdi>${esc(editing.name)}</bdi>`;
         form.querySelector('.pds-parts-form-body').innerHTML = `
             <fieldset class="pds-dm-section">
                 <legend>${esc(__('From the Theme', 'pds-blocks'))}</legend>
-                ${theme.length ? `<table class="pds-parts-options">
+                ${theme.length ? `<table class="phenix-parts-options">
                     <thead><tr><th scope="col">${esc(__('Option', 'pds-blocks'))}</th><th scope="col">${esc(__('Type', 'pds-blocks'))}</th><th scope="col">${esc(__('Default', 'pds-blocks'))}</th></tr></thead>
                     <tbody>${theme.map(([key, option]) => `<tr><td><code>${esc(key)}</code></td><td>${esc(option?.type || 'text')}</td><td class="pds-parts-value">${esc(typeof option?.value === 'object' ? JSON.stringify(option.value) : option?.value)}</td></tr>`).join('')}</tbody>
                 </table><p class="pds-dm-help">${esc(__('Edit these in the part\'s JSON file in the theme.', 'pds-blocks'))}</p>`
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const site = PARTS[name]?.site || {};
         editing = {name, rows: Object.entries(site).map(([key, option]) => ({key, label: option.label || '', type: option.type || 'text', value: option.value ?? '', choices: option.choices || []}))};
         render_form();
-        PdsAdmin.modal.open(form);
+        PhenixAdmin.modal.open(form);
     };
 
     /*====> 04 - Save <====*/
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const problem = !/^[a-z0-9_-]+$/.test(row.key) ? __('Each option needs a key (lowercase letters, numbers, - and _).', 'pds-blocks')
                           : theme_keys.includes(row.key) ? __('The theme already has an option with this key.', 'pds-blocks')
                           : keys.includes(row.key) ? __('Two options have the same key.', 'pds-blocks') : '';
-            if (problem) return PdsAdmin.notify(`${problem} (${row.key || '—'})`, 'error');
+            if (problem) return PhenixAdmin.notify(`${problem} (${row.key || '—'})`, 'error');
             keys.push(row.key);
         }
 
@@ -123,19 +123,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         button.classList.add('px-loading-inline');
-        const headers = {'Content-Type': 'application/json', 'X-WP-Nonce': PDS_WP_KEY.nonce};
-        fetch(`${PDS_WP_KEY.root}options`, {headers, credentials: 'same-origin'}).then(response => response.json()).then(data => {
-            const meta = data.pds_parts_meta && typeof data.pds_parts_meta === 'object' && !Array.isArray(data.pds_parts_meta) ? {...data.pds_parts_meta} : {};
+        const headers = {'Content-Type': 'application/json', 'X-WP-Nonce': PHENIX_WP_KEY.nonce};
+        fetch(`${PHENIX_WP_KEY.root}options`, {headers, credentials: 'same-origin'}).then(response => response.json()).then(data => {
+            const meta = data.phenix_parts_meta && typeof data.phenix_parts_meta === 'object' && !Array.isArray(data.phenix_parts_meta) ? {...data.phenix_parts_meta} : {};
             if (keys.length) meta[editing.name] = {options};
             else delete meta[editing.name];
-            return fetch(`${PDS_WP_KEY.root}options`, {method: 'POST', headers, credentials: 'same-origin', body: JSON.stringify({...data, pds_parts_meta: meta})});
+            return fetch(`${PHENIX_WP_KEY.root}options`, {method: 'POST', headers, credentials: 'same-origin', body: JSON.stringify({...data, phenix_parts_meta: meta})});
         }).then(response => {
             if (!response.ok) throw new Error(`${response.status}`);
             PARTS[editing.name].site = options;
             render_list(document.querySelector('.pds-parts-search')?.value || '');
-            PdsAdmin.modal.close(form);
-            PdsAdmin.notify(__('Saved.', 'pds-blocks'), 'success');
-        }).catch(error => PdsAdmin.notify(`${__('Not saved.', 'pds-blocks')} ${error.message}`, 'error'))
+            PhenixAdmin.modal.close(form);
+            PhenixAdmin.notify(__('Saved.', 'pds-blocks'), 'success');
+        }).catch(error => PhenixAdmin.notify(`${__('Not saved.', 'pds-blocks')} ${error.message}`, 'error'))
           .finally(() => button.classList.remove('px-loading-inline'));
     };
 

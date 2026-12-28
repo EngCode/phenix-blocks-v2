@@ -59,7 +59,7 @@ const PhenixIcons = (props) => {
     const lastRequest = useRef(0);
     const loadIcons = useCallback((file, setType, setIcon, version, family, types, isUI) => {
         const request = ++lastRequest.current;
-        fetch(`${PDS_WP_KEY.json}/${file}`).then((res) => res.json()).then((json) => {
+        fetch(`${PHENIX_WP_KEY.json}/${file}`).then((res) => res.json()).then((json) => {
             if (request !== lastRequest.current) return;
             const newIconsList = json.icons || [];
             const pages = {};
@@ -92,7 +92,7 @@ const PhenixIcons = (props) => {
     //===> Fetch Data When Render <===//
     useEffect(() => {
         apiFetch({ path: "pds-blocks/v2/options" }).then((options) => {
-            let iconFont = options.pds_icon_font || "fontawesome-7-free";
+            let iconFont = options.phenix_icon_font || "fontawesome-7-free";
             let family = iconFamily(iconFont);
             let isUI = family === "ui-icons";
             let version = isUI ? iconFont : faVersion(iconFont);
@@ -155,7 +155,7 @@ const PhenixIcons = (props) => {
 
         //===> Font Awesome: reload JSON for new weight <===//
         apiFetch({ path: "pds-blocks/v2/options" }).then((opts) => {
-            let iconFont = opts.pds_icon_font || "fontawesome-7-free";
+            let iconFont = opts.phenix_icon_font || "fontawesome-7-free";
             let newFile = iconsFile(iconFont, newType);
             
             // Default icon for each weight

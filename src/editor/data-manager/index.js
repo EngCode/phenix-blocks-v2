@@ -6,7 +6,7 @@
  *
  * Data Manager in the Site Editor (PB-547): a sidebar with the Data Manager sections; each opens the admin
  * Data Manager page (embed view, same forms and same save) in a full-screen window. Loaded for admins
- * (manage_options) in the Site Editor only, by pds_data_manager_editor_assets() in inc/pds-assets.php.
+ * (manage_options) in the Site Editor only, by phenix_data_manager_editor_assets() in inc/pds-assets.php.
 */
 
 /*====> 01 - Imports and Sections <====*/
@@ -27,19 +27,19 @@ const SECTIONS = [
     {slug: 'pds-locations',   title: __('Menu Locations', 'pds-blocks'), text: __('Navigation menu locations.', 'pds-blocks')},
 ];
 
-const PAGE_URL = (window.PdsDataManager?.url || 'admin.php?page=pds-data-collection&pds-embed=1');
+const PAGE_URL = (window.PhenixDataManager?.url || 'admin.php?page=phenix-data-collection&phenix-embed=1');
 
 /*====> 02 - Data Manager Window <====*/
 const DataManagerWindow = ({section, onClose}) => {
     const changed = useRef(false);
 
-    //===> Messages From the Page (pds_data_manager_embed() posts them): a save, or Escape with no form open <===//
+    //===> Messages From the Page (phenix_data_manager_embed() posts them): a save, or Escape with no form open <===//
     //===> The Site Editor is isolated (Document-Isolation-Policy), so the page cannot be scripted from here <===//
     const frame = useRef(null);
     useEffect(() => {
         const on_message = (event) => {
             if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
-            if (event.data?.source !== 'pds-data-manager') return;
+            if (event.data?.source !== 'phenix-data-manager') return;
             if (event.data.type === 'saved') changed.current = true;
             if (event.data.type === 'escape') onClose(changed.current);
         };
@@ -68,8 +68,8 @@ const DataManagerSidebar = () => {
     };
 
     return (<>
-        <PluginSidebarMoreMenuItem target="pds-data-manager" icon="database">{__('Data Manager', 'pds-blocks')}</PluginSidebarMoreMenuItem>
-        <PluginSidebar name="pds-data-manager" title={__('Data Manager', 'pds-blocks')} icon="database">
+        <PluginSidebarMoreMenuItem target="phenix-data-manager" icon="database">{__('Data Manager', 'pds-blocks')}</PluginSidebarMoreMenuItem>
+        <PluginSidebar name="phenix-data-manager" title={__('Data Manager', 'pds-blocks')} icon="database">
             <PanelBody>
                 <p className="pds-data-manager-intro">{__('The same Data Manager as Design System → Data Manager. Changes are saved for the whole site.', 'pds-blocks')}</p>
                 {SECTIONS.map(item => <div key={item.slug} className="pds-data-manager-item" style={{marginBlockEnd: '12px'}}>
@@ -83,4 +83,4 @@ const DataManagerSidebar = () => {
 };
 
 /*====> 04 - Register <====*/
-registerPlugin('pds-data-manager', {render: DataManagerSidebar, icon: 'database'});
+registerPlugin('phenix-data-manager', {render: DataManagerSidebar, icon: 'database'});

@@ -4,10 +4,10 @@
 > How the code works is in the internals pages in `wiki/` (published as the [GitHub wiki](https://github.com/EngCode/phenix-blocks-v2/wiki)). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-24
+- **Last updated:** 2026-12-28
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
-  - `main` is the v2 line (current version 2.0.0).
+  - `main` is the v2 line (current version 2.0.1).
   - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks). 1.9.3 is its last planned release; only a must-fix problem on running sites gets another one (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
@@ -31,8 +31,8 @@ Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships
 |---|---|
 | Plugin file | `pds-blocks.php` |
 | Text domain | `pds-blocks` |
-| Prefixes | classes `PDS_`; functions `pds_` |
-| JS globals | `window.Phenix`, `window.PhenixBlocks`, `PDS_WP_KEY`, `window.PdsAdmin` |
+| Prefixes | functions, options, hooks `phenix_`; classes `Phenix_`; constants `PHENIX_`; handles and admin page slugs `phenix-` |
+| JS globals | `window.Phenix`, `window.PhenixBlocks`, `PHENIX_WP_KEY`, `window.PhenixAdmin` |
 | Requires (v2) | WordPress 7.0+, PHP 8.0+, Node 20+ for builds |
 
 ## 2. Where to read before you change something
@@ -42,7 +42,7 @@ Phenix Blocks is the WordPress plugin half of the Phenix Design System. It ships
 | anything, the first time | `Architecture.md`: repository map, request flow, what loads where |
 | a build script, CI, a release | `Build-and-Release.md` |
 | a block, its markup or registration | `Blocks.md` |
-| how attributes become classes | `Renderer.md` (JS `OptionsRenderer` and PHP `pds_blocks_options_render()` must change together) |
+| how attributes become classes | `Renderer.md` (JS `OptionsRenderer` and PHP `phenix_blocks_options_render()` must change together) |
 | an editor control or option set | `Editor-Controls.md` |
 | assets, fonts, icon fonts | `Assets-and-Fonts.md` |
 | SCSS | `Sass.md` |
@@ -67,9 +67,9 @@ User and theme-developer docs are on the VitePress site in `docs/`; the referenc
 
 **Blocks**
 - Every block uses `apiVersion: 3`; the canvas is an iframe.
-- Register blocks only through `pds_blocks_list()`. Don't add `register_block_type()` or `wp_enqueue_script()` calls elsewhere.
+- Register blocks only through `phenix_blocks_list()`. Don't add `register_block_type()` or `wp_enqueue_script()` calls elsewhere.
 - Changing a static block's saved markup needs a deprecation, and a validation run on real content.
-- **Render callbacks.** They return strings and close every output buffer. They escape every attribute value, and pass template-part names through `pds_blocks_template_slug()`. Block attributes come from Contributors, so treat them as untrusted.
+- **Render callbacks.** They return strings and close every output buffer. They escape every attribute value, and pass template-part names through `phenix_blocks_template_slug()`. Block attributes come from Contributors, so treat them as untrusted.
 
 **Security** (non-negotiable)
 - Escape all output.
@@ -144,16 +144,16 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 
 ### Gotchas
 
-- **Names.** Every option, function, AJAX action and hook starts with `pds_`, every handle with `pds-` (the `phenix` and `phenix-utils` handles stay: themes depend on them). The names without a prefix (up to 1.9.0) live only in `pds_option_renames()` (`inc/pds-options.php`), which copies old settings once per site, and in `inc/pds-legacy.php` (GitHub package), whose stand-ins keep older themes working. Don't use an old name in the plugin, and add a stand-in there when a public name changes. `scripts/scan-old-names.php` finds old names in a theme.
-- **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php`, no import of unregistered post types and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
+- **Names.** Since 2.0.1 (owner, 2026-12-27) every option, function, AJAX action and hook starts with `phenix_`, classes with `Phenix_`, constants with `PHENIX_`, handles and admin page slugs with `phenix-`. Never `pds_`: WordPress.org asks for four letters or more. These keep `pds`: the text domain, the plugin folder and file names, CSS classes and element IDs, the REST namespace `pds-blocks/v2`, the ability and pattern names (`pds-blocks/…`), and the methods and event on `window.Phenix` (`pds_add_to_cart()`, `pds_cart_updated` …). Old names (`pds_` up to 2.0.0, none before 1.9.1) live only in `phenix_option_renames()` (`inc/pds-options.php`), which copies old settings once per site, and in `inc/pds-legacy.php` and `inc/pds-legacy-functions.php` (GitHub package), whose stand-ins keep older themes working. The list there is closed: a new name needs no stand-in; when a public `phenix_` name changes, add one. `scripts/scan-old-names.php` finds old names in a theme.
+- **WordPress.org package.** It has no Custom Code block (owner, 2026-12-22, after the WordPress.org review), no `inc/pds-legacy.php` or `inc/pds-legacy-functions.php`, no import of unregistered post types and no `languages/`; `scripts/build-wporg.mjs` removes them. No remote images or scripts in code, no inline `<style>`/`<script>` tags in PHP: enqueue them.
 - **1.x updater and WordPress versions.** The 1.6.0 updater does not pass the new release's minimum WordPress version, so 1.x sites on older WordPress are offered new releases anyway. Keep 1.x code working on WordPress 6.8 (no 7.0-only APIs without a fallback), but don't run 6.x test servers (maintainer, 2026-12-17).
 - **Saved menus.** Dynamic Menu Custom Items (and menus copied with Edit the Items Here) are saved in the page; changes to the WordPress menu show only after Refresh from Menu and a save. Open/close uses the Phenix menu script, and stays on it (see Front end in §3).
 
-- **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`pds_three_utils_url` filter). Without it, the viewer does nothing.
+- **3D viewer.** The Media Element 3D viewer needs a `three-utils.js` from a 3D add-on (`phenix_three_utils_url` filter). Without it, the viewer does nothing.
 - **Custom spacing in the editor.** The collector prints on the front end only; the editor builds the same CSS in `PhenixBlocks.customSpacing()` (`src/blocks/pds-helpers.js`). Change both together.
-- **Old option values.** Block and core-block on/off options (`*_block`, `pds_core_*`) and `pds_admin_style` were removed in v2. Their stored values stay unused.
+- **Old option values.** Block and core-block on/off options (`*_block`, `phenix_core_*`) and `phenix_admin_style` were removed in v2. Their stored values stay unused.
 - **Image sizes after a rollback.** Running 1.x before 1.7.0 zeroes the core image sizes. v2 repairs them once, on the first update from 1.9.0 or older, not after a later rollback.
-- **Settings groups.** Each settings page (`pds-admin`, `pds-optimization`, `pds-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`pds_get_options_list()`).
+- **Settings groups.** Each settings page (`phenix-admin`, `phenix-optimization`, `phenix-data-collection`) posts to `options.php` with its own group, and `options.php` empties every option of that group missing from the form. An option belongs to the group of the page that shows it (`phenix_get_options_list()`).
 - **MixItUp.** `assets/lib/mixitup.min.js` needs a commercial licence for commercial use, and nothing loads it. Filtering uses Phenix `gridFilter()` (PB-124).
 - **Updates for old v1 sites.** Sites on 1.3–1.5.8 have no updater. They need one manual install of a current 1.x (1.7.0 or later).
 

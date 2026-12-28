@@ -8,14 +8,14 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'Ready to start your project?' => _x('Ready to start your project?', 'pattern text', 'pds-blocks'),
 	'Tell us about the project and we reply within one working day.' => _x('Tell us about the project and we reply within one working day.', 'pattern text', 'pds-blocks'),
 	'Contact us' => _x('Contact us', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"Call to action band"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":70,"pdb-md":70},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-70 pdb-md-70"><div class=" container-xl"><!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y align-between"},"typography":{"color":"color-white"},"style":{"support":["enable-padding","enable-radius"],"pdt":40,"pdb":40,"pds":30,"pde":30,"pds-md":50,"pde-md":50,"radius":"radius-xl","background":{"type":"gradient","rotate":"bg-grade-45","value":"bg-grade-primary-secondary"}}} -->
 <div class="wp-block-phenix-group color-white pdt-40 pdb-40 pds-30 pde-30 pds-md-50 pde-md-50 radius-xl bg-grade-primary-secondary bg-grade-45  flexbox align-center-y align-between"><!-- wp:phenix/group {"style":{"support":["enable-margin"],"mb":20,"mb-lg":0,"me":30}} -->
@@ -33,4 +33,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

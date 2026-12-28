@@ -33,7 +33,7 @@ const admin = (address, then = async () => {}, more = {}) => ({ ...more, run: as
     await page.evaluate(() => document.activeElement?.blur());
     await page.waitForTimeout(700);
 } });
-const dataManager = (tab, then) => admin(`admin.php?page=pds-data-collection#${tab}`, async page => {
+const dataManager = (tab, then) => admin(`admin.php?page=phenix-data-collection#${tab}`, async page => {
     await page.locator(`.nav-tab[href="#${tab}"]`).click();
     if (tab !== 'pds-locations') await page.locator('.pds-dm-list:visible > *').first().waitFor({ timeout: 20000 });
     if (then) await then(page);
@@ -87,10 +87,10 @@ export const screens = {
         ['column', { size: '12', responsive: { 'size-md': '6' } }, [['text', { content: 'We build', type: 'headline', tagName: 'h2' }], ['button', { label: 'Talk to us' }]]],
     ]]]]] })),
     //===> Settings <===//
-    'settings/design-fonts': admin('admin.php?page=pds-admin'),
-    'settings/loading-screen': admin('admin.php?page=pds-admin', page => page.locator('.nav-tab, [role=tab]').filter({ hasText: 'Loading Screen' }).click()),
-    'settings/optimization': admin('admin.php?page=pds-optimization'),
-    'settings/image-sizes': admin('admin.php?page=pds-optimization', page => page.locator('.nav-tab, [role=tab]').filter({ hasText: 'Image Sizes' }).click()),
+    'settings/design-fonts': admin('admin.php?page=phenix-admin'),
+    'settings/loading-screen': admin('admin.php?page=phenix-admin', page => page.locator('.nav-tab, [role=tab]').filter({ hasText: 'Loading Screen' }).click()),
+    'settings/optimization': admin('admin.php?page=phenix-optimization'),
+    'settings/image-sizes': admin('admin.php?page=phenix-optimization', page => page.locator('.nav-tab, [role=tab]').filter({ hasText: 'Image Sizes' }).click()),
     'settings/menus': admin('nav-menus.php'),
     //===> The Site Editor <===//
     'theme/site-editor': siteEditor(''),
@@ -128,10 +128,10 @@ export const screens = {
     }),
     //===> Data Manager <===//
     'data-manager/post-types': dataManager('pds-types'),
-    'data-manager/post-type-form': dataManager('pds-types', advanced('pds_types', 'Projects')),
+    'data-manager/post-type-form': dataManager('pds-types', advanced('phenix_types', 'Projects')),
     'data-manager/taxonomies': dataManager('pds-taxonomy'),
-    'data-manager/taxonomy-form': dataManager('pds-taxonomy', advanced('pds_taxonomies', 'Industries')),
+    'data-manager/taxonomy-form': dataManager('pds-taxonomy', advanced('phenix_taxonomies', 'Industries')),
     'data-manager/custom-fields': dataManager('pds-metabox'),
-    'data-manager/field-builder': dataManager('pds-metabox', async page => { await advanced('pds_metabox', 'Project Details')(page); await page.waitForTimeout(800); }),
+    'data-manager/field-builder': dataManager('pds-metabox', async page => { await advanced('phenix_metabox', 'Project Details')(page); await page.waitForTimeout(800); }),
     'data-manager/menu-locations': dataManager('pds-locations'),
 };

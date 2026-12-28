@@ -6,7 +6,7 @@ source: https://phenix-projects.test/blog/design-docs/icons-libraries/
 
 # Icon Fonts
 
-The plugin bundles six icon fonts in `assets/webfonts/`. Choose the site's font under **Design System → Design Fonts → Icons Font** (the `pds_icon_font` option). The chosen font's stylesheet loads on the front end and in the editor, and its name is written to `--icons-font` (see [CSS Customize](/design-system/getting-started/css-customize)).
+The plugin bundles six icon fonts in `assets/webfonts/`. Choose the site's font under **Design System → Design Fonts → Icons Font** (the `phenix_icon_font` option). The chosen font's stylesheet loads on the front end and in the editor, and its name is written to `--icons-font` (see [CSS Customize](/design-system/getting-started/css-customize)).
 
 | Option | Classes | Weights |
 |---|---|---|

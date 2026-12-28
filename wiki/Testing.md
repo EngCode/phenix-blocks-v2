@@ -38,9 +38,9 @@ The editor is tested automatically by the saved-block check (PB-263) and the edi
 
 `npm run test:site` runs against the same `npm run test:server` site (WordPress Playground on SQLite, `WP_DEBUG` on, blueprint `tests/blueprint.json`). CI runs it after the saved-block check, in the **WordPress checks (Playground)** job. Script: `scripts/tests/site-checks.mjs`.
 
-- **Activation and options.** `GET /pds-blocks/v2/options` as the administrator returns the bundled defaults (`assets/json/pds-defaults.json`) and never `pds_gfonts_api_key`; a visitor gets 401.
+- **Activation and options.** `GET /pds-blocks/v2/options` as the administrator returns the bundled defaults (`assets/json/pds-defaults.json`) and never `phenix_gfonts_api_key`; a visitor gets 401.
 - **Rendering.** Each fixture is published as a page and opened as a visitor: it must answer 200, print no PHP error, warning, notice or deprecation, and leave no `<!-- wp:phenix/` comment unrendered. This covers the dynamic blocks (query, taxonomies, navigation, logo, page head, theme part, custom code) through their PHP render callbacks.
-- **Spacing collector.** A group with `pdt: 12`, `pdt-md: 20` and `mb: 7` must get CSS for all three in the inline CSS of the `pds-custom-spacing` style, the responsive scale value included (PB-256).
+- **Spacing collector.** A group with `pdt: 12`, `pdt-md: 20` and `mb: 7` must get CSS for all three in the inline CSS of the `phenix-custom-spacing` style, the responsive scale value included (PB-256).
 
 Because Playground runs WordPress on SQLite, the same run shows the plugin works on SQLite sites such as WordPress Studio.
 
@@ -55,6 +55,10 @@ Because Playground runs WordPress on SQLite, the same run shows the plugin works
 It does not click through the controls in the sidebar, and it does not check how an option looks. Those stay manual.
 
 ## Renderer golden tests
+
+`test:site` and `test:editor` also run on the unzipped WordPress.org package: mount it as `plugins/phenix-blocks` in a Playground server, and give the address with `--url` (`test:site` also needs `--wporg`, which leaves out the Custom Code block and the old names).
+
+`npm run test:php` (`-- --old <folder>` updates a site from an older version, `-- --woo <folder>` adds WooCommerce, `-- --plugin <folder>` tests an unzipped package) runs PHP checks on fresh WordPress Playground sites (no server needed, under a minute): a new site and an existing site (what the optimizer changes, the stored switches), a site from 1.9.0, a theme with old names, CSS values and custom fonts, Posts Query URL parameters, custom field saving (lists, repeaters, private fields, backslashes), an import/export round trip and the settings cleaning. `-- --old <folder of an older version>` adds an update from that version, `-- --only new` runs one site, `-- --plugin <folder>` checks another build. Scripts: `scripts/tests/php-checks.mjs` and `php-checks.php`; any PHP warning fails a run.
 
 `npm run test:renderer` runs the JavaScript `OptionsRenderer` in Node (no WordPress, no browser, under a second) and compares its output with stored results. CI runs it in the **Build and checks** job.
 

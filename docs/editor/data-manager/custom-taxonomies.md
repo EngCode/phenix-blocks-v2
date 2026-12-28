@@ -43,4 +43,4 @@ Each item is a row: its icon, label and key, what it is linked to, an **Enabled*
 
 **Search** filters the list by label or key. Every save reloads the page, because WordPress registers taxonomies on the next request. The key can't be changed in the full form after the item is saved; saving it under a new key would add a second item.
 
-Taxonomies can be exported and imported as JSON. For developers: `pds_tax_create()`.
+Taxonomies can be exported and imported as JSON. For developers: `phenix_tax_create()`.

@@ -47,7 +47,7 @@ The colour picker needs the preset colours in the shell: `_phenix-controls.scss`
 | large | `-lg` | 1200px |
 | xlarge | `-xl` | 1400px |
 
-The mixins are `xSmall()`, `small()`, `medium()`, `large()` and `xlarge()`. Each takes an optional `'down'` / `'max'` flow. `PDS_Spacing_Collector` uses the same widths; keep the two in sync. Adding or renaming a breakpoint is a maintainer decision.
+The mixins are `xSmall()`, `small()`, `medium()`, `large()` and `xlarge()`. Each takes an optional `'down'` / `'max'` flow. `Phenix_Spacing_Collector` uses the same widths; keep the two in sync. Adding or renaming a breakpoint is a maintainer decision.
 
 ## Spacing scale
 

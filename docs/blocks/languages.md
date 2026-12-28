@@ -41,7 +41,7 @@ With no translation plugin and no list of your own, the editor shows sample lang
 ## Notes
 
 - Flags are the images of the translation plugin; the plugin loads none of its own. Languages of your own list have no flag.
-- Developers can change the list with the `pds_languages` filter.
+- Developers can change the list with the `phenix_languages` filter.
 
 ## Output
 
@@ -64,7 +64,7 @@ With no translation plugin and no list of your own, the editor shows sample lang
 |---|---|
 | Name | `phenix/languages` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_languages_render` in `src/blocks/languages/index.php`) |
+| Rendering | dynamic (PHP: `phenix_languages_render` in `src/blocks/languages/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | [Language Button](./language-button.md), [Language List](./language-list.md) |

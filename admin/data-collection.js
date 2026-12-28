@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', ready => {
-    //===> Bind an event to every element matching a selector (window.PdsAdmin comes from admin/scripts.js) <===//
+    //===> Bind an event to every element matching a selector (window.PhenixAdmin comes from admin/scripts.js) <===//
     const onAll = (selector, event, callback) => document.querySelectorAll(selector).forEach(element => element.addEventListener(event, callback));
 
     //===> Get Options Method <===//
     async function get_options() {
         //===> Connect to the API <===//
-        const response = await fetch(`${PDS_WP_KEY.root}options`, {
+        const response = await fetch(`${PHENIX_WP_KEY.root}options`, {
             method : 'GET', //===> [GET, POST, PUT, DELETE].
             headers: {      //===> WP Cookies Auth
                 "Content-Type": "application/json",
-                "X-WP-Nonce": PDS_WP_KEY.nonce
+                "X-WP-Nonce": PHENIX_WP_KEY.nonce
             },
             credentials: "same-origin",
         });
@@ -24,10 +24,10 @@ document.addEventListener('DOMContentLoaded', ready => {
         let data = {...options};
 
         //===> Connect to the API <===//
-        const response = await fetch(`${PDS_WP_KEY.root}options`, {
+        const response = await fetch(`${PHENIX_WP_KEY.root}options`, {
             method : 'POST', //===> [GET, POST, PUT, DELETE].
             headers: {       //===> WP Cookies Auth
-                "X-WP-Nonce"   : PDS_WP_KEY.nonce,
+                "X-WP-Nonce"   : PHENIX_WP_KEY.nonce,
                 "Content-Type" : "application/json",
             },
             credentials: "same-origin",
@@ -55,21 +55,21 @@ document.addEventListener('DOMContentLoaded', ready => {
 
     //====> Data Lists (PB-542): what each row shows and which quick options it has <====//
     const ROWS = {
-        pds_types: {
+        phenix_types: {
             icon    : item => `dashicons dashicons-${esc(item.menu_icon || 'admin-post')}`,
             meta    : item => chips(item.taxonomies, __('No taxonomies', 'pds-blocks')),
             quick   : [['label', __('Label', 'pds-blocks')], ['label-singular', __('Singular Label', 'pds-blocks')], ['menu_icon', __('Menu Icon', 'pds-blocks')]],
             toggles : [['hierarchical', __('Hierarchical', 'pds-blocks')]],
             status  : true,
         },
-        pds_taxonomies: {
+        phenix_taxonomies: {
             icon    : () => 'pxi-stack',
             meta    : item => chips(item.post_types, __('No post types', 'pds-blocks')),
             quick   : [['label', __('Label', 'pds-blocks')], ['label-singular', __('Singular Label', 'pds-blocks')]],
             toggles : [['hierarchical', __('Hierarchical', 'pds-blocks')]],
             status  : true,
         },
-        pds_metabox: {
+        phenix_metabox: {
             icon    : () => 'pxi-pencil',
             meta    : item => `<span class="pds-dm-chip is-count">${esc(asList(item.fields).length)} ${esc(__('fields', 'pds-blocks'))}</span>` + chips(asList(item.post_types).length ? item.post_types : item.taxonomies, __('No location', 'pds-blocks')),
             quick   : [['label', __('Group Title', 'pds-blocks')]],
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 </div>
                 <div class="pds-dm-meta">${row.meta(item)}</div>
                 ${row.status ? `<label class="small option-control pds-dm-status" data-type="switch" title="${esc(__('Enabled', 'pds-blocks'))}">
-                    <input type="checkbox" name="item-status" aria-label="${esc(__('Enabled', 'pds-blocks'))}: ${label}" ${(type === 'pds_metabox' ? item.enable !== false : item.enable) ? 'checked' : ''} /><span class="switch"></span>
+                    <input type="checkbox" name="item-status" aria-label="${esc(__('Enabled', 'pds-blocks'))}: ${label}" ${(type === 'phenix_metabox' ? item.enable !== false : item.enable) ? 'checked' : ''} /><span class="switch"></span>
                 </label>` : ''}
                 <div class="pds-dm-actions">
                     <button type="button" class="quick-item btn tiny light radius-sm" aria-expanded="false">${esc(__('Quick Edit', 'pds-blocks'))}</button>
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     </li>`;
     //===> Success Notification <===//
     const data_success = (message) => {
-        PdsAdmin.notify(message, "success");
+        PhenixAdmin.notify(message, "success");
     };
 
     //===> Create New Item Method <===//
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> if the Field is Multiple Select <===//
         if (control.tagName === "SELECT" && control.getAttribute('multiple') !== null) {
             //===> Get and Filter Data <===//
-            let array_val = PdsAdmin.selectValues(control);
+            let array_val = PhenixAdmin.selectValues(control);
 
             //===> Set Data <===//
             control_value = array_val;
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                 if (!control.multiple) control.value = control_data;
 
                 //===> Redraw the Phenix select <===//
-                PdsAdmin.refreshSelect(control);
+                PhenixAdmin.refreshSelect(control);
             }
             //===> Textarea Controls <===//
             else if (control_tag === 'TEXTAREA') {
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', ready => {
                     option.selected = isDefault;
                 });
                 if (!control.multiple && !control.querySelector('option[data-default]')) control.value = "";
-                PdsAdmin.refreshSelect(control);
+                PhenixAdmin.refreshSelect(control);
             }
     
             //===> Textarea Controls <===//
@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
         //===> Draw the Page <===//
         state.page = Math.min(state.page, pages);
-        const template = type === 'pds_menu_locations' ? location_template : (item) => item_row(type, item);
+        const template = type === 'phenix_menu_locations' ? location_template : (item) => item_row(type, item);
         list.innerHTML = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(template).join('');
         icon_pickers(list);
 
@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
     //===> Load the Lists from the Options <===//
     const load_lists = () => get_options().then(options => {
-        ['pds_types', 'pds_taxonomies', 'pds_metabox', 'pds_menu_locations'].forEach(type => {
+        ['phenix_types', 'phenix_taxonomies', 'phenix_metabox', 'phenix_menu_locations'].forEach(type => {
             LISTS[type] = {items: asList(options[type]).filter(item => item && typeof item === 'object'), page: LISTS[type]?.page || 1, query: LISTS[type]?.query || ''};
             render_list(type);
         });
@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded', ready => {
             setTimeout(() => window.location.reload(), 400);
         }).catch(error => {
             busy?.classList.remove('px-loading-inline');
-            PdsAdmin.notify(`${__('The data was not saved.', 'pds-blocks')} (${error.message})`, 'error');
+            PhenixAdmin.notify(`${__('The data was not saved.', 'pds-blocks')} (${error.message})`, 'error');
         });
     };
 
@@ -446,15 +446,15 @@ document.addEventListener('DOMContentLoaded', ready => {
               form_Controls = form_controls(data_form);
 
         //===> Validate Form (native constraint checks, invalid controls get .error) <===//
-        if (!PdsAdmin.validate(form_Controls)) return;
+        if (!PhenixAdmin.validate(form_Controls)) return;
         const new_item = createNewItem(form_Controls);
-        if (!new_item.name) return PdsAdmin.notify(__('The name (key) is required.', 'pds-blocks'), 'error');
+        if (!new_item.name) return PhenixAdmin.notify(__('The name (key) is required.', 'pds-blocks'), 'error');
 
         delete new_item.null; //===> left by unnamed controls in older versions <===//
 
         //===> Custom Fields: the fields come from the builder <===//
-        if (data_type === 'pds_metabox' && window.PdsFieldBuilder) {
-            const fields = window.PdsFieldBuilder.read(data_form);
+        if (data_type === 'phenix_metabox' && window.PhenixFieldBuilder) {
+            const fields = window.PhenixFieldBuilder.read(data_form);
             if (!fields) return;
             new_item.fields = fields;
         }
@@ -495,7 +495,7 @@ document.addEventListener('DOMContentLoaded', ready => {
     const quick_save = (trigger) => {
         const {row, type, name} = row_data(trigger),
               controls = row.querySelectorAll('[data-quick]');
-        if (!PdsAdmin.validate(controls)) return;
+        if (!PhenixAdmin.validate(controls)) return;
         const changes = {};
         controls.forEach(control => changes[control.getAttribute('data-quick')] = control.type === 'checkbox' ? control.checked : control.value.trim());
         save_items(type, items => items.map(item => item.name === name ? {...item, ...changes} : item), __('Saved.', 'pds-blocks'), row);
@@ -514,7 +514,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         if (!data_form) return;
         dataItem = {};
         reset_controls(form_controls(data_form), data_form);
-        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, []);
+        if (type === 'phenix_metabox') window.PhenixFieldBuilder?.load(data_form, []);
         refresh_icon_pickers(data_form);
         form_mode(data_form, false);
     };
@@ -531,13 +531,13 @@ document.addEventListener('DOMContentLoaded', ready => {
         dataItem = item;
 
         //===> Custom Fields: the builder shows the group's fields <===//
-        if (type === 'pds_metabox') window.PdsFieldBuilder?.load(data_form, item.fields);
+        if (type === 'phenix_metabox') window.PhenixFieldBuilder?.load(data_form, item.fields);
 
         //===> Fill the Controls and Show the Form <===//
         update_controls(form_controls(data_form));
         refresh_icon_pickers(data_form);
         form_mode(data_form, true);
-        PdsAdmin.modal.open(data_form);
+        PhenixAdmin.modal.open(data_form);
     };
 
     //===> Reset Item Method <===//
@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', ready => {
 
         //===> Get Data from Rest-API <===//
         get_options().then(options => {
-            options.pds_reset = data_target;
+            options.phenix_reset = data_target;
             return update_options(options);
         }).then(() => {
             data_success(__('The data has been reset.', 'pds-blocks'));
@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         const target = event.target.closest('button');
         if (!target) return;
         if (target.matches('.pds-dm-add')) return new_item_form(target.getAttribute('data-modal').replace(/_form$/, ''));
-        if (!target.closest('.pds-dm-list, .pds_menu_locations_list, .data-pagination')) return;
+        if (!target.closest('.pds-dm-list, .phenix_menu_locations_list, .data-pagination')) return;
         if (target.matches('.remove-item')) return remove_item(target);
         if (target.matches('.edit-item')) return edit_item(target);
         if (target.matches('.quick-item')) return quick_item(target, target.getAttribute('aria-expanded') !== 'true');
@@ -727,16 +727,16 @@ document.addEventListener('DOMContentLoaded', ready => {
         const formData = new FormData();
 
         //===> WordPress AJAX action <===//
-        formData.append('action', 'pds_import_posts');
+        formData.append('action', 'phenix_import_posts');
 
         // Convert JSON data to string <===//
         formData.append('posts_data', JSON.stringify(data));
 
         //===> Nonce for security <===//
-        formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
+        formData.append('_ajax_nonce', PHENIX_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(PDS_WP_KEY.ajax, {
+        const response = await fetch(PHENIX_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",
@@ -787,16 +787,16 @@ document.addEventListener('DOMContentLoaded', ready => {
         const formData = new FormData();
 
         //===> WordPress AJAX action <===//
-        formData.append('action', 'pds_posts_remover');
+        formData.append('action', 'phenix_posts_remover');
 
         // Convert JSON data to string <===//
         formData.append('data', JSON.stringify(data));
 
         //===> Nonce for security <===//
-        formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
+        formData.append('_ajax_nonce', PHENIX_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(PDS_WP_KEY.ajax, {
+        const response = await fetch(PHENIX_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",
@@ -828,7 +828,7 @@ document.addEventListener('DOMContentLoaded', ready => {
         //===> Get the Post Type and the Mode <===//
         const wrapper = event.target.parentElement.closest(".posts-remover-wrapper"),
               post_type = wrapper.querySelector("[name='post_type']").value,
-              permanent = !!wrapper.querySelector("[name='pds_remove_permanently']")?.checked;
+              permanent = !!wrapper.querySelector("[name='phenix_remove_permanently']")?.checked;
         if (!post_type) return;
         //===> Ask First: this removes every post of the type <===//
         const question = permanent
@@ -845,16 +845,16 @@ document.addEventListener('DOMContentLoaded', ready => {
         const formData = new FormData();
 
         //===> WordPress AJAX action <===//
-        formData.append('action', 'pds_posts_exporter');
+        formData.append('action', 'phenix_posts_exporter');
 
         // Convert JSON data to string <===//
         formData.append('data', JSON.stringify(data));
 
         //===> Nonce for security <===//
-        formData.append('_ajax_nonce', PDS_WP_KEY.nonce);
+        formData.append('_ajax_nonce', PHENIX_WP_KEY.nonce);
 
         //===> Connect to the API <===//
-        const response = await fetch(PDS_WP_KEY.ajax, {
+        const response = await fetch(PHENIX_WP_KEY.ajax, {
             method: 'POST',
             body: formData,
             credentials: "same-origin",

@@ -31,7 +31,7 @@ require '/wordpress/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 WP_Filesystem();
-$zip = download_url('https://github.com/EngCode/phenix-blocks-v2/releases/download/v2.0.0/pds-blocks-2.0.0.zip');
+$zip = download_url('https://github.com/EngCode/phenix-blocks-v2/releases/download/v2.0.1/pds-blocks-2.0.1.zip');
 unzip_file($zip, WP_PLUGIN_DIR);
 activate_plugin('pds-blocks/pds-blocks.php');
 ```

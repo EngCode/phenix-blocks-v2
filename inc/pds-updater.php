@@ -15,10 +15,10 @@
 
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
-if (!class_exists('PDS_Updater')) :
-    class PDS_Updater {
+if (!class_exists('Phenix_Updater')) :
+    class Phenix_Updater {
         const REPO = 'EngCode/phenix-blocks-v2';
-        const CACHE = 'pds_updater_release';
+        const CACHE = 'phenix_updater_release';
         const CACHE_TIME = 12 * HOUR_IN_SECONDS;
         const RETRY_TIME = HOUR_IN_SECONDS;
 
@@ -26,7 +26,7 @@ if (!class_exists('PDS_Updater')) :
          * Plugin basename (folder/pds-blocks.php) and slug (folder name)
          * @return string
          */
-        public static function basename() { return plugin_basename(PDS_BLOCKS_PATH . 'pds-blocks.php'); }
+        public static function basename() { return plugin_basename(PHENIX_BLOCKS_PATH . 'pds-blocks.php'); }
         /**
          * The installed plugin folder name
          * @since Phenix Blocks 1.0
@@ -39,8 +39,8 @@ if (!class_exists('PDS_Updater')) :
          * @return bool
          */
         public static function includePrereleases() {
-            $option = get_option('pds_update_prerelease', null);
-            if ($option === null || $option === false) return str_contains(PDS_BLOCKS_VERSION, '-');
+            $option = get_option('phenix_update_prerelease', null);
+            if ($option === null || $option === false) return str_contains(PHENIX_BLOCKS_VERSION, '-');
             return $option === 'on';
         }
 
@@ -55,7 +55,7 @@ if (!class_exists('PDS_Updater')) :
 
             $response = wp_remote_get('https://api.github.com/repos/' . self::REPO . '/releases?per_page=30', array(
                 'timeout' => 10,
-                'headers' => array('Accept' => 'application/vnd.github+json', 'User-Agent' => 'pds-blocks-updater'),
+                'headers' => array('Accept' => 'application/vnd.github+json', 'User-Agent' => 'phenix-blocks-updater'),
             ));
 
             //===> Errors and rate limits: no update, try again in an hour <===//
@@ -75,7 +75,7 @@ if (!class_exists('PDS_Updater')) :
          */
         public static function pickRelease($releases) {
             if (!is_array($releases)) return null;
-            $major = (int) PDS_BLOCKS_VERSION;
+            $major = (int) PHENIX_BLOCKS_VERSION;
             $best = null;
 
             foreach ($releases as $release) {
@@ -83,21 +83,22 @@ if (!class_exists('PDS_Updater')) :
                 if (!empty($release['prerelease']) && !self::includePrereleases()) continue;
 
                 $version = ltrim((string) ($release['tag_name'] ?? ''), 'vV');
-                if ($version === '' || (int) $version !== $major) continue;
+                if (!preg_match('/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$/D', $version) || (int) $version !== $major) continue;
 
                 $package = '';
                 foreach ((array) ($release['assets'] ?? array()) as $asset) {
-                    if (preg_match('/^pds-blocks-[^\/]+\.zip$/', (string) ($asset['name'] ?? ''))) { $package = (string) $asset['browser_download_url']; break; }
+                    if (preg_match('/^pds-blocks-[^\/]+\.zip$/', (string) ($asset['name'] ?? ''))) { $package = (string) ($asset['browser_download_url'] ?? ''); break; }
                 }
-                if ($package === '') continue;
+                //===> Only a file of this repository's own releases <===//
+                if (stripos($package, 'https://github.com/' . self::REPO . '/releases/download/') !== 0) continue;
 
                 if ($best === null || version_compare($version, $best['version'], '>')) {
                     $best = array(
                         'version'   => $version,
                         'package'   => esc_url_raw($package),
                         'url'       => esc_url_raw((string) ($release['html_url'] ?? 'https://github.com/' . self::REPO . '/releases')),
-                        'notes'     => (string) ($release['body'] ?? ''),
-                        'published' => (string) ($release['published_at'] ?? ''),
+                        'notes'     => substr((string) ($release['body'] ?? ''), 0, 50000),
+                        'published' => sanitize_text_field((string) ($release['published_at'] ?? '')),
                     );
                 }
             }
@@ -112,7 +113,7 @@ if (!class_exists('PDS_Updater')) :
         public static function checkUpdate($update, $plugin_data, $plugin_file) {
             if ($plugin_file !== self::basename()) return $update;
             $release = self::latestRelease();
-            if (!$release || !version_compare($release['version'], PDS_BLOCKS_VERSION, '>')) return $update;
+            if (!$release || !version_compare($release['version'], PHENIX_BLOCKS_VERSION, '>')) return $update;
 
             return array(
                 'id'           => 'github.com/' . self::REPO,
@@ -132,12 +133,12 @@ if (!class_exists('PDS_Updater')) :
         public static function details($result, $action, $args) {
             if ($action !== 'plugin_information' || ($args->slug ?? '') !== self::slug()) return $result;
             $release = self::latestRelease();
-            $data = get_plugin_data(PDS_BLOCKS_PATH . 'pds-blocks.php', false, false);
+            $data = get_plugin_data(PHENIX_BLOCKS_PATH . 'pds-blocks.php', false, false);
 
             return (object) array(
                 'name'          => $data['Name'],
                 'slug'          => self::slug(),
-                'version'       => $release['version'] ?? PDS_BLOCKS_VERSION,
+                'version'       => $release['version'] ?? PHENIX_BLOCKS_VERSION,
                 'author'        => $data['Author'],
                 'homepage'      => $data['PluginURI'],
                 'requires'      => $data['RequiresWP'],
@@ -181,7 +182,7 @@ if (!class_exists('PDS_Updater')) :
             $wanted = trailingslashit($remote_source) . self::slug() . '/';
             if (trailingslashit($source) === $wanted) return $source;
             if (!$wp_filesystem || !$wp_filesystem->move($source, $wanted, true)) {
-                return new WP_Error('pds_updater_folder', __('Phenix Blocks: could not rename the update folder.', 'pds-blocks'));
+                return new WP_Error('phenix_updater_folder', __('Phenix Blocks: could not rename the update folder.', 'pds-blocks'));
             }
             return $wanted;
         }
@@ -192,18 +193,18 @@ if (!class_exists('PDS_Updater')) :
          */
         public static function rowLinks($links, $file) {
             if ($file !== self::basename() || !current_user_can('update_plugins')) return $links;
-            $url = wp_nonce_url(admin_url('admin-post.php?action=pds_check_updates'), 'pds_check_updates');
+            $url = wp_nonce_url(admin_url('admin-post.php?action=phenix_check_updates'), 'phenix_check_updates');
             $links[] = '<a href="' . esc_url($url) . '">' . esc_html__('Check for updates', 'pds-blocks') . '</a>';
             return $links;
         }
 
         /**
-         * admin-post.php?action=pds_check_updates: clear the cache, ask WordPress to check again, back to Plugins
+         * admin-post.php?action=phenix_check_updates: clear the cache, ask WordPress to check again, back to Plugins
          * @return void
          */
         public static function checkNow() {
             if (!current_user_can('update_plugins')) wp_die(esc_html__('Sorry, you are not allowed to update plugins.', 'pds-blocks'), 403);
-            check_admin_referer('pds_check_updates');
+            check_admin_referer('phenix_check_updates');
             self::clearCache();
             delete_site_transient('update_plugins');
             wp_update_plugins();
@@ -229,11 +230,11 @@ if (!class_exists('PDS_Updater')) :
             add_filter('plugins_api', array(__CLASS__, 'details'), 20, 3);
             add_filter('upgrader_source_selection', array(__CLASS__, 'keepFolderName'), 10, 4);
             add_filter('plugin_row_meta', array(__CLASS__, 'rowLinks'), 10, 2);
-            add_action('admin_post_pds_check_updates', array(__CLASS__, 'checkNow'));
-            add_action('update_option_pds_update_prerelease', function () { PDS_Updater::clearCache(); delete_site_transient('update_plugins'); });
-            add_action('add_option_pds_update_prerelease', function () { PDS_Updater::clearCache(); delete_site_transient('update_plugins'); });
+            add_action('admin_post_phenix_check_updates', array(__CLASS__, 'checkNow'));
+            add_action('update_option_phenix_update_prerelease', function () { Phenix_Updater::clearCache(); delete_site_transient('update_plugins'); });
+            add_action('add_option_phenix_update_prerelease', function () { Phenix_Updater::clearCache(); delete_site_transient('update_plugins'); });
         }
     }
 
-    PDS_Updater::init();
+    Phenix_Updater::init();
 endif;

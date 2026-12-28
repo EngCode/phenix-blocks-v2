@@ -11,12 +11,17 @@ The plugin's settings are under **Design System** in the dashboard menu, in two 
 
 ## Design Fonts
 
-- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin (Somar Sans and Somar Rounded), the theme's own fonts (each CSS file in the theme's `fonts/` folder, marked "Theme"; see below) and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched. The catalogue ships with the plugin, so the screen sends no request to Google; a site that sets its own Google Fonts API key (the `pds_gfonts_api_key` option) gets the live list instead.
+- **Primary Font** (headings), **Secondary Font** (body text) and **Style Font** (special cases), each with its own choice for RTL languages. The lists have the fonts bundled with the plugin (Somar Sans and Somar Rounded), the theme's own fonts (each CSS file in the theme's `fonts/` folder, marked "Theme"; see below) and, with **Enable Google Fonts** on, the Google Fonts catalogue; the long lists can be searched. The catalogue ships with the plugin, so the screen sends no request to Google; a site that sets its own Google Fonts API key (the `phenix_gfonts_api_key` option) gets the live list instead.
 - **Icons Font**: Font Awesome 5, 6 or 7 (free), UI Icons Rounded or Straight, or none. Front-end icons use this font; the editor's own interface always uses Font Awesome.
 
 **Theme fonts.** Put a font's files and a CSS file with its `@font-face` rules in the theme's `fonts/` folder (a child theme's folder is read first, then the parent's). The file name is the font's value and its name: `fonts/tajawal.css` is listed as **Tajawal (Theme)**, and its `@font-face` must use `font-family: "Tajawal"` (dashes become spaces, each word capitalised). The plugin loads the CSS file only when the font is chosen. This is where a site's licensed fonts go: the plugin bundles only fonts it is allowed to redistribute.
 
-**Custom fonts.** Under **Custom Fonts**, add a font with its name and the URL of a CSS file that holds its `@font-face` rules (a Google Fonts CSS link works too), then save. It is listed above as **Name (Custom)**, and the CSS loads only when the font is chosen. The name must be the `font-family` used in that CSS. A font name keeps only letters (Arabic too), digits, spaces, hyphens and underscores; other characters are removed when saved. Clear a font's name and save to remove it.
+**Custom fonts.** Under **Custom Fonts**, add a font with its name and the address of its font file, then save. It is listed above as **Name (Custom)**, and it loads only when the font is chosen.
+
+- The file is a `woff2`, `woff`, `ttf` or `otf` file, at an `https` address or in this site's uploads folder. The plugin writes the `@font-face` rule itself. A file on another site needs that server's permission to be used as a font (CORS).
+- One file is one weight, and the browser makes the bold from it. A variable font covers every weight when its file name contains `variable` or ends in `-vf`.
+- GitHub version only: the address of a CSS file with `@font-face` rules works too (a Google Fonts CSS link, for example), for a font with several files. The name must be the `font-family` used in that CSS. The WordPress.org version accepts font files only; for several files use the theme's `fonts/` folder.
+- A font name keeps only letters (Arabic too), digits, spaces, hyphens and underscores; other characters are removed when saved. Clear a font's name and save to remove it.
 
 The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--icons-font` variables (see [CSS Customize](/design-system/getting-started/css-customize)).
 
@@ -31,7 +36,7 @@ The choices set the `--primary-font`, `--secondary-font`, `--style-font` and `--
 ## Optimization
 
 The **Design System → Optimization** page has two tabs. **Optimization**:
-- **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Full-Width Phenix Sections, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name, Post Title as Missing Image Alt.
+- **Core Optimization:** Remove jQuery, Header Optimizer, GB Blocks Optimizer (core block styles), Remove Core Layout Styles, Full-Width Phenix Sections, Remove Admin Bar Top Spacing, Remove Menu IDs, Image Title, Alt and Caption from File Name, Post Title as Missing Image Alt, Excerpts, Archive Titles and Widgets Clean-up.
 - **Plugins Optimization:** Contact Form 7, Newsletter CSS, and Enable WooCommerce with WooCommerce JS / CSS (WooCommerce options work only when WooCommerce is active).
 - **Updates:** "Include pre-releases (alpha, beta)" and **Check for updates now**. Updates come from the plugin's GitHub releases.
 - **Other Options:** post excerpt length.

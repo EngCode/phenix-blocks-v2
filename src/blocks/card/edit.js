@@ -45,8 +45,8 @@ const queryType = (context = {}) => hasContext(context, 'phenix/usersQuery') ? '
 const CONTEXT_KEYS = {user: ['phenix/usersQuery', 'phenix/usersTemplatePart'], posts: ['phenix/postsQuery', 'phenix/postsTemplatePart'], terms: ['phenix/taxonomiesQuery', 'phenix/taxonomiesTemplatePart']};
 const RENDERERS = {user: 'users-query', posts: 'query', terms: 'taxonomies'};
 
-//===> REST Arguments from the Block Query (the editor preview; the front end uses pds_users_query_args()) <===//
-const REST_ORDERBY = {ID: 'id', login: 'slug', email: 'email', url: 'url', registered: 'registered_date', display_name: 'name'};
+//===> REST Arguments from the Block Query (the editor preview; the front end uses phenix_users_query_args()) <===//
+const REST_ORDERBY = {ID: 'id', login: 'slug', url: 'url', registered: 'registered_date', display_name: 'name'};
 const restQuery = (query = {}) => {
     const args = {per_page: Math.min(parseInt(query.number) || 10, 100), _fields: 'id,name,description,avatar_urls,link,url'};
     if (query.role?.length) args.roles = Array.isArray(query.role) ? query.role : [query.role];

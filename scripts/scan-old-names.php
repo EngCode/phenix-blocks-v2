@@ -1,10 +1,12 @@
 <?php
 /**
- * Finds the old Phenix Blocks names a theme or plugin still uses: functions, options, the cart action and style handles.
+ * Finds the old Phenix Blocks names a theme or plugin still uses: functions, classes, constants, options, hooks, AJAX actions,
+ * style and script handles, admin pages and JavaScript globals. That is every pds_ name of 2.0.0 and older, and the mixed names
+ * before them.
  * It only reads files, and needs no WordPress.
  *
  * Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--wporg] [--json]
- * --wporg reports what happens with the WordPress.org package, which has no inc/pds-legacy.php.
+ * --wporg reports what happens with the WordPress.org package, which has no inc/pds-legacy.php and inc/pds-legacy-functions.php.
  * A folder that holds several themes (wp-content/themes) is reported theme by theme.
  *
  * Each result is one of:
@@ -21,34 +23,31 @@
 if (PHP_SAPI !== 'cli') exit;
 
 //====> Old Names with a New One: inc/pds-legacy.php keeps them in the GitHub package <====//
-const PDS_SCAN_FUNCTIONS = array(
-    'pagination'             => 'pds_pagination',
-    'get_post_views'         => 'pds_get_post_views',
-    'get_pds_options_list'   => 'pds_get_options_list',
-    'create_pds_options'     => 'pds_create_options',
-    'get_product_price_data' => 'pds_get_product_price_data',
-    'woo_scripts_optimize'   => 'pds_woo_scripts_optimize',
-    'PxToREM'                => 'pds_px_to_rem',
-    'isObjectVal'            => 'pds_is_object_val',
-    'isBooleanVal'           => 'pds_is_boolean_val',
-    'isNormalValue'          => 'pds_is_normal_value',
-    'colsRender'             => 'pds_cols_render',
-    'px_query_render'        => 'pds_query_render',
-    'px_query_render_legacy' => 'pds_query_render_legacy',
-    'px_navigation_render'   => 'pds_navigation_render',
-    'px_head_render'         => 'pds_page_head_render',
-    'px_theme_part_render'   => 'pds_theme_part_render',
-    'px_logical_block_render'=> 'pds_logical_block_render',
-    'px_users_query_render'  => 'pds_users_query_render',
-    'px_custom_code_render'  => 'pds_custom_code_render',
-    'phenix_core'            => 'pds_core',
-    'phenix_assets'          => 'pds_assets',
-    'phenix_blocks'          => 'pds_blocks',
+const PHENIX_SCAN_FUNCTIONS = array(
+    'pagination'             => 'phenix_pagination',
+    'get_post_views'         => 'phenix_get_post_views',
+    'get_pds_options_list'   => 'phenix_get_options_list',
+    'create_pds_options'     => 'phenix_create_options',
+    'get_product_price_data' => 'phenix_get_product_price_data',
+    'woo_scripts_optimize'   => 'phenix_woo_scripts_optimize',
+    'PxToREM'                => 'phenix_px_to_rem',
+    'isObjectVal'            => 'phenix_is_object_val',
+    'isBooleanVal'           => 'phenix_is_boolean_val',
+    'isNormalValue'          => 'phenix_is_normal_value',
+    'colsRender'             => 'phenix_cols_render',
+    'px_query_render'        => 'phenix_query_render',
+    'px_query_render_legacy' => 'phenix_query_render_legacy',
+    'px_navigation_render'   => 'phenix_navigation_render',
+    'px_head_render'         => 'phenix_page_head_render',
+    'px_theme_part_render'   => 'phenix_theme_part_render',
+    'px_logical_block_render'=> 'phenix_logical_block_render',
+    'px_users_query_render'  => 'phenix_users_query_render',
+    'px_custom_code_render'  => 'phenix_custom_code_render',
 );
 
 //====> Functions Removed Earlier (up to 1.9.1), without a new name: only a theme last used with an older version calls them.
 //     get_field() and the_field() are left out: themes mean the functions of Advanced Custom Fields <====//
-const PDS_SCAN_REMOVED = array(
+const PHENIX_SCAN_REMOVED = array(
     'add_gltf_mime_types', 'adminbar_disable', 'blocks_optimizer', 'check_other_plugins', 'comments_styles', 'fix_gltf_mime_type_detection',
     'generate_post_content', 'head_optimize', 'pds_add_duplicate_button', 'pds_block_editor_icons', 'pds_blocks_panel',
     'pds_cdn_cookies_style', 'pds_copyrights_backlinks', 'pds_core_blocks_panel', 'pds_custom_meta_field', 'pds_dash_page', 'pds_dash_redirect',
@@ -61,36 +60,82 @@ const PDS_SCAN_REMOVED = array(
 );
 
 //====> Style and Script Handles <====//
-const PDS_SCAN_HANDLES = array(
-    'fontawesome'               => 'pds-icon-font',
-    'phenix-admin-pages-script' => 'pds-admin-pages',
-    'phenix-data-collection'    => 'pds-data-collection',
+const PHENIX_SCAN_HANDLES = array(
+    'fontawesome'               => 'phenix-icon-font',
+    'phenix-admin-pages-script' => 'phenix-admin-pages',
+    'pds-phenix-ui'             => 'phenix-ui',
+    'pds-icon-font'             => 'phenix-icon-font',
+    'pds-primary-font'          => 'phenix-primary-font',
+    'pds-secondary-font'        => 'phenix-secondary-font',
+    'pds-style-font'            => 'phenix-style-font',
+    'pds-admin'                 => 'phenix-admin',
+    'pds-admin-ui'              => 'phenix-admin-ui',
+    'pds-editor-canvas'         => 'phenix-editor-canvas',
+    'pds-admin-pages'           => 'phenix-admin-pages',
+    'pds-data-collection'       => 'phenix-data-collection',
+    'pds-field-builder'         => 'phenix-field-builder',
+    'pds-parts-options'         => 'phenix-parts-options',
+    'pds-loading-options'       => 'phenix-loading-options',
+    'pds-woocommerce'           => 'phenix-woocommerce',
+    'pds-blocks-logic'          => 'phenix-blocks-logic',
+    'pds-blocks-data'           => 'phenix-blocks-data',
+    'pds-blocks-legacy'         => 'phenix-blocks-legacy',
 );
 
+//====> Hooks, AJAX Actions and Admin Pages up to 2.0.0 (the part after pds_ or pds-) <====//
+const PHENIX_SCAN_HOOKS = array('abilities_public', 'three_utils_url', 'map_picker', 'page_title', 'breadcrumb_items', 'languages', 'import_unregistered_types', 'blocks_active');
+const PHENIX_SCAN_AJAX  = array('import_posts', 'posts_remover', 'posts_exporter', 'update_cart', 'get_product');
+const PHENIX_SCAN_PAGES = array('admin', 'data-collection', 'optimization', 'block-migration');
+
+//====> Classes, Constants and JavaScript Globals <====//
+const PHENIX_SCAN_NAMES   = array(
+    'PDS_Optimizer' => 'Phenix_Optimizer', 'PDS_SVG_Sanitizer' => 'Phenix_SVG_Sanitizer', 'PDS_Spacing_Collector' => 'Phenix_Spacing_Collector', 'PDS_Updater' => 'Phenix_Updater',
+    'PDS_BLOCKS_VERSION' => 'PHENIX_BLOCKS_VERSION', 'PDS_BLOCKS_URL' => 'PHENIX_BLOCKS_URL', 'PDS_BLOCKS_PATH' => 'PHENIX_BLOCKS_PATH', 'PDS_BLOCKS_FLAGS_URL' => 'PHENIX_BLOCKS_FLAGS_URL',
+);
+const PHENIX_SCAN_GLOBALS = array('PDS_WP_KEY' => 'PHENIX_WP_KEY', 'PdsAdmin' => 'PhenixAdmin', 'PdsFieldBuilder' => 'PhenixFieldBuilder');
+
 //====> Functions that Take a Function Name, a Handle or an Option Name <====//
-const PDS_SCAN_HOOKING   = array('add_action', 'add_filter', 'call_user_func', 'call_user_func_array', 'array_map', 'add_shortcode');
-const PDS_SCAN_UNHOOKING = array('remove_action', 'remove_filter', 'has_action', 'has_filter');
-const PDS_SCAN_ENQUEUING = '/^wp_(enqueue|register|dequeue|deregister|add_inline)_(style|script)$|^wp_(style|script)_is$|^wp_(localize|set)_script/';
-const PDS_SCAN_OPTIONS   = '/^(get|update|add|delete)_option$/';
+const PHENIX_SCAN_HOOKING   = array('add_action', 'add_filter', 'call_user_func', 'call_user_func_array', 'array_map', 'add_shortcode');
+const PHENIX_SCAN_UNHOOKING = array('remove_action', 'remove_filter', 'has_action', 'has_filter');
+const PHENIX_SCAN_ENQUEUING = '/^wp_(enqueue|register|dequeue|deregister|add_inline)_(style|script)$|^wp_(style|script)_is$|^wp_(localize|set)_script/';
+const PHENIX_SCAN_OPTIONS   = '/^(get|update|add|delete)_option$/';
 
 /**
- * The plugin's old option names, as old => new (pds_option_renames() in inc/pds-options.php)
+ * The pds_ functions of 2.0.0 with their new names (inc/pds-legacy-functions.php)
  * @return array
 */
-function pds_scan_option_names() {
-    $code = (string) file_get_contents(dirname(__DIR__) . '/inc/pds-options.php');
-    if (!preg_match('/function pds_option_renames\(\) \{(.*?)\n    \}/s', $code, $body) || !preg_match_all("/'(\w+)'\s*=>\s*'(pds_\w+)'/", $body[1], $names)) {
-        fwrite(STDERR, "pds_option_renames() was not found in inc/pds-options.php\n");
+function phenix_scan_old_functions() {
+    $code = (string) file_get_contents(dirname(__DIR__) . '/inc/pds-legacy-functions.php');
+    if (!preg_match_all("/^if \(!function_exists\('(\w+)'\)\) \{ if \(function_exists\('(\w+)'\)/m", $code, $names)) {
+        fwrite(STDERR, "The function list was not found in inc/pds-legacy-functions.php\n");
         exit(2);
     }
     return array_combine($names[1], $names[2]);
 }
 
 /**
+ * The plugin's old option names, as old => new: phenix_option_renames() in inc/pds-options.php, which needs no WordPress
+ * @return array
+*/
+function phenix_scan_option_names() {
+    $code = (string) file_get_contents(dirname(__DIR__) . '/inc/pds-options.php');
+    if (!preg_match("/function phenix_option_renames\(.*?foreach \(array\((.*?)\n            \) as.*?foreach \(array\((.*?)\n        \) as/s", $code, $lists)) {
+        fwrite(STDERR, "phenix_option_renames() was not found in inc/pds-options.php\n");
+        exit(2);
+    }
+    $options = array();
+    foreach (array(1 => 'pds_', 2 => '') as $list => $prefix) {
+        preg_match_all("/'(\w+)'/", $lists[$list], $names);
+        foreach ($names[1] as $name) $options[$prefix . $name] = "phenix_{$name}";
+    }
+    return $options;
+}
+
+/**
  * The files of a folder with these extensions, without dependencies and version control
  * @return array paths
 */
-function pds_scan_files($folder, $extensions) {
+function phenix_scan_files($folder, $extensions) {
     $skip  = array('node_modules', 'vendor', '.git', '.svn');
     $files = new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(
         new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS),
@@ -108,7 +153,7 @@ function pds_scan_files($folder, $extensions) {
  * The tokens of a PHP file without spaces and comments, each as array(id or null, text, line)
  * @return array
 */
-function pds_scan_tokens($file) {
+function phenix_scan_tokens($file) {
     $tokens = array();
     $line   = 1;
     foreach (token_get_all((string) file_get_contents($file)) as $token) {
@@ -129,7 +174,7 @@ function pds_scan_tokens($file) {
  * The quoted texts inside the call whose name is at $index, each as array(text, line, argument number)
  * @return array
 */
-function pds_scan_call_strings($tokens, $index) {
+function phenix_scan_call_strings($tokens, $index) {
     $strings = array();
     $depth   = 0;
     $argument = 1;
@@ -147,18 +192,18 @@ function pds_scan_call_strings($tokens, $index) {
  * The functions a list of files defines at the top level or behind function_exists(), as lower-case name => array(file, line, guarded)
  * @return array
 */
-function pds_scan_definitions($files, $plugin = array()) {
+function phenix_scan_definitions($files, $plugin = array()) {
     $defined = array();
     foreach ($files as $file) {
-        $tokens  = pds_scan_tokens($file);
+        $tokens  = phenix_scan_tokens($file);
         $guards  = array();
-        $skipped = pds_scan_skipped($tokens, $plugin);
+        $skipped = phenix_scan_skipped($tokens, $plugin);
         $class   = 0;
         $depth   = 0;
         foreach ($tokens as $i => $token) {
             $text = $token[1];
             if ($token[0] === T_STRING && strtolower($text) === 'function_exists') {
-                foreach (pds_scan_call_strings($tokens, $i) as $string) $guards[strtolower($string[0])] = true;
+                foreach (phenix_scan_call_strings($tokens, $i) as $string) $guards[strtolower($string[0])] = true;
             }
             if (in_array($token[0], array(T_CLASS, T_TRAIT, T_INTERFACE), true) && !$class && ($tokens[$i - 1][0] ?? null) !== T_DOUBLE_COLON) $class = -1;
             if ($text === '{' || in_array($token[0], array(T_CURLY_OPEN, T_DOLLAR_OPEN_CURLY_BRACES), true)) { $depth++; if ($class === -1) $class = $depth; }
@@ -177,7 +222,7 @@ function pds_scan_definitions($files, $plugin = array()) {
  * The parts of a file that never run with the plugin: the body of if (!function_exists('a function of the plugin'))
  * @return array of array(first token, last token)
 */
-function pds_scan_skipped($tokens, $plugin) {
+function phenix_scan_skipped($tokens, $plugin) {
     $skipped = array();
     foreach ($tokens as $i => $token) {
         if ($token[0] !== T_IF) continue;
@@ -191,7 +236,7 @@ function pds_scan_skipped($tokens, $plugin) {
             if ($text === ')' && --$depth === 0) break;
             if ($tokens[$end][0] === T_BOOLEAN_OR || $tokens[$end][0] === T_LOGICAL_OR) { $dead = false; $depth = -1; break; }
             if ($depth !== 1 || $text !== '!' || strtolower($tokens[$end + 1][1] ?? '') !== 'function_exists') continue;
-            $names = pds_scan_call_strings($tokens, $end + 1);
+            $names = phenix_scan_call_strings($tokens, $end + 1);
             if ($names && isset($plugin[strtolower($names[0][0])])) $dead = true;
         }
         if (!$dead || $depth !== 0) continue;
@@ -199,6 +244,7 @@ function pds_scan_skipped($tokens, $plugin) {
         //===> The Body: { … } or : … endif, up to its else <===//
         $open  = $tokens[$end + 1][1] ?? '';
         $level = 0;
+        $braces = 0;
         if ($open !== '{' && $open !== ':') continue;
         for ($last = $end + 1; isset($tokens[$last]); $last++) {
             $id = $tokens[$last][0];
@@ -206,9 +252,12 @@ function pds_scan_skipped($tokens, $plugin) {
                 if ($tokens[$last][1] === '{' || $id === T_CURLY_OPEN || $id === T_DOLLAR_OPEN_CURLY_BRACES) $level++;
                 if ($id === null && $tokens[$last][1] === '}' && --$level === 0) break;
             } else {
+                //===> An else inside { } belongs to an if in there <===//
+                if ($tokens[$last][1] === '{' || $id === T_CURLY_OPEN || $id === T_DOLLAR_OPEN_CURLY_BRACES) $braces++;
+                if ($id === null && $tokens[$last][1] === '}') $braces--;
                 if ($id === T_ENDIF && $level-- === 0) break;
-                if ($level === 0 && ($id === T_ELSE || $id === T_ELSEIF)) break;
-                if ($id === T_IF && pds_scan_is_colon_if($tokens, $last)) $level++;
+                if ($level === 0 && $braces === 0 && ($id === T_ELSE || $id === T_ELSEIF)) break;
+                if ($id === T_IF && phenix_scan_is_colon_if($tokens, $last)) $level++;
             }
         }
         $skipped[] = array($end + 1, $last);
@@ -220,7 +269,7 @@ function pds_scan_skipped($tokens, $plugin) {
  * Whether the if at $index uses the if: … endif; form
  * @return bool
 */
-function pds_scan_is_colon_if($tokens, $index) {
+function phenix_scan_is_colon_if($tokens, $index) {
     $depth = 0;
     for ($i = $index + 1; isset($tokens[$i]); $i++) {
         if ($tokens[$i][1] === '(') $depth++;
@@ -233,11 +282,11 @@ function pds_scan_is_colon_if($tokens, $index) {
  * Scan one theme or plugin folder
  * @return array of array(level, file, line, old, new, note)
 */
-function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
+function phenix_scan_folder($folder, $options, $plugin, $legacy = true) {
     $results   = array();
-    $php_files = pds_scan_files($folder, array('php'));
-    $own       = pds_scan_definitions($php_files, $plugin);
-    $names     = array_change_key_case(PDS_SCAN_FUNCTIONS) + array_fill_keys(PDS_SCAN_REMOVED, '');
+    $php_files = phenix_scan_files($folder, array('php'));
+    $own       = phenix_scan_definitions($php_files, $plugin);
+    $names     = array_change_key_case(PHENIX_SCAN_FUNCTIONS) + phenix_scan_old_functions() + array_fill_keys(PHENIX_SCAN_REMOVED, '');
     $add       = function ($level, $file, $line, $old, $new, $note = '') use (&$results, $folder) {
         $file = ltrim(substr($file, strlen(rtrim(str_replace('\\', '/', $folder), '/'))), '/');
         $results["{$file}:{$line}:{$old}:{$level}"] = array('level' => $level, 'file' => $file, 'line' => $line, 'old' => $old, 'new' => $new, 'note' => $note);
@@ -256,19 +305,24 @@ function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
     }
 
     foreach ($php_files as $file) {
-        $tokens  = pds_scan_tokens($file);
-        $skipped = pds_scan_skipped($tokens, $plugin);
+        $tokens  = phenix_scan_tokens($file);
+        $skipped = phenix_scan_skipped($tokens, $plugin);
 
         //===> Names this File Checks before Use <===//
         $checked = array();
         foreach ($tokens as $i => $token) {
             if ($token[0] !== T_STRING || !in_array(strtolower($token[1]), array('function_exists', 'is_callable'), true)) continue;
-            foreach (pds_scan_call_strings($tokens, $i) as $string) $checked[strtolower($string[0])] = true;
+            foreach (phenix_scan_call_strings($tokens, $i) as $string) $checked[strtolower($string[0])] = true;
         }
 
         foreach ($tokens as $i => $token) {
-            if ($token[0] !== T_STRING || ($tokens[$i + 1][1] ?? '') !== '(') continue;
             foreach ($skipped as $part) { if ($i > $part[0] && $i < $part[1]) continue 2; }
+
+            //====> Classes and Constants, also as text: defined('PDS_BLOCKS_VERSION') <====//
+            $text = $token[0] === T_CONSTANT_ENCAPSED_STRING ? substr($token[1], 1, -1) : $token[1];
+            if (in_array($token[0], array(T_STRING, T_CONSTANT_ENCAPSED_STRING), true) && isset(PHENIX_SCAN_NAMES[$text])) $add($kept($token[0] === T_STRING ? 'CRASH' : 'SILENT'), $file, $token[2], $text, PHENIX_SCAN_NAMES[$text]);
+
+            if ($token[0] !== T_STRING || ($tokens[$i + 1][1] ?? '') !== '(') continue;
             //===> $object->pagination(), Class::pagination() and "function pagination(" are not calls of the old function <===//
             $before = $tokens[$i - 1][0] ?? null;
             if ($before === T_NEW || $before === T_FUNCTION || $before === T_OBJECT_OPERATOR || $before === T_NULLSAFE_OBJECT_OPERATOR || $before === T_DOUBLE_COLON) continue;
@@ -282,15 +336,19 @@ function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
             }
 
             //====> Function Names Passed as Text <====//
-            $hooking = in_array($call, PDS_SCAN_HOOKING, true);
-            if ($hooking || in_array($call, PDS_SCAN_UNHOOKING, true)) {
-                foreach (pds_scan_call_strings($tokens, $i) as $string) {
+            $hooking = in_array($call, PHENIX_SCAN_HOOKING, true);
+            if ($hooking || in_array($call, PHENIX_SCAN_UNHOOKING, true)) {
+                foreach (phenix_scan_call_strings($tokens, $i) as $string) {
                     $name = strtolower($string[0]);
                     //===> The first argument of a hook function is the hook <===//
                     if (isset($names[$name]) && !isset($own[$name]) && ($string[2] > 1 || strpos($call, 'c') === 0 || $call === 'array_map')) {
                         $add($hooking ? ($names[$name] !== '' ? $kept('CRASH') : 'CRASH') : 'SILENT', $file, $string[1], $string[0], $names[$name], $hooking ? 'called by name' : 'the hook is no longer removed or found');
                     }
-                    if (!$hooking && $string[2] === 1 && preg_match('/^wp_ajax_(nopriv_)?update_cart$/', $name)) $add('SILENT', $file, $string[1], $string[0], str_replace('update_cart', 'pds_update_cart', $string[0]));
+                    //===> Hooks and AJAX Actions of 2.0.0 <===//
+                    if ($string[2] === 1 && preg_match('/^(wp_ajax_(?:nopriv_)?|)pds_(\w+)$/', $string[0], $hook) && in_array($hook[2], $hook[1] ? PHENIX_SCAN_AJAX : PHENIX_SCAN_HOOKS, true) && !($hook[1] && $hooking)) {
+                        $add($hooking ? $kept('SILENT') : 'SILENT', $file, $string[1], $string[0], "{$hook[1]}phenix_{$hook[2]}");
+                    }
+                    if (!$hooking && $string[2] === 1 && preg_match('/^wp_ajax_(nopriv_)?update_cart$/', $name)) $add('SILENT', $file, $string[1], $string[0], str_replace('update_cart', 'phenix_update_cart', $string[0]));
                     //===> Filters on an Old Option <===//
                     if ($string[2] === 1 && preg_match('/^(pre_option|option|default_option|pre_update_option|update_option|add_option)_(\w+)$/', $string[0], $hook) && isset($options[$hook[2]])) {
                         $add('SILENT', $file, $string[1], $string[0], $hook[1] . '_' . $options[$hook[2]]);
@@ -299,8 +357,8 @@ function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
             }
 
             //====> Options: the first argument <====//
-            if (preg_match(PDS_SCAN_OPTIONS, $call)) {
-                foreach (pds_scan_call_strings($tokens, $i) as $string) {
+            if (preg_match(PHENIX_SCAN_OPTIONS, $call)) {
+                foreach (phenix_scan_call_strings($tokens, $i) as $string) {
                     if ($string[2] === 1 && isset($options[$string[0]])) {
                         $old_works = $legacy && $call !== 'delete_option';
                         $add($old_works ? 'OLD' : 'SILENT', $file, $string[1], $string[0], $options[$string[0]], $old_works ? '' : ($call === 'get_option' ? 'reads as empty' : 'the plugin no longer sees it'));
@@ -309,31 +367,35 @@ function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
             }
 
             //====> Style and Script Handles: the handle, or a dependency (WordPress then skips the whole file) <====//
-            if (preg_match(PDS_SCAN_ENQUEUING, $call)) {
-                $strings  = pds_scan_call_strings($tokens, $i);
+            if (preg_match(PHENIX_SCAN_ENQUEUING, $call)) {
+                $strings  = phenix_scan_call_strings($tokens, $i);
                 //===> A theme that registers "fontawesome" with its own file keeps it <===//
                 foreach ($strings as $string) {
-                    if (!isset(PDS_SCAN_HANDLES[$string[0]])) continue;
+                    if (!isset(PHENIX_SCAN_HANDLES[$string[0]])) continue;
                     $own_file = $string[2] === 1 && preg_match('/^wp_(enqueue|register)_/', $call) && ($tokens[$i + 3][1] ?? ')') === ',';
-                    //===> inc/pds-legacy.php registers "fontawesome", so it can be loaded or listed as a dependency, not taken away <===//
-                    $old_works = $legacy && $string[0] === 'fontawesome' && !preg_match('/^wp_(dequeue|deregister|add_inline)_/', $call);
-                    if (!$own_file) $add($old_works ? 'OLD' : 'SILENT', $file, $string[1], $string[0], PDS_SCAN_HANDLES[$string[0]], $string[2] > 1 && !$old_works ? 'a dependency: the file that needs it is not loaded' : '');
+                    //===> inc/pds-legacy.php registers the old handles, so one can be loaded or listed as a dependency, not taken away <===//
+                    $old_works = $legacy && $string[0] !== 'phenix-admin-pages-script' && !preg_match('/^wp_(dequeue|deregister|add_inline)_/', $call);
+                    if (!$own_file) $add($old_works ? 'OLD' : 'SILENT', $file, $string[1], $string[0], PHENIX_SCAN_HANDLES[$string[0]], $string[2] > 1 && !$old_works ? 'a dependency: the file that needs it is not loaded' : '');
                 }
             }
         }
     }
 
     //====> Scripts, and the scripts printed inside PHP files <====//
-    foreach (array_merge($php_files, pds_scan_files($folder, array('js', 'ts', 'jsx', 'tsx', 'mjs', 'html'))) as $file) {
+    foreach (array_merge($php_files, phenix_scan_files($folder, array('js', 'ts', 'jsx', 'tsx', 'mjs', 'html'))) as $file) {
         $lines    = (array) preg_split('/\r\n|\r|\n/', (string) file_get_contents($file));
         $endpoint = strpos(implode("\n", $lines), 'pds-blocks/v2/options') !== false;
         foreach ($lines as $number => $line) {
             //===> The action in an object, in append() or in an address (not WooCommerce's button, which has it as its name) <===//
-            if (!$own_cart && preg_match('/\baction[\'"]?\s*[:=,]\s*(>\s*)?[\'"`]?update_cart\b/', $line)) $add($kept('SILENT'), $file, $number + 1, 'update_cart', 'pds_update_cart', $legacy ? '' : 'the AJAX action answers 0');
+            if (!$own_cart && preg_match('/\baction[\'"]?\s*[:=,]\s*(>\s*)?[\'"`]?update_cart\b/', $line)) $add($kept('SILENT'), $file, $number + 1, 'update_cart', 'phenix_update_cart', $legacy ? '' : 'the AJAX action answers 0');
+            //===> AJAX Actions, JavaScript Globals and Links to the Admin Pages of 2.0.0 <===//
+            if (preg_match('/\baction[\'"]?\s*[:=,]\s*(?:>\s*)?[\'"`]?pds_(' . implode('|', PHENIX_SCAN_AJAX) . ')\b/', $line, $found)) $add($kept('SILENT'), $file, $number + 1, "pds_{$found[1]}", "phenix_{$found[1]}", $legacy ? '' : 'the AJAX action answers 0');
+            if (preg_match_all('/\b(' . implode('|', array_keys(PHENIX_SCAN_GLOBALS)) . ')\b/', $line, $found)) foreach (array_unique($found[1]) as $global) $add($kept('CRASH'), $file, $number + 1, $global, PHENIX_SCAN_GLOBALS[$global]);
+            if (preg_match('/[?&]page=pds-(' . implode('|', PHENIX_SCAN_PAGES) . ')\b/', $line, $found)) $add($kept('SILENT'), $file, $number + 1, "page=pds-{$found[1]}", "page=phenix-{$found[1]}", $legacy ? '' : 'the page does not exist');
             //===> Old Keys of the Options Endpoint <===//
             if (!$endpoint || substr($file, -4) === '.php') continue;
             foreach ($options as $old => $new) {
-                if (preg_match('/(\.|[\'"])' . $old . '\b/', $line)) $add('SILENT', $file, $number + 1, $old, $new, 'a key of /pds-blocks/v2/options (new names only since 1.9.1)');
+                if (preg_match('/(\.|[\'"])' . $old . '\b/', $line)) $add('SILENT', $file, $number + 1, $old, $new, 'a key of /pds-blocks/v2/options (it answers with the new names only)');
             }
         }
     }
@@ -342,44 +404,44 @@ function pds_scan_folder($folder, $options, $plugin, $legacy = true) {
 }
 
 //====> Arguments <====//
-$pds_scan_arguments = array_slice($argv, 1);
-$pds_scan_json      = in_array('--json', $pds_scan_arguments, true);
-$pds_scan_legacy    = !in_array('--wporg', $pds_scan_arguments, true);
-$pds_scan_folders   = array();
-foreach (array_diff($pds_scan_arguments, array('--json', '--wporg')) as $pds_scan_argument) {
-    if (!is_dir($pds_scan_argument)) { fwrite(STDERR, "Not a folder: {$pds_scan_argument}\n"); exit(2); }
+$phenix_scan_arguments = array_slice($argv, 1);
+$phenix_scan_json      = in_array('--json', $phenix_scan_arguments, true);
+$phenix_scan_legacy    = !in_array('--wporg', $phenix_scan_arguments, true);
+$phenix_scan_folders   = array();
+foreach (array_diff($phenix_scan_arguments, array('--json', '--wporg')) as $phenix_scan_argument) {
+    if (!is_dir($phenix_scan_argument)) { fwrite(STDERR, "Not a folder: {$phenix_scan_argument}\n"); exit(2); }
     //===> A folder of themes: each folder with a style.css is its own theme <===//
-    $pds_scan_themes  = is_file("{$pds_scan_argument}/style.css") ? array() : array_map('dirname', (array) glob(rtrim($pds_scan_argument, '/\\') . '/*/style.css'));
-    $pds_scan_folders = array_merge($pds_scan_folders, $pds_scan_themes ?: array($pds_scan_argument));
+    $phenix_scan_themes  = is_file("{$phenix_scan_argument}/style.css") ? array() : array_map('dirname', (array) glob(rtrim($phenix_scan_argument, '/\\') . '/*/style.css'));
+    $phenix_scan_folders = array_merge($phenix_scan_folders, $phenix_scan_themes ?: array($phenix_scan_argument));
 }
-if (!$pds_scan_folders) { fwrite(STDERR, "Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--wporg] [--json]\n"); exit(2); }
+if (!$phenix_scan_folders) { fwrite(STDERR, "Usage: php scripts/scan-old-names.php <theme or plugin folder> [more folders] [--wporg] [--json]\n"); exit(2); }
 
 //====> Scan and Report <====//
-$pds_scan_root    = dirname(__DIR__);
-$pds_scan_plugin  = pds_scan_definitions(array_merge(pds_scan_files("{$pds_scan_root}/inc", array('php')), pds_scan_files("{$pds_scan_root}/admin", array('php')), pds_scan_files("{$pds_scan_root}/src/blocks", array('php')), array("{$pds_scan_root}/pds-blocks.php")));
+$phenix_scan_root    = dirname(__DIR__);
+$phenix_scan_plugin  = phenix_scan_definitions(array_merge(phenix_scan_files("{$phenix_scan_root}/inc", array('php')), phenix_scan_files("{$phenix_scan_root}/admin", array('php')), phenix_scan_files("{$phenix_scan_root}/src/blocks", array('php')), array("{$phenix_scan_root}/pds-blocks.php")));
 //===> The WordPress.org package has no inc/pds-legacy.php <===//
-if (!$pds_scan_legacy) $pds_scan_plugin = array_filter($pds_scan_plugin, function ($function) { return basename($function[0]) !== 'pds-legacy.php'; });
-$pds_scan_options = pds_scan_option_names();
-$pds_scan_report  = array();
-foreach ($pds_scan_folders as $pds_scan_folder) {
-    $pds_scan_self = realpath($pds_scan_folder) === realpath($pds_scan_root);
-    $pds_scan_report[$pds_scan_folder] = pds_scan_folder($pds_scan_folder, $pds_scan_options, $pds_scan_self ? array() : $pds_scan_plugin, $pds_scan_legacy);
+if (!$phenix_scan_legacy) $phenix_scan_plugin = array_filter($phenix_scan_plugin, function ($function) { return !str_starts_with(basename($function[0]), 'pds-legacy'); });
+$phenix_scan_options = phenix_scan_option_names();
+$phenix_scan_report  = array();
+foreach ($phenix_scan_folders as $phenix_scan_folder) {
+    $phenix_scan_self = realpath($phenix_scan_folder) === realpath($phenix_scan_root);
+    $phenix_scan_report[$phenix_scan_folder] = phenix_scan_folder($phenix_scan_folder, $phenix_scan_options, $phenix_scan_self ? array() : $phenix_scan_plugin, $phenix_scan_legacy);
 }
 
-if ($pds_scan_json) {
-    echo json_encode($pds_scan_report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), "\n";
+if ($phenix_scan_json) {
+    echo json_encode($phenix_scan_report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), "\n";
 } else {
-    foreach ($pds_scan_report as $pds_scan_folder => $pds_scan_results) {
-        $pds_scan_levels = array_count_values(array_column($pds_scan_results, 'level')) + array('CRASH' => 0, 'SILENT' => 0, 'OLD' => 0);
-        echo "\n", basename($pds_scan_folder), ': ', $pds_scan_results ? "{$pds_scan_levels['CRASH']} crash, {$pds_scan_levels['SILENT']} silent, {$pds_scan_levels['OLD']} old but working" : 'nothing to change', "\n";
-        foreach ($pds_scan_results as $pds_scan_result) {
-            echo '  ', str_pad($pds_scan_result['level'], 7), "{$pds_scan_result['file']}:{$pds_scan_result['line']}  {$pds_scan_result['old']}",
-                $pds_scan_result['new'] !== '' ? " -> {$pds_scan_result['new']}" : ($pds_scan_result['note'] === '' ? ' (removed, no new name)' : ''),
-                $pds_scan_result['note'] !== '' ? "  ({$pds_scan_result['note']})" : '', "\n";
+    foreach ($phenix_scan_report as $phenix_scan_folder => $phenix_scan_results) {
+        $phenix_scan_levels = array_count_values(array_column($phenix_scan_results, 'level')) + array('CRASH' => 0, 'SILENT' => 0, 'OLD' => 0);
+        echo "\n", basename($phenix_scan_folder), ': ', $phenix_scan_results ? "{$phenix_scan_levels['CRASH']} crash, {$phenix_scan_levels['SILENT']} silent, {$phenix_scan_levels['OLD']} old but working" : 'nothing to change', "\n";
+        foreach ($phenix_scan_results as $phenix_scan_result) {
+            echo '  ', str_pad($phenix_scan_result['level'], 7), "{$phenix_scan_result['file']}:{$phenix_scan_result['line']}  {$phenix_scan_result['old']}",
+                $phenix_scan_result['new'] !== '' ? " -> {$phenix_scan_result['new']}" : ($phenix_scan_result['note'] === '' ? ' (removed, no new name)' : ''),
+                $phenix_scan_result['note'] !== '' ? "  ({$phenix_scan_result['note']})" : '', "\n";
         }
     }
 }
-foreach ($pds_scan_report as $pds_scan_results) {
-    if (array_diff(array_column($pds_scan_results, 'level'), array('OLD'))) exit(1);
+foreach ($phenix_scan_report as $phenix_scan_results) {
+    if (array_diff(array_column($phenix_scan_results, 'level'), array('OLD'))) exit(1);
 }
 exit(0);

@@ -27,7 +27,7 @@ The shared option sets (Sizes, Style, Typography, Animation, Padding, Margin, Po
 
 ## Visibility
 
-**Visible to**: Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`pds_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
+**Visible to**: Everyone (default), **Logged-in users** or **Visitors (logged out)**. On the front end the block and everything inside it print nothing for the others (`phenix_blocks_visibility_render()`, a `render_block` filter). The choice is stored in the block comment only (`"visibility":"users-only"`), so the saved HTML is the same as without it. In the editor the block stays visible with a "Logged-in only" or "Visitors only" label. It replaces the [Logic Content](/blocks/logical-block) block. A page cache that serves the same HTML to everyone shows one version to all visitors: exclude such pages from the cache.
 
 ## Output
 

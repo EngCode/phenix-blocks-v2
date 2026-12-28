@@ -5,11 +5,11 @@ verified: 2026-12-01
 
 # Meta Boxes
 
-`pds_metabox_create()` adds groups of custom fields to post edit screens (as a meta box) or to taxonomy term screens (add and edit forms). It takes a **list** of groups, the same shape the Data Manager stores in the `pds_metabox` option.
+`phenix_metabox_create()` adds groups of custom fields to post edit screens (as a meta box) or to taxonomy term screens (add and edit forms). It takes a **list** of groups, the same shape the Data Manager stores in the `phenix_metabox` option.
 
 ```php
-if (function_exists('pds_metabox_create')) {
-    pds_metabox_create(array(
+if (function_exists('phenix_metabox_create')) {
+    phenix_metabox_create(array(
         array(
             'name'       => 'service_details',          // group key, also the nonce name
             'label'      => 'Service Details',          // meta box title
@@ -66,7 +66,7 @@ $icon  = get_term_meta($term->term_id, 'icon', true);
 
 - **Posts.** Values are saved on `save_post`, only for users who can `edit_post` that post, and only with the group's nonce.
 - **Terms.** The fields show on the term add and edit forms (`{taxonomy}_add_form_fields`, `{taxonomy}_edit_form_fields`). Values are saved on `created_{taxonomy}` / `edited_{taxonomy}` for users who can `edit_term`.
-- **Sanitising.** Every value is sanitised by its field type (`pds_metabox_clean_value()`), and every value is escaped when the edit screen shows it.
+- **Sanitising.** Every value is sanitised by its field type (`phenix_metabox_clean_value()`), and every value is escaped when the edit screen shows it.
 - **Escape on output.** The values are plain text: escape them in your templates (`esc_html()`, `esc_url()`, `esc_attr()`).
 
 On the edit screens the fields are wrapped in `.pds-ui.pds-fields` and get the plugin's admin styles and `phenix.js` (uploader, selects, repeater). The front-end Phenix CSS doesn't load there.

@@ -43,7 +43,7 @@ Phenix.register('my-plugin', (PhenixElements, px) => {
 });
 ```
 
-## `PDS_WP_KEY`
+## `PHENIX_WP_KEY`
 
 A global object, available on every page that loads `phenix.js`:
 
@@ -70,7 +70,7 @@ Most of the plugin's global PHP functions are wrapped in `if (!function_exists(.
 
 ```php
 // wp-content/mu-plugins/my-overrides.php
-function pds_pagination($query, $options = array()) {
+function phenix_pagination($query, $options = array()) {
     // your own markup
 }
 ```
@@ -88,4 +88,4 @@ The Query, Taxonomies, Users Query and Theme Part blocks load the active theme's
 | Users Query | the `WP_User` object |
 | Theme Part | the block's attributes |
 
-Names may only contain letters, numbers, `-`, `_` and `/` (subfolders). The list the blocks offer comes from the `pds_theme_parts` option, which is rescanned in the admin at most every 5 minutes and on theme switch. A theme declares the options its parts accept in `pds_templates_meta`; the blocks show them under **Template Options**.
+Names may only contain letters, numbers, `-`, `_` and `/` (subfolders). The list the blocks offer comes from the `phenix_theme_parts` option, which is rescanned in the admin at most every 5 minutes and on theme switch. A theme declares the options its parts accept in `phenix_templates_meta`; the blocks show them under **Template Options**.

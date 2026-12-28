@@ -9,7 +9,7 @@
 defined('ABSPATH') || exit;
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static pattern references
-echo <<<'PDS_PATTERN'
+echo <<<'PHENIX_PATTERN'
 <!-- wp:pattern {"slug":"pds-blocks/page-head"} /-->
 
 <!-- wp:pattern {"slug":"pds-blocks/services-cards"} /-->
@@ -21,4 +21,4 @@ echo <<<'PDS_PATTERN'
 <!-- wp:pattern {"slug":"pds-blocks/faq"} /-->
 
 <!-- wp:pattern {"slug":"pds-blocks/cta-band"} /-->
-PDS_PATTERN;
+PHENIX_PATTERN;

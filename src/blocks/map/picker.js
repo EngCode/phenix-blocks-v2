@@ -1,7 +1,7 @@
 /*
  * Choose on Map (PB-183): a popup in the editor to find a place on an OpenStreetMap map and take its coordinates.
  * Google's embedded map cannot tell where it was clicked, so the popup uses Leaflet (assets/lib/leaflet, loaded when it opens).
- * The services come from PHP (pds_map_picker_data() in inc/pds-assets.php, filter pds_map_picker). OpenStreetMap's rules:
+ * The services come from PHP (phenix_map_picker_data() in inc/pds-assets.php, filter phenix_map_picker). OpenStreetMap's rules:
  * - one search per second at most, sent by the user (Enter or the Search button), never while typing;
  * - a search is not sent twice, and the © OpenStreetMap link stays visible on the map.
  * ===> 01 - Load Leaflet
@@ -15,7 +15,7 @@ import {__} from '@wordpress/i18n';
 import {useEffect, useRef, useState} from '@wordpress/element';
 import {Button, Modal, TextControl, ToolbarButton} from '@wordpress/components';
 
-const settings = () => window.pdsMapPicker || {};
+const settings = () => window.phenixMapPicker || {};
 
 /*====> Load Leaflet: once, on the first opening <====*/
 let leaflet = null;

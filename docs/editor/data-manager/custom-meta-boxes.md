@@ -35,7 +35,7 @@ Each field has:
 
 The list works like the Post Types list: **Quick Edit** changes the group title in the row, **Advanced** opens the full form, **Delete** asks first, and **Search** filters by title or key. Saved values stay in the database when a group is deleted.
 
-The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `pds_metabox_create()`.
+The values are stored as normal post or term meta under the field name, so they can be read with `get_post_meta()` / `get_term_meta()`, shown by Query blocks and theme parts, and used for filtering. Meta boxes can be exported and imported as JSON. For developers: `phenix_metabox_create()`.
 
 On the post or term screen, **Add Row** adds a row to a repeater and **×** removes it. Rows left empty are not saved, and removing every row clears the value. A repeater is saved as an array of rows, each row an array of its sub-field keys (a nested repeater is an array of rows inside the row).
 

@@ -13,7 +13,7 @@ import Phenix, { PhenixElements } from "..";
 
 /*====> Custom Variables <====*/
 declare var wc_add_to_cart_params: any;
-declare var PDS_WP_KEY: any;
+declare var PHENIX_WP_KEY: any;
 declare var window: any;
 
 /*====> Add to Cart Method <====*/
@@ -175,7 +175,7 @@ PhenixElements.prototype.pds_get_product = function (productId, containerSelecto
 
     //===> Create Form Data Request <===//
     const formData = new URLSearchParams();
-    formData.append('action', 'pds_get_product');
+    formData.append('action', 'phenix_get_product');
     formData.append('product_id', productId.toString());
 
     //===> Create Loading Mode in Target Container <===//
@@ -186,7 +186,7 @@ PhenixElements.prototype.pds_get_product = function (productId, containerSelecto
     }
 
     //===> Send the request to WooCommerce via Fetch API <===//
-    fetch(PDS_WP_KEY.ajax, {
+    fetch(PHENIX_WP_KEY.ajax, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
         body: formData.toString()

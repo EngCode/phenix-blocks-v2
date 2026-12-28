@@ -5,16 +5,16 @@
     "description": "WordPress with Phenix Blocks active and its demo pages. Works in WordPress Playground and with studio create --blueprint.",
     "author": "EngCode"
   },
-  "landingPage": "/wp-admin/admin.php?page=pds-admin",
+  "landingPage": "/wp-admin/admin.php?page=phenix-admin",
   "preferredVersions": { "php": "8.3", "wp": "latest" },
   "steps": [
     { "step": "login" },
     {
       "step": "installPlugin",
-      "pluginData": { "resource": "url", "url": "https://github.com/EngCode/phenix-blocks-v2/releases/download/v2.0.0/pds-blocks-2.0.0.zip" },
+      "pluginData": { "resource": "url", "url": "https://github.com/EngCode/phenix-blocks-v2/releases/download/v2.0.1/pds-blocks-2.0.1.zip" },
       "options": { "activate": true }
     },
     { "step": "setSiteOptions", "options": { "blogname": "Phenix Site", "permalink_structure": "/%postname%/" } },
-    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; if (function_exists('pds_demo_install')) pds_demo_install();" }
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; if (function_exists('phenix_demo_install')) phenix_demo_install();" }
   ]
 }

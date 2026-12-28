@@ -101,7 +101,7 @@ console.info(`🔥🔥🔥🔥🔥 %cPhenix Design System 🔥🔥🔥💥🐦
 //====> Get Current Path <====//
 PhenixElements.prototype.getURL = function (location?) {
     //====> Current Script File <====//
-    let url = document.querySelector('script[src*="phenix.js"]')?.getAttribute('src') || ((window as any).PDS_WP_KEY?.assetsBasePath || '/') + 'js/',
+    let url = document.querySelector('script[src*="phenix.js"]')?.getAttribute('src') || ((window as any).PHENIX_WP_KEY?.assetsBasePath || '/') + 'js/',
         phenix_js = url.substring(0, url.lastIndexOf('/')+1);
     //====> Return information's <====//
     return {

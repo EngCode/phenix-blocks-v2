@@ -6,7 +6,7 @@
  *
  * - Texts: __(), _e(), _x(), _n(), _nx(), esc_html__() and the like with the pds-blocks domain in PHP, the same calls in the
  *   JavaScript that ships (run it after npm run build), and the title, description, keywords and variations of each block.json.
- * - The .json holds the JavaScript texts of all scripts in one file: pds_script_translations() (inc/pds-assets.php) prints it once,
+ * - The .json holds the JavaScript texts of all scripts in one file: phenix_script_translations() (inc/pds-assets.php) prints it once,
  *   since a file for each block would repeat the texts of the shared controls about forty times.
  * - A term that stays in English (design and development terms, option labels, block names) has itself as its translation, so --check
  *   still finds the texts nobody has looked at.

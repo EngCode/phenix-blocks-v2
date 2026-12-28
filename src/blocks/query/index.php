@@ -9,63 +9,63 @@ if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'
 
 //==== Block Render ====//
 /**
- * Posts Query block. Saved before PB-504 (no inner blocks): rendered as before by pds_query_render_legacy(), with the
+ * Posts Query block. Saved before PB-504 (no inner blocks): rendered as before by phenix_query_render_legacy(), with the
  * Card Template it saved ("_placeholder" when none was saved). Since PB-504 its Grid Row and Card are rendered in $content
- * (the Card repeats per post, pds_posts_query_cards()), and the pagination follows, from the same query.
+ * (the Card repeats per post, phenix_posts_query_cards()), and the pagination follows, from the same query.
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_query_render($block_attributes, $content, $block = null) {
+function phenix_query_render($block_attributes, $content, $block = null) {
     //===> Saved Before PB-504 <===//
     if (!$block || empty($block->parsed_block['innerBlocks'])) {
         if ($block) $block_attributes['template_part'] = $block->parsed_block['attrs']['template_part'] ?? '_placeholder';
-        return pds_query_render_legacy($block_attributes);
+        return phenix_query_render_legacy($block_attributes);
     }
 
     //===> Filter Bar Before the Posts (PB-124) <===//
-    $loop  = pds_query_loop_save();
+    $loop  = phenix_query_loop_save();
     $query = (array) ($block_attributes['query'] ?? array());
-    $content = pds_posts_query_filter_bar($query, $content);
+    $content = phenix_posts_query_filter_bar($query, $content);
 
     //===> Pagination After the Posts <===//
     if (isset($query['pagination']) && $query['pagination'] === true) {
-        $run = pds_posts_query_run($query);
+        $run = phenix_posts_query_run($query);
         if ($run['query'] && $run['query']->have_posts()) {
             ob_start();
-            pds_pagination($run['query'], $run['pagination']);
+            phenix_pagination($run['query'], $run['pagination']);
             $content .= ob_get_clean();
         }
     }
 
-    pds_query_loop_restore($loop);
+    phenix_query_loop_restore($loop);
     return $content;
 }
 
 //==== Filter Bar Taxonomy ====//
 /**
- * The taxonomy of a Posts Query's Filter Bar (PB-124), or '' when it has none or the taxonomy doesn't exist.
+ * The taxonomy of a Posts Query's Filter Bar (PB-124), or '' when it has none or a taxonomy the block may not list.
  * @since Phenix Blocks 1.8.1
  * @return string
 */
-function pds_posts_query_filter_taxonomy($query) {
+function phenix_posts_query_filter_taxonomy($query) {
     $taxonomy = is_string($query['filter_taxonomy'] ?? null) ? sanitize_key($query['filter_taxonomy']) : '';
-    if ($taxonomy === '' || $taxonomy === 'none' || !taxonomy_exists($taxonomy)) return '';
+    if ($taxonomy === '' || $taxonomy === 'none' || !phenix_query_taxonomy_allowed($taxonomy)) return '';
     return $taxonomy;
 }
 
 //==== Filter Bar ====//
 /**
  * Wraps the posts in a .px-filter with a bar of the terms the posts on the page have (PB-124). The Card marks each post
- * with .px-filter-item and .px-term-{id} (pds_posts_query_cards()), and the Phenix gridFilter() shows the matching ones.
+ * with .px-filter-item and .px-term-{id} (phenix_posts_query_cards()), and the Phenix gridFilter() shows the matching ones.
  * Sliders are left as they are: hiding slides would break the slider.
  * @since Phenix Blocks 1.8.1
  * @return string
 */
-function pds_posts_query_filter_bar($query, $content) {
+function phenix_posts_query_filter_bar($query, $content) {
     //===> Only with a Taxonomy, Posts and no Slider <===//
-    $taxonomy = pds_posts_query_filter_taxonomy($query);
+    $taxonomy = phenix_posts_query_filter_taxonomy($query);
     if ($taxonomy === '' || strpos($content, 'px-slider') !== false) return $content;
-    $run = pds_posts_query_run($query);
+    $run = phenix_posts_query_run($query);
     if (!$run['query'] || !$run['query']->have_posts()) return $content;
 
     //===> Terms of the Posts on the Page <===//
@@ -95,6 +95,59 @@ function pds_posts_query_filter_bar($query, $content) {
         . $content . '</div>';
 }
 
+//==== Post Type in the URL ====//
+/**
+ * The post type a visitor chose in the URL of a search (?post_type=product, or ?post_type[]= for more than one): only
+ * registered types with public pages, so a link never lists the posts of a private type. "any" means every such type that is
+ * part of the site's search. '' when the URL has none, or none that is allowed.
+ * @since Phenix Blocks 2.0.1
+ * @return string|array
+*/
+function phenix_query_url_post_type() {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+    $types = isset($_GET['post_type']) ? map_deep(wp_unslash($_GET['post_type']), 'sanitize_key') : '';
+    if ($types === 'any') $types = array_values(get_post_types(array('exclude_from_search' => false)));
+
+    $allowed = array();
+    foreach ((array) $types as $type) {
+        if (is_string($type) && post_type_exists($type) && is_post_type_viewable($type)) $allowed[$type] = $type;
+    }
+    if (!$allowed) return '';
+    return count($allowed) === 1 ? reset($allowed) : array_values($allowed);
+}
+
+//==== Taxonomies in the URL ====//
+/**
+ * The tax_query clauses of the taxonomy terms in the URL of a search (?category=news,events or ?category[]=news): only
+ * taxonomies of the post type that have public pages, by term slug.
+ * @since Phenix Blocks 2.0.1
+ * @return array
+*/
+function phenix_query_url_taxonomies($post_type) {
+    $clauses = array();
+    $types   = $post_type === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $post_type;
+
+    foreach (get_object_taxonomies($types) as $taxonomy) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+        if (!isset($_GET[$taxonomy]) || !is_taxonomy_viewable($taxonomy)) continue;
+
+        //===> Comma Separated Text or a List; Only Text Items <===//
+        $terms = map_deep(wp_unslash($_GET[$taxonomy]), 'sanitize_text_field'); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+        $terms = array_filter(is_array($terms) ? $terms : explode(',', $terms), 'is_string');
+        $terms = array_values(array_filter(array_map('trim', $terms), 'strlen'));
+        if (!$terms) continue;
+
+        $clauses[] = array(
+            'terms' => $terms,
+            'operator' => 'IN',
+            'field' => 'slug',
+            'taxonomy' => $taxonomy,
+            'include_children' => true,
+        );
+    }
+    return $clauses;
+}
+
 //==== Search Post Type ====//
 /**
  * The post type of a search without one in the block or the URL: the types of the page's own search ("any" unless a
@@ -102,7 +155,7 @@ function pds_posts_query_filter_bar($query, $content) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string|array
 */
-function pds_query_search_type() {
+function phenix_query_search_type() {
     global $wp_query;
     if (!$wp_query || !$wp_query->is_search()) return 'post';
     $post_type = $wp_query->get('post_type');
@@ -116,7 +169,7 @@ function pds_query_search_type() {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return int
 */
-function pds_query_search_per_page($per_page) {
+function phenix_query_search_per_page($per_page) {
     global $wp_query;
     if ($per_page < 1 || !$wp_query || !$wp_query->is_search()) return $per_page;
     $page_own = (int) $wp_query->get('posts_per_page');
@@ -130,7 +183,7 @@ function pds_query_search_per_page($per_page) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_query_card($template_part, $the_query) {
+function phenix_query_card($template_part, $the_query) {
     $level = ob_get_level();
     $post_id = get_the_ID();
     ob_start();
@@ -146,69 +199,83 @@ function pds_query_card($template_part, $the_query) {
     }
 }
 
+//==== Query Arguments from the Attributes ====//
+/**
+ * The WP_Query arguments the block's query attribute may set, each cleaned by its type. Block attributes come from
+ * Contributors, so everything else is left out (post_status, perm, meta_query, post__in, suppress_filters ...), and only
+ * posts with a public status are listed. A post type or taxonomy the block may not list gives no posts, not other ones.
+ * @since Phenix Blocks 2.0.1
+ * @return array
+*/
+function phenix_posts_query_clean($query) {
+    $args = array('post_status' => phenix_query_statuses());
+    $none = false;
+
+    //===> Post Types: a list stays a list, and an empty value stays empty (the block then uses the page's own query) <===//
+    if (isset($query['post_type'])) {
+        $types = array_values(array_filter((array) $query['post_type'], function ($type) { return is_string($type) && $type !== ''; }));
+        if (in_array('any', $types, true)) $types = array_values(get_post_types(array('exclude_from_search' => false)));
+        $allowed = array_values(array_filter($types, 'phenix_query_type_allowed'));
+        if (empty($query['post_type'])) $args['post_type'] = '';
+        elseif (!$allowed) $args['post_type'] = 'phenix-none';
+        else $args['post_type'] = is_string($query['post_type']) && count($allowed) === 1 ? $allowed[0] : $allowed;
+    }
+
+    //===> Order <===//
+    $order = is_string($query['order'] ?? null) ? strtoupper($query['order']) : '';
+    if (in_array($order, array('ASC', 'DESC'), true)) $args['order'] = $order;
+    $orderby = is_string($query['orderby'] ?? null) ? $query['orderby'] : '';
+    if (in_array($orderby, array('date', 'ID', 'author', 'title', 'modified', 'rand', 'comment_count', 'menu_order', 'post__in', 'none'), true)) $args['orderby'] = $orderby;
+
+    //===> Sort by a Custom Field (PB-189): the meta key goes with a Meta Value order only, since a meta key alone also filters the posts <===//
+    if (in_array($orderby, array('meta_value', 'meta_value_num'), true) && is_string($query['meta_key'] ?? null) && trim($query['meta_key']) !== '') {
+        $args['orderby']  = $orderby;
+        $args['meta_key'] = sanitize_text_field($query['meta_key']);
+    }
+
+    //===> Terms of each Taxonomy Type, by ID <===//
+    if (!empty($query['taxonomies-types'])) {
+        $args['tax_query'] = array('relation' => 'AND');
+        foreach ((array) $query['taxonomies-types'] as $taxonomy) {
+            if (!is_string($taxonomy) || empty($query[$taxonomy . '-terms'])) continue;
+            if (!phenix_query_taxonomy_allowed($taxonomy)) { $none = true; continue; }
+            $args['tax_query'][] = array(
+                'terms' => array_map('intval', array_filter((array) $query[$taxonomy . '-terms'], 'is_scalar')),
+                'operator' => 'IN',
+                'field' => 'term_id',
+                'taxonomy' => $taxonomy,
+                'include_children' => true,
+            );
+        }
+    }
+
+    //===> A Taxonomy the Block May Not Use <===//
+    if ($none) $args['post__in'] = array(0);
+
+    return $args;
+}
+
 //==== Query Arguments ====//
 /**
- * The WP_Query arguments of a Posts Query and its pds_pagination() options, built as pds_query_render_legacy() builds them:
- * the pagination_* keys, the taxonomies and terms, per page, the page, and the search keywords and URL filters.
+ * The WP_Query arguments of a Posts Query and its phenix_pagination() options: the cleaned arguments of the attribute
+ * (phenix_posts_query_clean()), per page, the page, and the search keywords and URL filters.
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{0: array, 1: array}
 */
-function pds_posts_query_args($query) {
-    $query = (array) $query;
+function phenix_posts_query_args($attribute) {
+    $attribute = (array) $attribute;
+    $query = phenix_posts_query_clean($attribute);
 
-    //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
+    //===> Pagination Options (PB-193): the phenix_pagination() parameters <===//
     $pagination_options = array();
     foreach (array('container', 'buttons', 'normal_btn', 'active_btn', 'next_icon', 'prev_icon') as $option) {
-        if (isset($query["pagination_{$option}"]) && is_string($query["pagination_{$option}"]) && trim($query["pagination_{$option}"]) !== '') {
-            $pagination_options[$option] = sanitize_text_field($query["pagination_{$option}"]);
+        if (isset($attribute["pagination_{$option}"]) && is_string($attribute["pagination_{$option}"]) && trim($attribute["pagination_{$option}"]) !== '') {
+            $pagination_options[$option] = sanitize_text_field($attribute["pagination_{$option}"]);
         }
-        unset($query["pagination_{$option}"]);
-    }
-    //===> Filter Bar Settings (PB-124): not WP_Query arguments <===//
-    foreach (array_keys($query) as $key) { if (strpos((string) $key, 'filter_') === 0) unset($query[$key]); }
-
-    //===> Generate Taxonomies Query <===//
-    if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
-        //===> Create Taxonomies in Query <===//
-        $query['tax_query'] = array('relation' => 'AND');
-
-        //===> for Each Taxonomy Type <===//
-        foreach ($query['taxonomies-types'] as $taxonomy) {
-            //===> Push the Taxonomy and its Terms <===//
-            if (isset($query[$taxonomy.'-terms']) && count($query[$taxonomy.'-terms']) > 0) {
-                //===> Get Terms <===//
-                $terms = array();
-                foreach ($query[$taxonomy.'-terms'] as $term) {
-                    $terms[] = (int) $term;
-                }
-
-                //===> Add the Taxonomy <===//
-                $query['tax_query'][] = array(
-                    'terms' => $terms,
-                    'operator' => 'IN',
-                    'field' => 'term_id',
-                    'taxonomy' => $taxonomy,
-                    'include_children' => true,
-                );
-            }
-        }
-
-        //===> Remove unnecessary Args from the Query <===//
-        unset($query['taxonomies-types']);
-        unset($query[$taxonomy.'-terms']);
-    }
-
-    /*===> Sort by a Custom Field (PB-189): the meta key goes with a Meta Value order only, since a meta key alone also filters the posts <===*/
-    $orderby = is_string($query['orderby'] ?? null) ? $query['orderby'] : '';
-    if (in_array($orderby, array('meta_value', 'meta_value_num'), true) && is_string($query['meta_key'] ?? null) && trim($query['meta_key']) !== '') {
-        $query['meta_key'] = sanitize_text_field($query['meta_key']);
-    } else {
-        unset($query['meta_key']);
-        if ($orderby === 'meta_value' || $orderby === 'meta_value_num') unset($query['orderby']);
     }
 
     /*===> Query Items <===*/
-    $posts_per_page = isset($query['per_page']) ? (int) $query['per_page'] : get_option('posts_per_page', 12);
+    $posts_per_page = is_scalar($attribute['per_page'] ?? null) ? (int) $attribute['per_page'] : get_option('posts_per_page', 12);
     $query['posts_per_page'] = $posts_per_page;
 
     /*===> Set Pagination Page <===*/
@@ -220,53 +287,30 @@ function pds_posts_query_args($query) {
     $query['fields'] = '';
 
     /*===> Check for Search Query <===*/
-    if (isset($query['s'])) {
-        //===> if Search is Enable <===//
-        if ($query['s'] === true) {
-            //===> Get Search Keywords <===//
-            $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
+    if (($attribute['s'] ?? null) === true) {
+        //===> Get Search Keywords <===//
+        $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
 
-            //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            }
-
-            //===> Set Default Type <===//
-            else if (!isset($query['post_type']) || empty($query['post_type'])) {
-                $query['post_type'] = pds_query_search_type();
-                $query['posts_per_page'] = pds_query_search_per_page($posts_per_page);
-            };
-
-            //===> Generate Taxonomies from the URL <===//
-            if (!isset($query['tax_query'])) {
-                $query['tax_query'] = array('relation' => 'AND');
-            }
-
-            //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
-                //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-                //===> Support Comma Separated & Array Params, each term sanitized <===//
-                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
-                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
-                $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
-
-                //===> Add the Taxonomy to the Query <===//
-                if (count($url_terms) > 0) {
-                    $query['tax_query'][] = array(
-                        'terms' => $url_terms,
-                        'operator' => 'IN',
-                        'field' => 'slug',
-                        'taxonomy' => $taxonomy,
-                        'include_children' => true,
-                    );
-                }
-            }
+        //===> Get the Post Type <===//
+        $url_post_type = phenix_query_url_post_type();
+        if ($url_post_type !== '') {
+            $query['post_type'] = $url_post_type;
         }
-        //===> if its Disable Delete the Prop <===//
-        else { unset($query['s']); }
-    };
+
+        //===> Set Default Type <===//
+        else if (!isset($query['post_type']) || empty($query['post_type'])) {
+            $query['post_type'] = phenix_query_search_type();
+            $query['posts_per_page'] = phenix_query_search_per_page($posts_per_page);
+        };
+
+        //===> Generate Taxonomies from the URL <===//
+        if (!isset($query['tax_query'])) {
+            $query['tax_query'] = array('relation' => 'AND');
+        }
+
+        //===> for Each Taxonomy of the Post Type <===//
+        foreach (phenix_query_url_taxonomies($query['post_type']) as $url_taxonomy) $query['tax_query'][] = $url_taxonomy;
+    }
 
     return array($query, $pagination_options);
 }
@@ -279,7 +323,7 @@ function pds_posts_query_args($query) {
  * @since Phenix Blocks 2.0.0
  * @return array|null
 */
-function pds_query_loop_save() {
+function phenix_query_loop_save() {
     global $wp_query, $post;
     if (!$wp_query || !in_the_loop()) return null;
     return array('query' => $wp_query, 'current' => $wp_query->current_post, 'post' => $post);
@@ -287,11 +331,11 @@ function pds_query_loop_save() {
 
 //==== Back to the Page's Own Loop ====//
 /**
- * Puts the main query, its position and the current post back as pds_query_loop_save() found them.
+ * Puts the main query, its position and the current post back as phenix_query_loop_save() found them.
  * @since Phenix Blocks 2.0.0
  * @return void
 */
-function pds_query_loop_restore($loop) {
+function phenix_query_loop_restore($loop) {
     if (!$loop) return;
     $loop['query']->current_post = $loop['current'];
     $loop['query']->in_the_loop  = true;
@@ -309,9 +353,9 @@ function pds_query_loop_restore($loop) {
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return array{query: WP_Query|null, pagination: array}
 */
-function pds_posts_query_run($query_attribute) {
+function phenix_posts_query_run($query_attribute) {
     static $runs = array();
-    list($query, $pagination_options) = pds_posts_query_args($query_attribute);
+    list($query, $pagination_options) = phenix_posts_query_args($query_attribute);
     $key = md5((string) wp_json_encode($query));
     if (isset($runs[$key])) return $runs[$key];
 
@@ -335,36 +379,36 @@ function pds_posts_query_run($query_attribute) {
 
 //==== The Card per Post ====//
 /**
- * The posts of a Posts Query for its Card (pds_card_render()): the Card Template per post, or the Card's inner blocks per
+ * The posts of a Posts Query for its Card (phenix_card_render()): the Card Template per post, or the Card's inner blocks per
  * post with postId and postType in context. No wrapper per post: the Grid Row (or the page) holds them.
  * @since Phenix Blocks 2.0.0-alpha.2
  * @return string
 */
-function pds_posts_query_cards($block) {
-    $loop = pds_query_loop_save();
-    $run = pds_posts_query_run($block->context['phenix/postsQuery'] ?? array());
+function phenix_posts_query_cards($block) {
+    $loop = phenix_query_loop_save();
+    $run = phenix_posts_query_run($block->context['phenix/postsQuery'] ?? array());
     $the_query = $run['query'];
     if (!$the_query || !$the_query->have_posts()) {
-        pds_query_loop_restore($loop);
+        phenix_query_loop_restore($loop);
         return '';
     }
-    $template_part = pds_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
-    $filter_taxonomy = pds_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
+    $template_part = phenix_blocks_template_slug($block->context['phenix/postsTemplatePart'] ?? '');
+    $filter_taxonomy = phenix_posts_query_filter_taxonomy($block->context['phenix/postsQuery'] ?? array());
 
     $markup = '';
     while ($the_query->have_posts()) {
         $the_query->the_post();
         if ($template_part !== '') {
-            $markup .= pds_posts_query_filter_item(pds_query_card($template_part, $the_query), $filter_taxonomy);
+            $markup .= phenix_posts_query_filter_item(phenix_query_card($template_part, $the_query), $filter_taxonomy);
             continue;
         }
         $block_instance = $block->parsed_block;
         $block_instance['blockName'] = 'core/null';
-        $markup .= pds_posts_query_filter_item((new WP_Block($block_instance, array('postId' => get_the_ID(), 'postType' => get_post_type())))->render(array('dynamic' => false)), $filter_taxonomy);
+        $markup .= phenix_posts_query_filter_item((new WP_Block($block_instance, array('postId' => get_the_ID(), 'postType' => get_post_type())))->render(array('dynamic' => false)), $filter_taxonomy);
     }
     $the_query->rewind_posts();
     wp_reset_postdata();
-    pds_query_loop_restore($loop);
+    phenix_query_loop_restore($loop);
     return $markup;
 }
 
@@ -375,7 +419,7 @@ function pds_posts_query_cards($block) {
  * @since Phenix Blocks 1.8.1
  * @return string
 */
-function pds_posts_query_filter_item($markup, $taxonomy) {
+function phenix_posts_query_filter_item($markup, $taxonomy) {
     if ($taxonomy === '' || trim($markup) === '') return $markup;
 
     //===> The Classes of the Current Post <===//
@@ -410,59 +454,18 @@ function pds_posts_query_filter_item($markup, $taxonomy) {
  * @since Phenix Blocks 1.0
  * @return string
 */
-function pds_query_render_legacy($block_attributes) {
+function phenix_query_render_legacy($block_attributes) {
     //===> Start Collecting Data <===//
     $markup = '';ob_start();
 
     //===> Define Attributes <===//
     $slider_attrs = ""; 
     $grid_classes = "";
-    $query = $block_attributes['query'];
-
-    //===> Pagination Options (PB-193): the pds_pagination() parameters, kept out of the WP_Query arguments <===//
-    $pagination_options = array();
-    foreach (array('container', 'buttons', 'normal_btn', 'active_btn', 'next_icon', 'prev_icon') as $option) {
-        if (isset($query["pagination_{$option}"]) && is_string($query["pagination_{$option}"]) && trim($query["pagination_{$option}"]) !== '') {
-            $pagination_options[$option] = sanitize_text_field($query["pagination_{$option}"]);
-        }
-        unset($query["pagination_{$option}"]);
-    }
-
-    $template_part = pds_blocks_template_slug($block_attributes['template_part'] ?? '');
-
-    //===> Generate Taxonomies Query <===//
-    if (isset($query['taxonomies-types']) && count($query['taxonomies-types']) > 0) {
-        //===> Create Taxonomies in Query <===//
-        $query['tax_query'] = array('relation' => 'AND');
-
-        //===> for Each Taxonomy Type <===//
-        foreach ($query['taxonomies-types'] as $taxonomy) {
-            //===> Push the Taxonomy and its Terms <===//
-            if (isset($query[$taxonomy.'-terms']) && count($query[$taxonomy.'-terms']) > 0) {
-                //===> Get Terms <===//
-                $terms = array();
-                foreach ($query[$taxonomy.'-terms'] as $term) {
-                    $terms[] = (int) $term;
-                }
-
-                //===> Add the Taxonomy <===//
-                $query['tax_query'][] = array(
-                    'terms' => $terms,
-                    'operator' => 'IN',
-                    'field' => 'term_id',
-                    'taxonomy' => $taxonomy,
-                    'include_children' => true,
-                );
-            }
-        }
-
-        //===> Remove unnecessary Args from the Query <===//
-        unset($query['taxonomies-types']);
-        unset($query[$taxonomy.'-terms']);
-    }
+    $attribute = (array) ($block_attributes['query'] ?? array());
+    $template_part = phenix_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Render Options <===//
-    $renderedProps = pds_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
+    $renderedProps = phenix_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
 
     //===> Get Rendered Attributes <===//
     $slider_attrs = $renderedProps["slider_attrs"];
@@ -470,68 +473,10 @@ function pds_query_render_legacy($block_attributes) {
 
     //===> Get Current Global Query <===//
     global $wp_query;
-    $loop = pds_query_loop_save();
+    $loop = phenix_query_loop_save();
 
-    /*===> Query Items <===*/
-    $posts_per_page = isset($query['per_page']) ? (int) $query['per_page'] : get_option('posts_per_page', 12);
-    $query['posts_per_page'] = $posts_per_page;
-
-    /*===> Set Pagination Page <===*/
-    $paged = get_query_var('paged') ? get_query_var('paged') : (get_query_var('page') ? get_query_var('page') : 1);
-    $query['paged'] = $paged;
-
-    /*===> Ensure proper post counting <===*/
-    $query['no_found_rows'] = false;
-    $query['fields'] = '';
-
-    /*===> Check for Search Query <===*/
-    if (isset($query['s'])) {
-        //===> if Search is Enable <===//
-        if ($query['s'] === true) {
-            //===> Get Search Keywords <===//
-            $query['s'] = isset($_GET["s"]) ? sanitize_text_field(wp_unslash($_GET["s"])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public search links (GET), read only
-
-            //===> Get the Post Type <===//
-            if (isset($_GET["post_type"])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $query['post_type'] = sanitize_text_field(wp_unslash($_GET["post_type"])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            }
-
-            //===> Set Default Type <===//
-            else if (!isset($query['post_type']) || empty($query['post_type'])) {
-                $query['post_type'] = pds_query_search_type();
-                $query['posts_per_page'] = pds_query_search_per_page($posts_per_page);
-            };
-
-            //===> Generate Taxonomies from the URL <===//
-            if (!isset($query['tax_query'])) {
-                $query['tax_query'] = array('relation' => 'AND');
-            }
-
-            //===> for Each Taxonomy of the Post Type <===//
-            foreach (get_object_taxonomies($query['post_type'] === 'any' ? array_values(get_post_types(array('exclude_from_search' => false))) : $query['post_type']) as $taxonomy) {
-                //===> Skip Taxonomies Not Present in the URL <===//
-                if (!isset($_GET[$taxonomy]) || $_GET[$taxonomy] === '') continue; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-
-                //===> Support Comma Separated & Array Params, each term sanitized <===//
-                $url_value = wp_unslash($_GET[$taxonomy]); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each term is sanitized on the next line
-                $url_terms = array_map('sanitize_text_field', is_array($url_value) ? $url_value : explode(',', (string) $url_value));
-                $url_terms = array_values(array_filter($url_terms, function($term) { return $term !== ''; }));
-
-                //===> Add the Taxonomy to the Query <===//
-                if (count($url_terms) > 0) {
-                    $query['tax_query'][] = array(
-                        'terms' => $url_terms,
-                        'operator' => 'IN',
-                        'field' => 'slug',
-                        'taxonomy' => $taxonomy,
-                        'include_children' => true,
-                    );
-                }
-            }
-        }
-        //===> if its Disable Delete the Prop <===//
-        else { unset($query['s']); }
-    };
+    //===> Query Arguments and Pagination Options, the Same as the Newer Block's <===//
+    list($query, $pagination_options) = phenix_posts_query_args($attribute);
 
     //===> Create New Query <===//
     if (isset($query['post_type'])) {
@@ -544,8 +489,8 @@ function pds_query_render_legacy($block_attributes) {
         $current_query = $wp_query->query;
 
         //===> Merge New Parameters <====//
-        $current_query['posts_per_page'] = $posts_per_page;
-        $current_query['paged'] = $paged;
+        $current_query['posts_per_page'] = $query['posts_per_page'];
+        $current_query['paged'] = $query['paged'];
 
         //===> Reset Query with New Parameters <====//
         query_posts($current_query); // phpcs:ignore WordPress.WP.DiscouragedFunctions.query_posts_query_posts -- the block pages the main query on archives, so pagination links follow it (as since 1.0)
@@ -553,7 +498,7 @@ function pds_query_render_legacy($block_attributes) {
 
     //==== Start Query =====//
     //===> A search of the block's own post type stays empty without results: the page's own search may have other types <===//
-    $own_search = isset($the_query, $query['s']) && $wp_query->is_search() && !isset($_GET['post_type']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    $own_search = isset($the_query, $query['s']) && $wp_query->is_search() && phenix_query_url_post_type() === '';
     if (isset($the_query) && $the_query->have_posts() || !$own_search && have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
@@ -565,7 +510,7 @@ function pds_query_render_legacy($block_attributes) {
             while ($the_query->have_posts()):
                 //=== Template Part ===//
                 $the_query->the_post();
-                echo pds_query_card($template_part, $the_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
+                echo phenix_query_card($template_part, $the_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
             endwhile;
         } 
         //===> Native Loop <===//
@@ -574,7 +519,7 @@ function pds_query_render_legacy($block_attributes) {
             while (have_posts()):
                 //=== Template Part ===//
                 the_post();
-                echo pds_query_card($template_part, $wp_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
+                echo phenix_query_card($template_part, $wp_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
             endwhile;
         };
 
@@ -584,21 +529,21 @@ function pds_query_render_legacy($block_attributes) {
         }
 
         //=== Pagination ===//
-        if (isset($query['pagination']) && $query['pagination'] === true) {
+        if (($attribute['pagination'] ?? null) === true) {
             //===> Custom Query <===//
             if (isset($query['post_type']) && $the_query->have_posts() && !empty($query['post_type'])) {
-                pds_pagination($the_query, $pagination_options);
+                phenix_pagination($the_query, $pagination_options);
             } 
             //===> Native Query <===//
             else {
-                pds_pagination($wp_query, $pagination_options);
+                phenix_pagination($wp_query, $pagination_options);
             };
         }
 
         //=== Reset Query Data ===//
         wp_reset_postdata();
     }
-    pds_query_loop_restore($loop);
+    phenix_query_loop_restore($loop);
 
     //===> Stop Collecting Data <===//
     $blockOutput = ob_get_clean();

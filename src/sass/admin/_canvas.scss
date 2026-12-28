@@ -311,16 +311,16 @@
 $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 .wp-block-phenix-card, .wp-block-phenix-card > .pds-card-item {display: contents;}
 
-@mixin pds_card_gap($size, $flow:'both') {
+@mixin phenix_card_gap($size, $flow:'both') {
     @if ($flow == 'y' or $flow == 'both') { #{$pds-card-items} { @include margin_block(#{$size}, 'end'); } }
     @if ($flow == 'x' or $flow == 'both') { #{$pds-card-items} { @include padding_inline(calc(#{$size} / 2)); } }
 }
 
-@mixin pds_card_grid($infix:'') {
+@mixin phenix_card_grid($infix:'') {
     @each $size in 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70 {
-        .gp#{$infix}-#{$size} {@include pds_card_gap(REM($size))}
-        .gpx#{$infix}-#{$size} {@include pds_card_gap(REM($size), 'x')}
-        .gpy#{$infix}-#{$size} {@include pds_card_gap(REM($size), 'y')}
+        .gp#{$infix}-#{$size} {@include phenix_card_gap(REM($size))}
+        .gpx#{$infix}-#{$size} {@include phenix_card_gap(REM($size), 'x')}
+        .gpy#{$infix}-#{$size} {@include phenix_card_gap(REM($size), 'y')}
     }
     @for $i from 1 through 12 {
         .row-cols#{$infix}-#{$i}:not(.row-cols#{$infix}-auto) { #{$pds-card-items} {width: (100% / $i);} }
@@ -329,14 +329,14 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
 }
 
 .row {
-    @include pds_card_gap(REM(30), 'x');
+    @include phenix_card_gap(REM(30), 'x');
     #{$pds-card-items} {flex-shrink: 0;}
 }
-@include pds_card_grid();
-@include small() {@include pds_card_grid('-sm');}
-@include medium() {@include pds_card_grid('-md');}
-@include large() {@include pds_card_grid('-lg');}
-@include xlarge() {@include pds_card_grid('-xl');}
+@include phenix_card_grid();
+@include small() {@include phenix_card_grid('-sm');}
+@include medium() {@include phenix_card_grid('-md');}
+@include large() {@include phenix_card_grid('-lg');}
+@include xlarge() {@include phenix_card_grid('-xl');}
 
 /*==== Visibility Option (PB-523): blocks shown to logged-in users or visitors only ====*/
 //===> A label in the corner. The editor draws its selection outline with ::after on every block, so the label
@@ -378,7 +378,7 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
     }
 }
 
-@mixin pds_slider_view($key) {
+@mixin phenix_slider_view($key) {
     @for $n from 1 through 12 {
         .block-editor-block-list__block[#{$key}="#{$n}"] {
             &.row, > .row {
@@ -388,11 +388,11 @@ $pds-card-items: '> .wp-block-phenix-card > * > :not(style, svg)';
     }
 }
 
-@include pds_slider_view('data-items');
-@include small() {@include pds_slider_view('data-sm');}
-@include medium() {@include pds_slider_view('data-md');}
-@include large() {@include pds_slider_view('data-lg');}
-@include xlarge() {@include pds_slider_view('data-xl');}
+@include phenix_slider_view('data-items');
+@include small() {@include phenix_slider_view('data-sm');}
+@include medium() {@include phenix_slider_view('data-md');}
+@include large() {@include phenix_slider_view('data-lg');}
+@include xlarge() {@include phenix_slider_view('data-xl');}
 
 /*==== Tabs and Accordion Blocks: dashed outlines and small labels, as the class-built ones have ====*/
 /*==== Tabs and Accordion blocks: dashed outline, and a label on hover and while editing ====*/

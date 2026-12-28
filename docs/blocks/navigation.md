@@ -34,15 +34,17 @@ With **Responsive** and **Toggle Button** on, the menu becomes a button on phone
 
 With **Menu Type: Custom Items** the menu is built in the block from [Menu Item](./menu-item) blocks: type each label in place, and select an item for its link, icon, new tab and **Add a Dropdown**. The links are saved in the page, so they are in the HTML for search engines and without JavaScript.
 
+Posts List shows published posts only, and both lists take the post types and taxonomies [Posts Query](./query.md#what-the-query-can-list) can list.
+
 On a Classic, Taxonomies or Posts List menu, **Edit the Items Here** saves its items in the block as Custom Items: the menu of the chosen location with its dropdowns, the top terms (with their child terms as dropdowns when **With Terms** is on) or the latest posts, up to **Max Items**. Count badges are not copied. The WordPress menu, terms and posts are not changed.
 
 The block remembers the source (`items_source`): **Refresh from Menu** / **Terms** / **Posts** reads it again and replaces the items, including changes made in the block. Later changes to the source show on the site only after a refresh and a save; this keeps the links in the page HTML for search engines and without JavaScript.
 
 ## Output
 
-Dynamic (rendered in PHP by `pds_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens, or turn on **Toggle Button**.
+Dynamic (rendered in PHP by `phenix_navigation_render`): a `px-navigation` list with the chosen items. For Custom Items the saved Menu Item blocks are printed inside that list. A [Button](./button) with **Menu (ID)** opens it on small screens, or turn on **Toggle Button**.
 
-**Dropdowns** are set as CSS variables on the menu (`pds_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
+**Dropdowns** are set as CSS variables on the menu (`phenix_navigation_dropdown_style()`), which the submenus read: `--dropdown-background`, `--dropdown-background-hvr`, `--dropdown-color`, `--dropdown-color-hvr`, `--dropdown-width`, `--dropdown-height`, `--dropdown-space`, `--dropdown-radius`, `--dropdown-border-width`, `--dropdown-border-color` and `--dropdown-shadow`. Colors must be palette names (`color-*`, `bg-*`) and sizes numbers; other values are dropped. A theme can set the same variables in its CSS.
 
 **Toggle Button** prints `<button class="menu-toggle hidden-md-up …" data-id="…">` before the menu (`hidden-lg-up` when it collapses below Desktop). It opens the menu with the same Phenix menu script as before; a menu with no Menu Location gets an ID for it.
 
@@ -55,7 +57,7 @@ Dynamic (rendered in PHP by `pds_navigation_render`): a `px-navigation` list wit
 |---|---|
 | Name | `phenix/navigation` |
 | Category | `phenix-blocks` |
-| Rendering | dynamic (PHP: `pds_navigation_render` in `src/blocks/navigation/index.php`) |
+| Rendering | dynamic (PHP: `phenix_navigation_render` in `src/blocks/navigation/index.php`) |
 | API version | 3 |
 | Parent | any |
 | Inner blocks | [Menu Item](./menu-item.md) |

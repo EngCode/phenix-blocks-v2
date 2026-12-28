@@ -24,13 +24,13 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 /*====> Phenix Colour Presets <====*/
-if (!function_exists('pds_theme_json_palette')) :
+if (!function_exists('phenix_theme_json_palette')) :
 	/**
 	 * The Phenix colour presets: the slugs Phenix CSS reads, with the default values from src/sass/_theme.scss.
 	 * @since Phenix Blocks 2.0.0
 	 * @return array
 	*/
-	function pds_theme_json_palette() {
+	function phenix_theme_json_palette() {
 		$colors = array(
 			'background'          => array('#f6f6f6', __('Background', 'pds-blocks')),
 			'text'                => array('#111111', __('Text', 'pds-blocks')),
@@ -76,13 +76,13 @@ if (!function_exists('pds_theme_json_palette')) :
 endif;
 
 /*====> Phenix Font Presets <====*/
-if (!function_exists('pds_theme_json_font_families')) :
+if (!function_exists('phenix_theme_json_font_families')) :
 	/**
 	 * The Phenix text fonts as font-family presets; their values are the --primary-font / --secondary-font / --style-font variables from the Fonts settings.
 	 * @since Phenix Blocks 2.0.0
 	 * @return array
 	*/
-	function pds_theme_json_font_families() {
+	function phenix_theme_json_font_families() {
 		return array(
 			array('slug' => 'primary-font',   'name' => __('Primary Font', 'pds-blocks'),   'fontFamily' => 'var(--primary-font)'),
 			array('slug' => 'secondary-font', 'name' => __('Secondary Font', 'pds-blocks'), 'fontFamily' => 'var(--secondary-font)'),
@@ -92,13 +92,13 @@ if (!function_exists('pds_theme_json_font_families')) :
 endif;
 
 /*====> Fill the Missing Presets <====*/
-if (!function_exists('pds_theme_json_fill_presets')) :
+if (!function_exists('phenix_theme_json_fill_presets')) :
 	/**
 	 * Return $theme_presets followed by each preset of $defaults whose slug the theme does not define.
 	 * @since Phenix Blocks 2.0.0
 	 * @return array|null null when nothing is missing
 	*/
-	function pds_theme_json_fill_presets($theme_presets, $defaults) {
+	function phenix_theme_json_fill_presets($theme_presets, $defaults) {
 		//====> Slugs the Theme Defines <====//
 		$theme_presets = is_array($theme_presets) ? $theme_presets : array();
 		$slugs         = array();
@@ -117,22 +117,22 @@ if (!function_exists('pds_theme_json_fill_presets')) :
 endif;
 
 /*====> theme.json Filter <====*/
-if (!function_exists('pds_theme_json_presets')) :
+if (!function_exists('phenix_theme_json_presets')) :
 	/**
 	 * Add the Phenix colour and font presets to the theme layer of theme.json (wp_theme_json_data_theme filter).
 	 * @since Phenix Blocks 2.0.0
 	 * @return WP_Theme_JSON_Data
 	*/
-	function pds_theme_json_presets($theme_json) {
+	function phenix_theme_json_presets($theme_json) {
 		//====> Theme Data: raw theme.json, presets keyed by origin (settings.color.palette.theme) <====//
 		$data     = $theme_json->get_data();
 		$settings = array();
 
 		//===> A preset list of one origin replaces the whole list, so the theme's own presets are sent back with the missing Phenix ones <===//
-		$palette = pds_theme_json_fill_presets($data['settings']['color']['palette']['theme'] ?? array(), pds_theme_json_palette());
+		$palette = phenix_theme_json_fill_presets($data['settings']['color']['palette']['theme'] ?? array(), phenix_theme_json_palette());
 		if ($palette) $settings['color']['palette'] = $palette;
 
-		$families = pds_theme_json_fill_presets($data['settings']['typography']['fontFamilies']['theme'] ?? array(), pds_theme_json_font_families());
+		$families = phenix_theme_json_fill_presets($data['settings']['typography']['fontFamilies']['theme'] ?? array(), phenix_theme_json_font_families());
 		if ($families) $settings['typography']['fontFamilies'] = $families;
 
 		//====> Nothing Missing <====//
@@ -147,4 +147,4 @@ if (!function_exists('pds_theme_json_presets')) :
 endif;
 
 /*====> Hooks <====*/
-add_filter('wp_theme_json_data_theme', 'pds_theme_json_presets');
+add_filter('wp_theme_json_data_theme', 'phenix_theme_json_presets');

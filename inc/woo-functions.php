@@ -21,11 +21,11 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 //====> . Check IF WooCommerce not Enabled . <=====//
-if (!function_exists('pds_woo_enabled') || !pds_woo_enabled()) {return;}
+if (!function_exists('phenix_woo_enabled') || !phenix_woo_enabled()) {return;}
 
 //====> WooCommerce Optimizer <====//
-if (!function_exists('pds_woo_scripts_optimize')) :
-    function pds_woo_scripts_optimize() {
+if (!function_exists('phenix_woo_scripts_optimize')) :
+    function phenix_woo_scripts_optimize() {
         //===> Define Scripts <===//
         $woo_scripts = array(
             "zoom",
@@ -57,7 +57,7 @@ if (!function_exists('pds_woo_scripts_optimize')) :
         );
 
         //===> Remove Scripts <===//
-        if (get_option('pds_woo_js') == "on") {
+        if (get_option('phenix_woo_js') == "on") {
             foreach ($woo_scripts as $script) {
                 wp_deregister_script($script);
             };
@@ -67,7 +67,7 @@ if (!function_exists('pds_woo_scripts_optimize')) :
         }
 
         //===> Remove Styles <===//
-        if (get_option('pds_woo_css') == "on") {
+        if (get_option('phenix_woo_css') == "on") {
             foreach ($woo_style as $style) {
                 wp_dequeue_style($style);
             };
@@ -75,12 +75,12 @@ if (!function_exists('pds_woo_scripts_optimize')) :
         }
     }
 
-    add_action('wp_enqueue_scripts', 'pds_woo_scripts_optimize', 99);
+    add_action('wp_enqueue_scripts', 'phenix_woo_scripts_optimize', 99);
 endif;
 
 //===> Get Full Price <===//
-if (!function_exists('pds_get_product_price_data')):
-    function pds_get_product_price_data($product) {
+if (!function_exists('phenix_get_product_price_data')):
+    function phenix_get_product_price_data($product) {
         //===> Check for Product <===//
         if (!$product) return;
 
@@ -127,8 +127,8 @@ if (!function_exists('pds_get_product_price_data')):
 endif;
 
 //===> Custom Sorting <===//
-if (!function_exists('pds_woo_products_sorting')):
-    function pds_woo_products_sorting($query) {
+if (!function_exists('phenix_woo_products_sorting')):
+    function phenix_woo_products_sorting($query) {
         //===> Get Current Post Type <===//
         if (isset($post) && $post->ID) {
             $post_type = get_post_type($post->ID);
@@ -188,12 +188,12 @@ if (!function_exists('pds_woo_products_sorting')):
         }
     }
 
-    add_action('pre_get_posts', 'pds_woo_products_sorting');
+    add_action('pre_get_posts', 'phenix_woo_products_sorting');
 endif;
 
 //===> Cart Fragment <===//
-if (!function_exists('pds_cart_table_fragment')):
-    function pds_cart_table_fragment($fragments) {
+if (!function_exists('phenix_cart_table_fragment')):
+    function phenix_cart_table_fragment($fragments) {
         //===> Start Clean Data <===//
         ob_start();
 
@@ -219,12 +219,18 @@ if (!function_exists('pds_cart_table_fragment')):
         wp_die();
     }
 
-    add_filter('woocommerce_add_to_cart_fragments', 'pds_cart_table_fragment');
+    add_filter('woocommerce_add_to_cart_fragments', 'phenix_cart_table_fragment');
 endif;
 
 //====> Cart Table Updater <====//
-if (!function_exists('pds_woocommerce_update_cart')):
-    function pds_woocommerce_update_cart() {
+if (!function_exists('phenix_woocommerce_update_cart')):
+    /**
+     * The visitor's own cart total, calculated again: it takes no input and changes no saved data, so it has no nonce
+     * (cached shop pages must keep working)
+     * @since Phenix Blocks 1.0
+     * @return void
+    */
+    function phenix_woocommerce_update_cart() {
         //====> Check for Cart <====//
         if (WC()->cart) {
             //===> Recalculate totals <===//
@@ -243,13 +249,13 @@ if (!function_exists('pds_woocommerce_update_cart')):
         wp_die();
     }
 
-    add_action('wp_ajax_pds_update_cart', 'pds_woocommerce_update_cart'); 
-    add_action('wp_ajax_nopriv_pds_update_cart', 'pds_woocommerce_update_cart');
+    add_action('wp_ajax_phenix_update_cart', 'phenix_woocommerce_update_cart'); 
+    add_action('wp_ajax_nopriv_phenix_update_cart', 'phenix_woocommerce_update_cart');
 endif;
 
 //===> Products Variation Attributes Select Creator <====//
-if (!function_exists("pds_woo_attributes_select")):
-    function pds_woo_attributes_select($attributes, $selected_attributes, $available_variations, $style = "radius-sm", $wrapper_style= "w-150 me-15", $label = false, $exeptions = array()) {
+if (!function_exists("phenix_woo_attributes_select")):
+    function phenix_woo_attributes_select($attributes, $selected_attributes, $available_variations, $style = "radius-sm", $wrapper_style= "w-150 me-15", $label = false, $exeptions = array()) {
         //===> Check the Selected Attribute <===//
         if (!$selected_attributes || !isset($selected_attributes)) { $selected_attributes = array(); }
 
@@ -311,9 +317,9 @@ if (!function_exists("pds_woo_attributes_select")):
 endif;
 
 //===> Apply per_page to main query on WooCommerce pages <====//
-if (!function_exists('pds_woo_main_query_filter')):
+if (!function_exists('phenix_woo_main_query_filter')):
     //====> Apply per_page to main query on WooCommerce pages <====//
-    function pds_woo_main_query_filter($query) {
+    function phenix_woo_main_query_filter($query) {
         //===> Check if the query is for WooCommerce pages <====//
         if (!is_admin() && $query->is_main_query() && function_exists('is_woocommerce') && (is_shop() || is_product_category() || is_product_tag())) {
             $query->set('posts_per_page', get_option('posts_per_page'));
@@ -321,12 +327,12 @@ if (!function_exists('pds_woo_main_query_filter')):
     }
 
     //====> Apply to pre_get_posts with high priority <====//
-    add_action('pre_get_posts', 'pds_woo_main_query_filter', 999);
+    add_action('pre_get_posts', 'phenix_woo_main_query_filter', 999);
 endif;
 
 //===> Advanced Attribute Filters (Color, Weight, Pieces) <====//
-if (!function_exists('pds_woo_advanced_filters')):
-    function pds_woo_advanced_filters($query) {
+if (!function_exists('phenix_woo_advanced_filters')):
+    function phenix_woo_advanced_filters($query) {
         //===> Only on frontend main query for WooCommerce pages <===//
         if (is_admin() || !$query->is_main_query()) return;
         if (!function_exists('is_woocommerce')) return;
@@ -395,17 +401,17 @@ if (!function_exists('pds_woo_advanced_filters')):
         }
     }
 
-    add_action('pre_get_posts', 'pds_woo_advanced_filters', 998);
+    add_action('pre_get_posts', 'phenix_woo_advanced_filters', 998);
 endif;
 
 //====> Wishlist Checker <====//
-if (!function_exists('pds_is_in_wishlist')) :
+if (!function_exists('phenix_is_in_wishlist')) :
     /**
      * Check if the Product is in the Wishlist
      * @since Phenix WP 1.0
      * @return bool
      */
-    function pds_is_in_wishlist($product_id) {
+    function phenix_is_in_wishlist($product_id) {
         //===> Check if it is in Wishlist <===//
         $is_in_wishlist = YITH_WCWL_Wishlists()->is_product_in_wishlist($product_id);
         //===> Return the Result <===//
@@ -414,17 +420,18 @@ if (!function_exists('pds_is_in_wishlist')) :
 endif;
 
 //===> Get Product Data for Quick View <====//
-if (!function_exists('pds_get_product_callback')) :
-    function pds_get_product_callback() {
+if (!function_exists('phenix_get_product_callback')) :
+    function phenix_get_product_callback() {
         //===> Product ID: a public quick view of a published product, so no nonce (cached shop pages must keep working) <===//
         $product_id = isset($_POST['product_id']) ? absint(wp_unslash($_POST['product_id'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
         if (!$product_id) {
             wp_send_json_error('No product ID');
         }
 
-        //===> Get the Product: published products only, so drafts and private posts are never rendered <===//
+        //===> Get the Product: published products a visitor can see, so drafts, private, password-protected and hidden ones are never rendered <===//
         $product = get_post($product_id);
-        if (!$product || $product->post_type !== 'product' || !is_post_publicly_viewable($product)) { wp_send_json_error('Invalid product ID'); }
+        $details = $product && $product->post_type === 'product' ? wc_get_product($product) : null;
+        if (!$details || !is_post_publicly_viewable($product) || post_password_required($product) || $details->get_catalog_visibility() === 'hidden') { wp_send_json_error('Invalid product ID'); }
 
         //====> Load the Template Part with Product Data <===//
         ob_start(); get_template_part('template-parts/woo/quick-view', null, $product);
@@ -437,6 +444,6 @@ if (!function_exists('pds_get_product_callback')) :
         wp_die();
     }
 
-    add_action('wp_ajax_pds_get_product', 'pds_get_product_callback');
-    add_action('wp_ajax_nopriv_pds_get_product', 'pds_get_product_callback');
+    add_action('wp_ajax_phenix_get_product', 'phenix_get_product_callback');
+    add_action('wp_ajax_nopriv_phenix_get_product', 'phenix_get_product_callback');
 endif;

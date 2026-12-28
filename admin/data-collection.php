@@ -1,17 +1,17 @@
 <?php
     if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
     //====> Shared Options <====//
-    $assets_url = plugin_dir_url(__FILE__);
-    $icons_url = str_replace('admin/', 'assets/img/blocks/core/', $assets_url);
+    $phenix_assets_url = plugin_dir_url(__FILE__);
+    $phenix_icons_url = str_replace('admin/', 'assets/img/blocks/core/', $phenix_assets_url);
 
     //===> Data Panel Head (PB-542): title, description, search, import, export and Add New <===//
-    if (!function_exists('pds_data_panel_head')) :
+    if (!function_exists('phenix_data_panel_head')) :
         /**
          * The head of a Data Manager list: its title and the toolbar the lists share
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return void
         */
-        function pds_data_panel_head($type, $title, $description, $add_label) { ?>
+        function phenix_data_panel_head($type, $title, $description, $add_label) { ?>
             <div class="pds-dm-head">
                 <!-- Title -->
                 <div class="pds-dm-head-text">
@@ -33,13 +33,13 @@
     endif;
 
     //===> Data List (PB-542): rows from data-collection.js, an empty state and the pages <===//
-    if (!function_exists('pds_data_panel_list')) :
+    if (!function_exists('phenix_data_panel_list')) :
         /**
          * A Data Manager list: rows filled by data-collection.js, with an empty state and pagination
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return void
         */
-        function pds_data_panel_list($type, $empty_text) { ?>
+        function phenix_data_panel_list($type, $empty_text) { ?>
             <ul class="reset-list pds-dm-list <?php echo esc_attr($type); ?>_list" data-type="<?php echo esc_attr($type); ?>"></ul>
             <p class="pds-dm-empty" hidden><?php echo esc_html($empty_text); ?></p>
             <div class="pds-dm-pages data-pagination hidden">
@@ -51,15 +51,15 @@
     endif;
 
     //===> Dashicons List (PB-543): the menu icon picker's icons, read from WordPress's own dashicons.css <===//
-    if (!function_exists('pds_dashicons_list')) :
+    if (!function_exists('phenix_dashicons_list')) :
         /**
          * The Dashicons names (without "dashicons-"), cached until WordPress updates
          * @since Phenix Blocks 2.0.0-alpha.2
          * @return array
         */
-        function pds_dashicons_list() {
+        function phenix_dashicons_list() {
             //===> Cached for This WordPress Version <===//
-            $cache_key = 'pds_dashicons_' . md5(get_bloginfo('version'));
+            $cache_key = 'phenix_dashicons_' . md5(get_bloginfo('version'));
             $icons     = get_transient($cache_key);
             if (is_array($icons)) return $icons;
 
@@ -76,8 +76,8 @@
     endif;
 
     //===> Types Panel <===//
-    if (!function_exists('pds_types_panel')) {
-        function pds_types_panel() {
+    if (!function_exists('phenix_types_panel')) {
+        function phenix_types_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -91,8 +91,8 @@
     }
 
     //===> Taxonomies Panel <===//
-    if (!function_exists('pds_taxonomies_panel')) {
-        function pds_taxonomies_panel() {
+    if (!function_exists('phenix_taxonomies_panel')) {
+        function phenix_taxonomies_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -106,8 +106,8 @@
     }
 
     //===> Locations Panel <===//
-    if (!function_exists('pds_menus_locations_panel')) {
-        function pds_menus_locations_panel() {
+    if (!function_exists('phenix_menus_locations_panel')) {
+        function phenix_menus_locations_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -121,8 +121,8 @@
     }
 
     //===> Metaboxes Panel <===//
-    if (!function_exists('pds_metabox_panel')) {
-        function pds_metabox_panel() {
+    if (!function_exists('phenix_metabox_panel')) {
+        function phenix_metabox_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -136,8 +136,8 @@
     }
 
     //===> Theme Part Options Panel (PB-545): read-only, from the theme's template-parts JSON files <===//
-    if (!function_exists('pds_theme_parts_panel')) {
-        function pds_theme_parts_panel() {
+    if (!function_exists('phenix_theme_parts_panel')) {
+        function phenix_theme_parts_panel() {
             ob_start();
             include(dirname(__FILE__) . '/panels/theme-parts.php');
             return ob_get_clean();
@@ -145,8 +145,8 @@
     }
 
     //===> Import / Export Panel <===//
-    if (!function_exists('pds_import_export_panel')) {
-        function pds_import_export_panel() {
+    if (!function_exists('phenix_import_export_panel')) {
+        function phenix_import_export_panel() {
             //===> Start Data <===//
             $template_markup = '';
             ob_start();
@@ -160,33 +160,33 @@
     }
 
     //====> Create Page <====//
-    if (function_exists('pds_add_admin_page')) :
+    if (function_exists('phenix_add_admin_page')) :
         //===> Fresh Theme Parts and Their Options When the Page Opens <===//
-        if (function_exists('pds_update_theme_parts')) pds_update_theme_parts(true);
+        if (function_exists('phenix_update_theme_parts')) phenix_update_theme_parts(true);
 
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pds_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo pds_add_admin_page(
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
+        echo phenix_add_admin_page(
             //==> Page Title <==//
             __('Data Manager', 'pds-blocks'),
             //==> Page Description <==//
             __('Post types, taxonomies, custom fields and menu locations registered by Phenix Blocks.', 'pds-blocks'),
             //==> Options Form Slug <==//
-            'pds-data-collection',
+            'phenix-data-collection',
             //==> Tabs List: the data first, then menu locations and the site-wide import and export (PB-542) <==//
             array(
-                array("title" => __('Post Types', 'pds-blocks'),     "slug" => "pds-types",         "icon" => "pxi-box",    "content" => 'pds_types_panel'),
-                array("title" => __('Taxonomies', 'pds-blocks'),     "slug" => "pds-taxonomy",      "icon" => "pxi-stack",  "content" => 'pds_taxonomies_panel'),
-                array("title" => __('Custom Fields', 'pds-blocks'),  "slug" => "pds-metabox",       "icon" => "pxi-pencil", "content" => 'pds_metabox_panel'),
-                array("title" => __('Theme Parts', 'pds-blocks'),    "slug" => "pds-theme-parts",   "icon" => "pxi-box",    "content" => 'pds_theme_parts_panel'),
-                array("title" => __('Menu Locations', 'pds-blocks'), "slug" => "pds-locations",     "icon" => "pxi-list",   "content" => 'pds_menus_locations_panel'),
-                array("title" => __('Import/Export', 'pds-blocks'),  "slug" => "pds-import-export", "icon" => "pxi-backup", "content" => 'pds_import_export_panel'),
+                array("title" => __('Post Types', 'pds-blocks'),     "slug" => "pds-types",         "icon" => "pxi-box",    "content" => 'phenix_types_panel'),
+                array("title" => __('Taxonomies', 'pds-blocks'),     "slug" => "pds-taxonomy",      "icon" => "pxi-stack",  "content" => 'phenix_taxonomies_panel'),
+                array("title" => __('Custom Fields', 'pds-blocks'),  "slug" => "pds-metabox",       "icon" => "pxi-pencil", "content" => 'phenix_metabox_panel'),
+                array("title" => __('Theme Parts', 'pds-blocks'),    "slug" => "pds-theme-parts",   "icon" => "pxi-box",    "content" => 'phenix_theme_parts_panel'),
+                array("title" => __('Menu Locations', 'pds-blocks'), "slug" => "pds-locations",     "icon" => "pxi-list",   "content" => 'phenix_menus_locations_panel'),
+                array("title" => __('Import/Export', 'pds-blocks'),  "slug" => "pds-import-export", "icon" => "pxi-backup", "content" => 'phenix_import_export_panel'),
             ),
             //==> Hide Submit Button <==//
             false
         );
 
         //===> Icons for the Menu Icon Picker (data-collection.js) <===//
-        wp_print_inline_script_tag((string) wp_json_encode(pds_dashicons_list(), JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-dashicons'));
+        wp_print_inline_script_tag((string) wp_json_encode(phenix_dashicons_list(), JSON_HEX_TAG | JSON_HEX_AMP), array('type' => 'application/json', 'id' => 'pds-dashicons'));
     endif;
 ?>

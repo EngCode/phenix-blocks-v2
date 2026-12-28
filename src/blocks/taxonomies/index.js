@@ -21,7 +21,7 @@ const save = () => <InnerBlocks.Content />;
 
 //===> Before PB-505 the Block Was Rendered in PHP and Saved Nothing: Grid Row (when it had Flexbox or a slider) and Card Are
 // Added When It Is Opened, With Its Layout Moved to the Grid Row and Its Card Template Kept. Until Then the Front End Renders
-// It as Before (pds_taxonomies_render_legacy()) <===//
+// It as Before (phenix_taxonomies_render_legacy()) <===//
 const dynamicBlock = withRepair({
     attributes: {...metadata.attributes, template_part: {type: 'string', default: '_placeholder'}},
     supports: metadata.supports,

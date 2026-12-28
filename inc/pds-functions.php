@@ -22,7 +22,7 @@
 if (!defined('ABSPATH')) : die('You are not allowed to call this page directly.'); endif;
 
 /*====> Pagination <====*/
-if (!function_exists('pds_pagination')) :
+if (!function_exists('phenix_pagination')) :
 	/**
 	 * Print pagination buttons for a WP_Query with paginate_links()
 	 * @since Phenix WP 1.0
@@ -32,7 +32,7 @@ if (!function_exists('pds_pagination')) :
 	 ** 02 - CF7 Customize
 	*/
 
-	function pds_pagination($query, $options = array()) {
+	function phenix_pagination($query, $options = array()) {
 		//===> Defaults: a partial options array keeps the defaults for the missing keys (PB-193) <===//
 		$options = wp_parse_args((array) $options, array(
 			"container"  => "flexbox align-center mb-30",
@@ -99,14 +99,14 @@ if (!function_exists('pds_pagination')) :
 endif;
 
 //===> Get Patterns <===//
-if (!function_exists('pds_get_patterns')) :
+if (!function_exists('phenix_get_patterns')) :
 	/**
 	 * Every registered block pattern, as arrays
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
 
-	function pds_get_patterns() {
+	function phenix_get_patterns() {
 		if (class_exists('WP_Block_Patterns_Registry')) {
 			//===> Get Registered Block Patterns <===//
 			$get_patterns = WP_Block_Patterns_Registry::get_instance()->get_all_registered();
@@ -126,7 +126,7 @@ if (!function_exists('pds_get_patterns')) :
 endif;
 
 //===> Get Templates Parts <===//
-if (!function_exists('pds_get_theme_parts')) :
+if (!function_exists('phenix_get_theme_parts')) :
 	/**
 	 * Get a list of files and directories from a given path
 	 * @since Phenix WP 1.0
@@ -134,7 +134,7 @@ if (!function_exists('pds_get_theme_parts')) :
 	 * @return array List of files and directories
 	*/
 
-	function pds_get_theme_parts($path, $extenstion = 'php') {
+	function phenix_get_theme_parts($path, $extenstion = 'php') {
 		//===> Define Files List <===//
 		$result = array();
 
@@ -173,7 +173,7 @@ if (!function_exists('pds_get_theme_parts')) :
 						//===> Get its Files List <===//
 						$sub_directory = new DirectoryIterator($child->getPathname());
 						//===> add the Files List to the Result <===//
-						$result[$name] = pds_get_theme_parts($sub_directory, $extenstion);
+						$result[$name] = phenix_get_theme_parts($sub_directory, $extenstion);
 					} catch (UnexpectedValueException $e) {
 						//===> Skip a folder that cannot be read <===//
 						continue;
@@ -197,16 +197,16 @@ if (!function_exists('pds_get_theme_parts')) :
 endif;
 
 //===> Get Templates Parts Select <===//
-if (!function_exists('pds_get_theme_parts_select')) :
+if (!function_exists('phenix_get_theme_parts_select')) :
 	/**
 	 * Template parts of the active theme as select options
 	 * @since Phenix WP 1.0
 	 * @return void
 	*/
 
-	function pds_get_theme_parts_select() {
+	function phenix_get_theme_parts_select() {
 		//===> Define Files List <===//
-        $Files_List = get_option("pds_theme_parts");
+        $Files_List = get_option("phenix_theme_parts");
 
         //===> Create Select Control <===//
         echo '<select class="form-control tx-capitalize" name="theme-part" title="Template Part" style="max-width:unset;">';
@@ -229,13 +229,13 @@ if (!function_exists('pds_get_theme_parts_select')) :
 endif;
 
 //===> Get Post Views <===//
-if (!function_exists('pds_get_post_views')) :
+if (!function_exists('phenix_get_post_views')) :
 	/**
 	 * The number of views a theme or plugin counted in the post_views_count field ("0" when there is none); read only
 	 * @since Phenix Blocks 1.0
 	 * @return string
 	*/
-	function pds_get_post_views($post_id) {
+	function phenix_get_post_views($post_id) {
 		//===> Define Counter <====//
 		$count_key = 'post_views_count';
 		$count = get_post_meta( $post_id, $count_key, true );
@@ -245,13 +245,13 @@ if (!function_exists('pds_get_post_views')) :
 endif;
 
 //===> Add Dynamic Options to CF7 Dropdowns <===//
-if (!function_exists('pds_cf7_dd_options')):
+if (!function_exists('phenix_cf7_dd_options')):
     /**
      * Fill CF7 select/checkbox/radio fields named cpt-{type}, cpt-current, tax-{taxonomy} or pds-country.
      * @since Phenix Blocks 1.0
      * @return array
     */
-    function pds_cf7_dd_options($form_control, $unused) {
+    function phenix_cf7_dd_options($form_control, $unused) {
         $name = (string) $form_control['name'];
         $values = null;
         $labels = array();
@@ -280,7 +280,7 @@ if (!function_exists('pds_cf7_dd_options')):
 
         //===> Countries Options <===//
         else if ($name === 'pds-country') {
-            $countries_list = get_option('pds_countries_list');
+            $countries_list = get_option('phenix_countries_list');
             if (empty($countries_list) || !is_array($countries_list)) { return $form_control; }
 
             $values = array_values(wp_list_pluck($countries_list, 'code'));
@@ -300,5 +300,5 @@ if (!function_exists('pds_cf7_dd_options')):
         return $form_control;
     }
 
-    add_filter('wpcf7_form_tag', 'pds_cf7_dd_options', 10, 2);
+    add_filter('wpcf7_form_tag', 'phenix_cf7_dd_options', 10, 2);
 endif;

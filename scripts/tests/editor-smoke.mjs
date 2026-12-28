@@ -44,7 +44,7 @@ const inserted = [];
 //===> Blocks whose block.json has a style attribute (WordPress adds one to others for its own supports) <===//
 const styled = new Set(readdirSync('src/blocks').map(folder => `src/blocks/${folder}/block.json`).filter(existsSync)
     .map(file => JSON.parse(readFileSync(file, 'utf8'))).filter(json => json.attributes?.style).map(json => json.name));
-//===> Dynamic blocks: the ones with a render callback in pds_blocks_list() <===//
+//===> Dynamic blocks: the ones with a render callback in phenix_blocks_list() <===//
 const dynamic = new Set([...readFileSync('src/blocks/blocks.php', 'utf8').matchAll(/'([a-z-]+)'\s*=>\s*'[a-z_]+_render'/g)].map(match => `phenix/${match[1]}`));
 await page.evaluate(() => wp.data.dispatch('core/block-editor').resetBlocks([]));
 

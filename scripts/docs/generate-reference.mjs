@@ -2,7 +2,7 @@
  * Generates the reference parts of docs/ from the code (npm run docs:ref):
  *   - docs/blocks/<folder>.md   one page per block, from its block.json (+ static/dynamic from blocks.php, children from edit.js)
  *   - docs/blocks/index.md      the block list
- *   - docs/developer/options.md every option in pds_get_options_list() with its bundled default
+ *   - docs/developer/options.md every option in phenix_get_options_list() with its bundled default
  *   - docs/developer/hooks.md   the plugin's own actions and filters (do_action / apply_filters)
  *   - docs/developer/controls.md the editor controls in src/blocks/px-controls/ (props, and which blocks use them)
  *   - design-system utility tables (breakpoints, containers, columns, gutters, spacing, sizing, colours, display,
@@ -114,12 +114,12 @@ writeGenerated('blocks/index.md', 'Blocks', [
 
 //====> Options <====//
 const adminPhp = read('admin/pds-admin.php');
-const listBody = adminPhp.slice(adminPhp.indexOf('function pds_get_options_list'), adminPhp.indexOf('return $pds_options;'));
-const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
+const listBody = adminPhp.slice(adminPhp.indexOf('function phenix_get_options_list'), adminPhp.indexOf('return $phenix_options;'));
+const options = [...listBody.matchAll(/array\('([a-z0-9_]+)',\s*'([a-z0-9-]+)'(?:,\s*(true|false))?(?:,\s*'[a-z]+')?\)/g)].map(m => ({ name: m[1], page: m[2], rest: m[3] === 'true' }));
 const defaults = JSON.parse(read('assets/json/pds-defaults.json'));
-const screens = { 'pds-admin': 'Design System', 'pds-data-collection': 'Data Manager', 'pds-optimization': 'Optimization', 'pds-general': '—' };
+const screens = { 'phenix-admin': 'Design System', 'phenix-data-collection': 'Data Manager', 'phenix-optimization': 'Optimization', 'phenix-general': '—' };
 writeGenerated('developer/options.md', 'Options', [
-    `${options.length} options, registered with \`register_setting()\` from \`pds_get_options_list()\` in \`admin/pds-admin.php\`. Defaults come from \`assets/json/pds-defaults.json\`; they are added once per plugin version, and an option that isn't stored reads its default.`, '',
+    `${options.length} options, registered with \`register_setting()\` from \`phenix_get_options_list()\` in \`admin/pds-admin.php\`. Defaults come from \`assets/json/pds-defaults.json\`; they are added once per plugin version, and an option that isn't stored reads its default.`, '',
     '| Option | Screen | REST | Bundled default |', '|---|---|---|---|',
     ...options.map(o => `| ${code(o.name)} | ${screens[o.page] || o.page} | ${o.rest ? 'yes' : 'no'} | ${escapeCell(shortJson(defaults[o.name]))} |`),
 ].join('\n'));
@@ -134,14 +134,14 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach(entry
 ['admin', 'inc', 'src'].forEach(dir => walk(path.join(root, dir)));
 phpFiles.push(path.join(root, 'pds-blocks.php'));
 const hooks = [];
-for (const file of phpFiles) {
+for (const file of phpFiles.filter(file => !/pds-legacy(-functions)?\.php$/.test(file))) { //===> not the stand-ins for old names <===//
     fs.readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
         for (const m of line.matchAll(/\b(apply_filters|do_action)\(\s*['"]([a-z0-9_]+)['"]/g)) {
             hooks.push({ kind: m[1] === 'do_action' ? 'action' : 'filter', name: m[2], where: path.relative(root, file).replace(/\\/g, '/') }); //===> file only: line numbers would make docs:check fail on every unrelated edit <===//
         }
     });
 }
-const own = hooks.filter(h => /^(pds|phenix|px)_/.test(h.name)).sort((a, b) => a.name.localeCompare(b.name) || a.where.localeCompare(b.where)); //===> sorted: the same output on every OS <===//
+const own = hooks.filter(h => /^(phenix|px)_/.test(h.name)).sort((a, b) => a.name.localeCompare(b.name) || a.where.localeCompare(b.where)); //===> sorted: the same output on every OS <===//
 writeGenerated('developer/hooks.md', 'Hooks', [
     `The plugin's own actions and filters (${own.length}). WordPress core hooks the plugin only *calls* are left out.`, '',
     '| Hook | Type | Where |', '|---|---|---|',

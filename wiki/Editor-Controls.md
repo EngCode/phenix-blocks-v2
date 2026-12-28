@@ -8,8 +8,8 @@ Two scripts load before every block's editor script (see [Blocks](Blocks)):
 
 | Script | Global | What it holds |
 |---|---|---|
-| `src/blocks/pds-helpers.js` (`pds-blocks-logic`) | `window.PhenixBlocks` | `OptionsRenderer` (see [Renderer](Renderer)), the setters `setObject`, `set_value`, `set_flexbox` and `valueHandler`, `componentsBuilder` / `viewScript` (run Phenix components inside the canvas), `blockAccessibility`, `checkPalette` |
-| `src/blocks/pds-data-list.js` (`pds-blocks-data`) | `window.PhenixBlocks.dataLists` | The option lists: button and lightbox types, tags, container sizes, media options, query options, the colour palette, animations, effects, component sizes, size ranges, styles (z-index, positions, radius, display, support options, backgrounds, borders) and typography |
+| `src/blocks/pds-helpers.js` (`phenix-blocks-logic`) | `window.PhenixBlocks` | `OptionsRenderer` (see [Renderer](Renderer)), the setters `setObject`, `set_value`, `set_flexbox` and `valueHandler`, `componentsBuilder` / `viewScript` (run Phenix components inside the canvas), `blockAccessibility`, `checkPalette` |
+| `src/blocks/pds-data-list.js` (`phenix-blocks-data`) | `window.PhenixBlocks.dataLists` | The option lists: button and lightbox types, tags, container sizes, media options, query options, the colour palette, animations, effects, component sizes, size ranges, styles (z-index, positions, radius, display, support options, backgrounds, borders) and typography |
 
 The option sets read their lists from `PhenixBlocks.dataLists`. To add a choice to a select (a new radius size, say), add it to the list there, and check that the class exists in the CSS.
 

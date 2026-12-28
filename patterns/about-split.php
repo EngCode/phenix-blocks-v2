@@ -8,7 +8,7 @@
 
 defined('ABSPATH') || exit;
 
-$pds_strings = array(
+$phenix_strings = array(
 	'About us' => _x('About us', 'pattern text', 'pds-blocks'),
 	'A clear process from first call to launch' => _x('A clear process from first call to launch', 'pattern text', 'pds-blocks'),
 	'We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.' => _x('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pattern text', 'pds-blocks'),
@@ -19,8 +19,8 @@ $pds_strings = array(
 	'Learn more' => _x('Learn more', 'pattern text', 'pds-blocks'),
 );
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); pds_blocks_pattern_markup() escapes each translation
-echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
+echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- wp:phenix/container {"metadata":{"name":"About: image and checklist"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"align":"align-center-y align-between","gpy":30}} -->
 <div class="wp-block-phenix-row row align-center-y align-between gpy-30"><!-- wp:phenix/column {"size":"12","style":{"support":["enable-animations"],"animation":{"name":"fadeInStart"}},"responsive":{"size-lg":"5"}} -->
@@ -90,4 +90,4 @@ echo pds_blocks_pattern_markup(<<<'PDS_PATTERN'
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PDS_PATTERN, $pds_strings);
+PHENIX_PATTERN, $phenix_strings);

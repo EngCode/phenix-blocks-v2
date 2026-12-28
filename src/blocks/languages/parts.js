@@ -2,7 +2,7 @@
  * Languages built from dedicated blocks (PB-182, the same pattern as Tabs, Accordion and Countdown Timer):
  * Languages > Language Button (dropdown only) + Language List > Language Link. The Languages and the List are built on the Group
  * (../group/edit.js, part), the Button and the Link on the Button (../button/edit.js, part).
- * The languages come from PHP (pds_languages_list() in ./index.php): Polylang, WPML, TranslatePress or the block's own list.
+ * The languages come from PHP (phenix_languages_list() in ./index.php): Polylang, WPML, TranslatePress or the block's own list.
  * The dropdown is the Phenix dropdown() (src/scripts/components/dropdown.ts): .px-dropdown > .px-toggle + the list (data-target).
  * ===> 01 - Templates
  * ===> 02 - Languages in the Editor
@@ -37,13 +37,13 @@ export const languagesTemplate = () => [
 export const listTemplate = () => [['phenix/language-link', LINK()]];
 
 /*====> Languages in the Editor <====*/
-//===> The Site's Languages (window.pdsLanguages, pds_languages_editor_data()), or samples when it has none <===//
+//===> The Site's Languages (window.phenixLanguages, phenix_languages_editor_data()), or samples when it has none <===//
 const SAMPLES = [
     {name: 'English', code: 'en', flag: '', current: true},
     {name: 'العربية', code: 'ar', flag: ''},
     {name: 'Français', code: 'fr', flag: ''},
 ];
-const siteLanguages = () => window.pdsLanguages?.languages || [];
+const siteLanguages = () => window.phenixLanguages?.languages || [];
 const objectOf = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 
 export const editorLanguages = (value) => {
@@ -59,7 +59,7 @@ export const editorLanguages = (value) => {
 /*====> Languages Tools <====*/
 export function LanguagesTools({attributes, setAttributes, clientId}) {
     const settings = objectOf(attributes.languages),
-          plugin = window.pdsLanguages?.plugin || '',
+          plugin = window.phenixLanguages?.plugin || '',
           custom = settings.custom || [],
           isCustom = settings.source === 'custom',
           layout = attributes.layout === 'dropdown' ? 'dropdown' : 'list';

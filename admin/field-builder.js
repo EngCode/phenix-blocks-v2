@@ -7,8 +7,8 @@
  * ===> 06 - Events: edit, add, move, duplicate, delete, drag
  *
  * Custom Fields builder (PB-545): the fields list of a Data Manager field group.
- * data-collection.js calls window.PdsFieldBuilder.load(form, fields) when the form opens
- * and window.PdsFieldBuilder.read(form) when it saves. The builder controls have no name
+ * data-collection.js calls window.PhenixFieldBuilder.load(form, fields) when the form opens
+ * and window.PhenixFieldBuilder.read(form) when it saves. The builder controls have no name
  * attribute, so the generic form code skips them.
  * A repeater's sub-fields use the same editor, nested repeaters included (MAX_DEPTH levels).
  * A field is found by its path: its index in each list from the top, joined with dots ("0", "0.2").
@@ -154,7 +154,7 @@
     const options_editor = (field, path) => {
         const posts = options_posts(field.options),
               rows  = options_rows(field.options),
-              types = window.PdsFieldBuilder.postTypes || [],
+              types = window.PhenixFieldBuilder.postTypes || [],
               group = `pds-fb-source-${path}`;
 
         return `<fieldset class="pds-fb-options">
@@ -233,7 +233,7 @@
         parts.forEach((part, index) => { const field = field_at(state, parts.slice(0, index + 1).join('.')); if (field) field._open = true; });
     };
 
-    window.PdsFieldBuilder = {
+    window.PhenixFieldBuilder = {
         //===> Post types for the "published posts" option source, read from the builder's data-post-types <===//
         postTypes: [],
 
@@ -255,7 +255,7 @@
             if (invalid) {
                 open_path(state, invalid.path);
                 render(builder, `[data-path="${invalid.path}"] > .pds-fb-body [data-fb="${invalid.duplicate ? 'name' : 'label'}"]`);
-                window.PdsAdmin?.notify(invalid.duplicate ? __('Two fields in the same list have the same key.', 'pds-blocks') : __('Each field needs a label and a key (lowercase letters, numbers, - and _).', 'pds-blocks'), 'error');
+                window.PhenixAdmin?.notify(invalid.duplicate ? __('Two fields in the same list have the same key.', 'pds-blocks') : __('Each field needs a label and a key (lowercase letters, numbers, - and _).', 'pds-blocks'), 'error');
                 return null;
             }
             return state.fields.map(clean_field);

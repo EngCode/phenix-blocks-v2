@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,8 +80,8 @@ When you add the Google Maps block, the pages with that block, and the block edi
 
 When you press **Choose on Map** in the Google Maps block, the block editor shows a map from tile.openstreetmap.org and searches for places with nominatim.openstreetmap.org. Your browser sends OpenStreetMap its IP address and user agent, your site's address, the part of the map you look at, and the text you search for; if the block already has a typed address, it is searched when the popup opens. Nothing is sent before you open the popup, and visitors of your site never connect to OpenStreetMap.
 
-* Terms of use: https://wiki.osmfoundation.org/wiki/Terms_of_Use
-* Privacy policy: https://wiki.osmfoundation.org/wiki/Privacy_Policy
+* Terms of use: https://osmfoundation.org/wiki/Terms_of_Use
+* Privacy policy: https://osmfoundation.org/wiki/Privacy_Policy
 
 = YouTube and Vimeo =
 
@@ -89,8 +89,8 @@ When you set a Multimedia block or a media popup to a YouTube or Vimeo video, th
 
 * YouTube terms of service: https://www.youtube.com/t/terms
 * YouTube privacy policy: https://policies.google.com/privacy
-* Vimeo terms of service: https://vimeo.com/terms
-* Vimeo privacy policy: https://vimeo.com/privacy
+* Vimeo terms of service: https://vimeo.com/legal
+* Vimeo privacy policy: https://vimeo.com/legal/privacy/policy
 
 == Installation ==
 
@@ -130,6 +130,17 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 
 == Changelog ==
 
+= 2.0.1 =
+* Every function, option, hook and handle starts with phenix_. Your settings are copied to the new names.
+* A new site keeps the output of WordPress, the theme and other plugins as it is; every clean-up is a switch you turn on. Existing sites keep what they had.
+* New switch for excerpts, archive titles and widget styles.
+* Custom fonts take the address of a font file; the plugin writes the font rule itself.
+* The loading screen, custom fonts and menu colors accept only one safe CSS value each.
+* Fixed: the abilities for AI agents check every post, image and page id they are given.
+* Fixed: the query blocks use only the options of the editor and list published content only.
+* Fixed: links with ?post_type= only show public content in a Posts Query.
+* Fixed: custom fields, imported posts and settings are cleaned more strictly, without losing quotes or backslashes.
+
 = 2.0.0 =
 * WordPress's own styles stay on new sites, with a switch that keeps Phenix sections full width. Existing sites keep their settings.
 * Every function, option and hook has one name, starting with pds_.
@@ -148,7 +159,7 @@ Bundled libraries, each under its own GPL-compatible licence:
 
 * Splide 4.1.4, MIT, https://splidejs.com
 * Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com (source: https://github.com/Leaflet/Leaflet)
-* Masonry 4.2.2, MIT, https://masonry.desandro.com
+* Masonry 4.2.2, MIT, https://github.com/desandro/masonry
 * noUiSlider 14.5.0, MIT, https://refreshless.com/nouislider/
 * marqueee 1.4.8, https://www.npmjs.com/package/marqueee
 * tiny-typewriter, https://www.npmjs.com/package/tiny-typewriter
