@@ -7,48 +7,37 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Phenix Blocks' => _x('Phenix Blocks', 'pattern text', 'pds-blocks'),
-	'Build a site your visitors remember' => _x('Build a site your visitors remember', 'pattern text', 'pds-blocks'),
-	'Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.' => _x('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pattern text', 'pds-blocks'),
-	'Get started' => _x('Get started', 'pattern text', 'pds-blocks'),
-	'Our services' => _x('Our services', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Hero: text and image"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-offwhite-primary"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-offwhite-primary"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"align":"align-center-y align-between","gpy":30}} -->
 <div class="wp-block-phenix-row row align-center-y align-between gpy-30"><!-- wp:phenix/column {"size":"12","style":{"support":["enable-animations"],"animation":{"group":true}},"responsive":{"size-lg":"6"}} -->
-<div class="wp-block-phenix-column col-12 col-lg-6 " data-lazy-group="true"><!-- wp:phenix/text {"content":"Phenix Blocks","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":15}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-15">Phenix Blocks</p>
+<div class="wp-block-phenix-column col-12 col-lg-6 " data-lazy-group="true"><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Phenix Blocks', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":15}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-15"><?php echo esc_html_x('Phenix Blocks', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h1","content":"Build a site your visitors remember","typography":{"size":"fs-30","size-md":"display-md-h3","size-lg":"display-lg-h2","weight":"weight-bold","lineheight":"lineheight-120"},"style":{"support":["enable-margin","enable-animations"],"mb":20,"animation":{"name":"fadeInUp"}}} -->
-<h1 class="wp-block-phenix-text headline fs-30 display-md-h3 display-lg-h2 weight-bold lineheight-120 mb-20" data-animation="fadeInUp">Build a site your visitors remember</h1>
+<!-- wp:phenix/text {"type":"headline","tagName":"h1","content":<?php echo wp_json_encode(_x('Build a site your visitors remember', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-30","size-md":"display-md-h3","size-lg":"display-lg-h2","weight":"weight-bold","lineheight":"lineheight-120"},"style":{"support":["enable-margin","enable-animations"],"mb":20,"animation":{"name":"fadeInUp"}}} -->
+<h1 class="wp-block-phenix-text headline fs-30 display-md-h3 display-lg-h2 weight-bold lineheight-120 mb-20" data-animation="fadeInUp"><?php echo esc_html_x('Build a site your visitors remember', 'pattern text', 'pds-blocks'); ?></h1>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.","typography":{"size":"fs-17","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":30}} -->
-<p class="wp-block-phenix-text paragraph fs-17 lineheight-150 color-gray mb-30">Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-17","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":30}} -->
+<p class="wp-block-phenix-text paragraph fs-17 lineheight-150 color-gray mb-30"><?php echo esc_html_x('Ready-made pages and sections, clean typography and colours you set once. Launch a business site in an afternoon and keep improving it from the editor.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y"}} -->
-<div class="wp-block-phenix-group  flexbox align-center-y"><!-- wp:phenix/button {"isLink":true,"label":"Get started","url":"https://pds-pattern-home.invalid/contact/","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius","enable-margin"],"radius":"radius-md","me":10,"mb":10}} -->
-<a class="wp-block-phenix-button btn primary radius-md me-10 mb-10  normal" rel="noopener" href="https://pds-pattern-home.invalid/contact/">Get started</a>
+<div class="wp-block-phenix-group  flexbox align-center-y"><!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Get started', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius","enable-margin"],"radius":"radius-md","me":10,"mb":10}} -->
+<a class="wp-block-phenix-button btn primary radius-md me-10 mb-10  normal" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/"><?php echo esc_html_x('Get started', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button -->
 
-<!-- wp:phenix/button {"isLink":true,"label":"Our services","url":"https://pds-pattern-home.invalid/services/","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius","enable-margin"],"radius":"radius-md","mb":10}} -->
-<a class="wp-block-phenix-button btn primary radius-md mb-10  normal outline" rel="noopener" href="https://pds-pattern-home.invalid/services/">Our services</a>
+<!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Our services', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>services/","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius","enable-margin"],"radius":"radius-md","mb":10}} -->
+<a class="wp-block-phenix-button btn primary radius-md mb-10  normal outline" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>services/"><?php echo esc_html_x('Our services', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"size":"12","style":{"support":["enable-animations"],"animation":{"name":"fadeInEnd"}},"responsive":{"size-lg":"5"}} -->
-<div class="wp-block-phenix-column col-12 col-lg-5 " data-animation="fadeInEnd"><!-- wp:phenix/media-element {"setting":{"size":"4x3","src":"https://pds-pattern-images.invalid/hero.svg"},"style":{"support":["enable-radius"],"radius":"radius-xl"}} -->
-<div class="wp-block-phenix-media-element ratio-4x3 ratio-4x3 radius-xl  px-media" data-src="https://pds-pattern-images.invalid/hero.svg" data-type="image"><img src="https://pds-pattern-images.invalid/hero.svg" class="px-media-img" alt="hero.svg"/></div>
+<div class="wp-block-phenix-column col-12 col-lg-5 " data-animation="fadeInEnd"><!-- wp:phenix/media-element {"setting":{"size":"4x3","src":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>hero.svg"},"style":{"support":["enable-radius"],"radius":"radius-xl"}} -->
+<div class="wp-block-phenix-media-element ratio-4x3 ratio-4x3 radius-xl  px-media" data-src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>hero.svg" data-type="image"><img src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>hero.svg" class="px-media-img" alt="hero.svg"/></div>
 <!-- /wp:phenix/media-element --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

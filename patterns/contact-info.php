@@ -7,31 +7,19 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Contact' => _x('Contact', 'pattern text', 'pds-blocks'),
-	'Let us talk about your project' => _x('Let us talk about your project', 'pattern text', 'pds-blocks'),
-	'Send a message, call or visit. We reply within one working day.' => _x('Send a message, call or visit. We reply within one working day.', 'pattern text', 'pds-blocks'),
-	'Email' => _x('Email', 'pattern text', 'pds-blocks'),
-	'Phone' => _x('Phone', 'pattern text', 'pds-blocks'),
-	'Office' => _x('Office', 'pattern text', 'pds-blocks'),
-	'12 Market Street, Springfield' => _x('12 Market Street, Springfield', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Contact: three cards"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Contact","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">Contact</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Contact', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('Contact', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Let us talk about your project","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15">Let us talk about your project</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('Let us talk about your project', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15"><?php echo esc_html_x('Let us talk about your project', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Send a message, call or visit. We reply within one working day.","typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0">Send a message, call or visit. We reply within one working day.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Send a message, call or visit. We reply within one working day.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Send a message, call or visit. We reply within one working day.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -42,8 +30,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element mgx-auto font color-primary fs-24 fas fa-envelope radius-circle mb-15 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Email","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Email</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Email', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Email', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"content":"hello@example.com","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
@@ -58,8 +46,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element mgx-auto font color-primary fs-24 fas fa-phone radius-circle mb-15 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Phone","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Phone</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Phone', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Phone', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/text {"content":"+1 555 010 2030","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray","tx-direction":"ltr"},"style":{"support":["enable-margin"],"mb":0}} -->
@@ -74,15 +62,14 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element mgx-auto font color-primary fs-24 fas fa-location-dot radius-circle mb-15 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Office","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Office</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Office', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Office', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"12 Market Street, Springfield","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0">12 Market Street, Springfield</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('12 Market Street, Springfield', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0"><?php echo esc_html_x('12 Market Street, Springfield', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

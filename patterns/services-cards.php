@@ -7,34 +7,19 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Services' => _x('Services', 'pattern text', 'pds-blocks'),
-	'What we can do for you' => _x('What we can do for you', 'pattern text', 'pds-blocks'),
-	'Pick one service or combine them into a full project.' => _x('Pick one service or combine them into a full project.', 'pattern text', 'pds-blocks'),
-	'Web design' => _x('Web design', 'pattern text', 'pds-blocks'),
-	'Page layouts, colour and type that match your brand and guide visitors to act.' => _x('Page layouts, colour and type that match your brand and guide visitors to act.', 'pattern text', 'pds-blocks'),
-	'Read more' => _x('Read more', 'pattern text', 'pds-blocks'),
-	'Development' => _x('Development', 'pattern text', 'pds-blocks'),
-	'Block themes and plugins built on WordPress standards, tested on every screen size.' => _x('Block themes and plugins built on WordPress standards, tested on every screen size.', 'pattern text', 'pds-blocks'),
-	'Search basics' => _x('Search basics', 'pattern text', 'pds-blocks'),
-	'Clear page copy, structured headings and the basics search engines look for.' => _x('Clear page copy, structured headings and the basics search engines look for.', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Services: three cards"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Services","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">Services</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Services', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('Services', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"What we can do for you","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15">What we can do for you</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('What we can do for you', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15"><?php echo esc_html_x('What we can do for you', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Pick one service or combine them into a full project.","typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0">Pick one service or combine them into a full project.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Pick one service or combine them into a full project.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Pick one service or combine them into a full project.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -45,16 +30,16 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-pen-ruler radius-circle mb-20 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Web design","typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10">Web design</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Web design', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Web design', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Page layouts, colour and type that match your brand and guide visitors to act.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20">Page layouts, colour and type that match your brand and guide visitors to act.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Page layouts, colour and type that match your brand and guide visitors to act.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20"><?php echo esc_html_x('Page layouts, colour and type that match your brand and guide visitors to act.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/button {"isLink":true,"label":"Read more","url":"https://pds-pattern-home.invalid/contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
-<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="https://pds-pattern-home.invalid/contact/">Read more</a>
+<!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Read more', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
+<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/"><?php echo esc_html_x('Read more', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -65,16 +50,16 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-code radius-circle mb-20 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Development","typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10">Development</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Development', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Development', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Block themes and plugins built on WordPress standards, tested on every screen size.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20">Block themes and plugins built on WordPress standards, tested on every screen size.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Block themes and plugins built on WordPress standards, tested on every screen size.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20"><?php echo esc_html_x('Block themes and plugins built on WordPress standards, tested on every screen size.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/button {"isLink":true,"label":"Read more","url":"https://pds-pattern-home.invalid/contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
-<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="https://pds-pattern-home.invalid/contact/">Read more</a>
+<!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Read more', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
+<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/"><?php echo esc_html_x('Read more', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -85,19 +70,18 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-magnifying-glass-chart radius-circle mb-20 bg-offwhite-primary tx-align-center inline-block " style="height:3.875rem;line-height:3.875rem;width:3.875rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Search basics","typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10">Search basics</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Search basics', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-20","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-20 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Search basics', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Clear page copy, structured headings and the basics search engines look for.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20">Clear page copy, structured headings and the basics search engines look for.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Clear page copy, structured headings and the basics search engines look for.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":20}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-20"><?php echo esc_html_x('Clear page copy, structured headings and the basics search engines look for.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/button {"isLink":true,"label":"Read more","url":"https://pds-pattern-home.invalid/contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
-<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="https://pds-pattern-home.invalid/contact/">Read more</a>
+<!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Read more', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/","size":"small","outline":"outline","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
+<a class="wp-block-phenix-button btn primary radius-md  small outline" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>contact/"><?php echo esc_html_x('Read more', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);
