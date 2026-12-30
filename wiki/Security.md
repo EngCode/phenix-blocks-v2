@@ -36,7 +36,7 @@ GitHub package only: the WordPress.org package is built without this block.
 | `POST/PUT/PATCH /wp-json/pds-blocks/v2/options` | `manage_options`; only the API options in `phenix_get_options_list()` are saved, cleaned by `phenix_sanitize_option_value()` | `X-WP-Nonce` checked in `write_prem` |
 | Settings forms (`options.php`) | `manage_options` (the menu pages) | `settings_fields()` |
 | AJAX `phenix_get_product` (quick view) | public: published, visible products without a password only | none: it reads public data |
-| AJAX `phenix_import_posts` | `import`, and the post type's `create_posts` and `publish_posts` for each post; custom fields need `edit_post_meta` on the field (protected ones `manage_options`); content is filtered without `unfiltered_html`; serialized objects are never rebuilt | `_ajax_nonce` (`wp_rest`) |
+| AJAX `phenix_import_posts` | `import`, and the post type's `create_posts` and `publish_posts` for each post; custom fields need `edit_post_meta` on the field (protected ones `manage_options`); content is filtered without `unfiltered_html`, custom fields for everyone; serialized objects are never rebuilt | `_ajax_nonce` (`wp_rest`) |
 | AJAX `phenix_posts_exporter` | `export` | the same |
 | AJAX `phenix_posts_remover` | `manage_options`; post type validated; trash unless permanent | the same |
 | `admin_post_phenix_check_updates` | `update_plugins` | `phenix_check_updates` |
@@ -65,6 +65,8 @@ GitHub package only: the WordPress.org package is built without this block.
 
 ## Output escaping elsewhere
 
+- **Escape where it is printed.** Print each value with its escaping function in place; don't build markup in a string and echo it. Rendered inner blocks join the string a render callback returns. A function that must return markup wraps the printing one in an output buffer (`phenix_metabox_field_html()` and `phenix_metabox_field_print()`). The only `EscapeOutput` ignore left is the Custom Code block's.
+- **Data in scripts.** `wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP)`, never with a `JSON_UNESCAPED` flag.
 - **Admin panels.** They use `esc_html__()`, `esc_attr()` and `esc_url()`. The loading-screen Custom HTML is printed with `wp_kses_post()`.
 - **Saved values in CSS.** A saved value printed in a style attribute or a style tag goes through `phenix_css_value()` (one color, gradient, length or `var()`; no second declaration, `url()`, quotes or comments), or `phenix_css_font_name()` for a font name, on save and again on output. `esc_attr()` alone does not stop a second declaration. In use: the loading screen, custom fonts, and the Navigation block (its color classes keep only the characters of a class). The spacing collector prints integers only.
 - **The page loader's** values are escaped in `inc/loading.php`.
@@ -76,7 +78,7 @@ GitHub package only: the WordPress.org package is built without this block.
 - **Posts Query and the URL.** `?post_type=` and taxonomy parameters reach a query only through `phenix_query_url_post_type()` and `phenix_query_url_taxonomies()` (`src/blocks/query/index.php`), which keep public types and taxonomies. Don't read them from `$_GET` elsewhere.
 - **Queries built from block attributes.** Contributors write the attributes, and the `block-renderer` REST route renders them without a saved post. Never pass an attribute on as it is: `phenix_posts_query_clean()`, `phenix_taxonomies_clean()` and `phenix_users_query_args()` build the arguments from a fixed list. A new query option is added there. Post types and taxonomies go through `phenix_query_type_allowed()` and `phenix_query_taxonomy_allowed()` (`src/blocks/blocks.php`), and the statuses always come from `phenix_query_statuses()`.
 - **Custom field values** go through `phenix_metabox_clean_value()`, unslashed first and slashed again for `update_metadata()`.
-- **Imported JSON** is cleaned by `phenix_import_clean_posts()` right after it is decoded: only the expected keys are kept.
+- **Imported JSON** is cleaned by `phenix_import_clean_posts()` right after it is decoded: only the expected keys are kept. Each custom field goes through `phenix_import_clean_value()` for every user, also with `unfiltered_html`: lists and JSON strings value by value, markup with `wp_kses_post()`, web addresses with `sanitize_url()`, other text with `sanitize_textarea_field()` (percent codes, `<` as a sign and the spaces at the ends are kept). `post_content` follows WordPress core: filtered only without `unfiltered_html`.
 - **Answers of other servers.** Check the response code, and keep only what you expect before `set_transient()`: `phenix_google_fonts_live()` (font names), `Phenix_Updater::pickRelease()` (a version number, and a file of this repository's releases). Clean the cached copy as it is read.
 - **Database.** Use WordPress APIs, and `$wpdb->prepare()` if SQL is unavoidable.
 - **Writing posts and meta.** Pass content through `wp_slash()` before `wp_insert_post()` and `update_post_meta()`, or backslashes are lost (PB-211).

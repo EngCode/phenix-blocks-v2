@@ -103,6 +103,7 @@ echo '<div class="' . $rendered['grid_classes'] . '" ' . $rendered['slider_attrs
 ```
 
 - `grid_classes` is every class, whitespace-normalised and passed through `esc_attr()`, ready to put inside `class="…"`.
+- `attributes` is the same as `slider_attrs`, as a list of `array(name, value)` to print with `esc_attr()` (since 2.0.2).
 - `slider_attrs` is ` id="…"` plus the slider `data-*` attributes. Each name is filtered to letters, numbers, `-` and `_`, and each value is escaped.
 
 The rules are a smaller copy of the JavaScript ones: scalars become classes, `isFlexbox` adds `row`, the `flexbox`/`style`/`typography` sub-keys follow the table above (spacing, positions, gaps, `animate-elements`, other values as classes), `slider` sub-keys become `data-*`, and `flexbox.cols*` becomes `row-cols-N` or the slider breakpoints.

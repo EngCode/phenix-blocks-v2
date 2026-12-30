@@ -35,6 +35,7 @@ Node 20 or newer, then `npm install`. `.npmrc` sets `engine-strict=false`; don't
 
 - Never edit them by hand. Change the source under `src/` and rebuild.
 - Commit the rebuilt files in the same commit as the source change.
+- `readme.txt` (**Source code** and **Credits**) names the source of every compiled file and the version of every bundled library, and links the release tag. Update it when a build path, a library or the version changes.
 - The `*.js.map` files show as changed after every build, because the paths differ between machines. Only commit them along with their `.js` file.
 - On Windows, a build can rewrite only the line endings of unchanged files. Revert those with `git checkout -- assets` before you commit.
 
