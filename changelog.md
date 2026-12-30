@@ -7,13 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.2] — 2026-12-30
 
-Fixes from the WordPress.org review. Pages, blocks and settings look and work as in 2.0.1.
+Fixes from the WordPress.org review. Pages, blocks and settings look and work as in 2.0.1, apart from the removed icon font.
 
 ### Changed
-- **readme.txt** has a Source code section: both repositories, the build steps, the source of every compiled file, and the version, licence and source of every bundled library.
+- **readme.txt** has a Source code section: both repositories, the build steps, the source of every compiled file, and the version and source of every bundled library.
 - **Patterns** are plain block markup now, with each text and link escaped where it is printed. The content is the same.
 - **Admin pages**: `phenix_print_admin_page()` prints a page with tabs. `phenix_add_admin_page()` still returns it.
 - **`phenix_blocks_pattern_markup()`** is only in the GitHub version, for code that calls it; the plugin no longer uses it.
+
+### Removed
+- **UI Icons**: this optional icon font is no longer bundled. A site that chose it gets Font Awesome 6. Saved blocks keep their `fi-*` classes and stay valid, but those icons show nothing: choose a Font Awesome icon instead.
 
 ### Fixed
 - **Import**: custom fields are cleaned for every user, administrators too. Scripts, iframes, event attributes and `javascript:` addresses are removed, also inside lists and JSON. Plain text, web addresses, line breaks, backslashes and JSON come back as they were. An iframe saved in a custom field is no longer imported: add it again by hand.

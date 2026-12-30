@@ -84,12 +84,11 @@ Keep the palette in step with `_theme.scss` and `_wordpress.scss` when a colour 
 
 `phenix_icon_font` picks one of the following:
 - `fontawesome-6-free` or `fontawesome-7-free`
-- `ui-icons-rounded` or `ui-icons-straight`
 - `none`
 
 `phenix_assets()`:
 
-- **Migrates old values.** `fontawesome-6` and every `*-pro` value map to `-free`; every Font Awesome 5 value maps to `fontawesome-6-free` (Font Awesome 5 was removed in 1.8.5); `ui-icons` maps to `ui-icons-straight`.
+- **Migrates old values.** `fontawesome-6` and every `*-pro` value map to `-free`; every Font Awesome 5 value maps to `fontawesome-6-free` (Font Awesome 5 was removed in 1.8.5); so does every UI Icons value (removed in 2.0.2).
 - **Falls back.** An empty value becomes `fontawesome-7-free`. New sites get `fontawesome-6` from the bundled defaults, and that maps to Font Awesome 6 Free.
 - **Loads the font.** It loads `assets/webfonts/<value>.css` and sets `--icons-font`.
 
@@ -97,8 +96,8 @@ Icon font rules (ask the maintainer before changing them):
 
 - Every icon font puts its family, weight and glyph on `::before`, so text inside the element keeps the text font.
 - The plugin's own admin and editor UI uses no icon font. Its icons are `pxi-<name>` SVG masks from `@wordpress/icons`, in `pds-admin.css`. To add one, put its `@wordpress/icons` name in `scripts/build-ui-icons.mjs` and run `npm run ui-icons`; never edit `src/sass/admin/_ui-icons.scss` by hand. The editor shell still loads the site's icon font for the icon picker and the user's chosen icons.
-- The icon picker lists are generated: `npm run icons` reads each font's CSS and woff2. It keeps only the classes whose glyph exists in that weight, and one name per glyph. Never edit `assets/json/fa*-*.json` or `ui-icons.json` by hand.
-- `--icons-font` must be the CSS font family, because the breadcrumb separator and the form list icons use `var(--icons-font)` as a font family. Font Awesome values map to `Font Awesome <n> Free`; UI Icons map to `uicons-rounded` / `uicons-straight`.
+- The icon picker lists are generated: `npm run icons` reads each font's CSS and woff2. It keeps only the classes whose glyph exists in that weight, and one name per glyph. Never edit `assets/json/fa*-*.json` by hand. Another icon set needs its CSS and fonts in `assets/webfonts/`, a line in `scripts/build-icon-json.mjs`, a choice in `admin/panels/fonts-settings.php`, its CSS font family in `phenix_assets()`, and its family, file and weights in `icons-files.js` and `icons.js` (`src/blocks/px-controls/`).
+- `--icons-font` must be the CSS font family, because the breadcrumb separator and the form list icons use `var(--icons-font)` as a font family. Font Awesome values map to `Font Awesome <n> Free`.
 
 ## Other loaders in the same file
 

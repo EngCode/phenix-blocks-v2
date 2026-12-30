@@ -265,15 +265,13 @@ if (!function_exists('phenix_assets')) :
             $icons_font = "fontawesome-7-free";
         }
         
-        // Migrate old icon font values to new naming (remove pro, default to free); Font Awesome 5 was removed in 1.8.5, its sites get Font Awesome 6
-        if (in_array($icons_font, array('fontawesome-5', 'fontawesome-5-free', 'fontawesome-5-pro', 'fontawesome-6'), true)) {
+        // Migrate old icon font values to new naming (remove pro, default to free); Font Awesome 5 was removed in 1.8.5 and UI Icons in 2.0.2, their sites get Font Awesome 6
+        if (in_array($icons_font, array('fontawesome-5', 'fontawesome-5-free', 'fontawesome-5-pro', 'fontawesome-6', 'ui-icons', 'ui-icons-straight', 'ui-icons-rounded'), true)) {
             $icons_font = 'fontawesome-6-free';
         } else if ($icons_font === 'fontawesome-6-pro') {
             $icons_font = 'fontawesome-6-free';
         } else if ($icons_font === 'fontawesome-7-pro') {
             $icons_font = 'fontawesome-7-free';
-        } else if ($icons_font === 'ui-icons') {
-            $icons_font = 'ui-icons-straight';
         }
         $fonts_list  = (array) get_option("phenix_fonts");
 
@@ -342,11 +340,6 @@ if (!function_exists('phenix_assets')) :
             if (strpos($icons_font, "fontawesome") !== false) {
                 $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
-            } else if ($icons_font === "ui-icons-straight") {
-                //===> The CSS font family name, used by var(--icons-font) <===//
-                $final_files['icons_name'] = "uicons-straight";
-            } else if ($icons_font === "ui-icons-rounded") {
-                $final_files['icons_name'] = "uicons-rounded";
             } else {
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
             }

@@ -162,6 +162,7 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 * The ready-made sections print each text and link escaped in place. Their content is the same.
 * Blocks, admin pages and custom fields escape every value where it is printed.
 * The readme names the source of every compiled file and library.
+* Removed: UI Icons, an optional icon font, is no longer bundled. Sites that chose it get Font Awesome 6.
 
 = 2.0.1 =
 * Every function, option, hook and handle starts with phenix_. Your settings are copied to the new names.
@@ -197,5 +198,4 @@ Files made by others, each under its own licence, with a link to the readable so
 * **marqueee** 1.4.8 by Elnatanv, MIT (`assets/lib/marquee.js`, with one line added that makes it available on `window`). Source: https://cdn.jsdelivr.net/npm/marqueee@1.4.8/marquee-slider.js, project: https://github.com/Elnatanv/marqueee
 * **tiny-typewriter** 1.0.4 by cesarlevel, MIT (`assets/lib/typewriter.js`). Source: https://cdn.jsdelivr.net/npm/tiny-typewriter@1.0.4/dist/tinyTypewriter.js, project: https://github.com/cesarlevel/tinyTypewriter.js
 * **Font Awesome Free** 6.7.2 (`assets/webfonts/fontawesome-6-free.css`) and 7.2.0 (`assets/webfonts/fontawesome-7-free.css`), icons CC BY 4.0, fonts SIL OFL 1.1, code MIT, https://fontawesome.com/license/free. The CSS is changed to draw the icons on `::before`. Source: https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/scss and https://github.com/FortAwesome/Font-Awesome/tree/7.2.0/scss
-* **UI Icons** 1.0 (`assets/webfonts/ui-icons-rounded.css`, `assets/webfonts/ui-icons-straight.css`), icon fonts generated with Fontello. Both CSS files are readable as they are.
 * **Somar Sans** and **Somar Rounded** 1.002, fonts by Baianat Type Design, https://www.baianat.com/ (`assets/webfonts/somar-sans.css`, `assets/webfonts/somar-rounded.css`: only `@font-face` rules).

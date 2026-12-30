@@ -21,8 +21,6 @@
     //===> Icon Fonts <===//
     $phenix_fonts_list_icon = [
         "none" => "None (Disable Icon Font)",
-        "ui-icons-straight" => "UI Icons Straight",
-        "ui-icons-rounded" => "UI Icons Rounded",
         "fontawesome-6-free" => "Font Awesome v6 Free",
         "fontawesome-7-free" => "Font Awesome v7 Free",
     ];
@@ -161,7 +159,7 @@
                 <?php
                     //===> Saved font is selected; old names map like phenix_assets() does; anything else shows the default (fontawesome-7-free) <===//
                     $phenix_current_icon_font = (string) get_option("phenix_icon_font");
-                    $phenix_legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-6-free', 'fontawesome-5-free' => 'fontawesome-6-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-6-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'ui-icons-straight');
+                    $phenix_legacy_icon_fonts = array('fontawesome-5' => 'fontawesome-6-free', 'fontawesome-5-free' => 'fontawesome-6-free', 'fontawesome-6' => 'fontawesome-6-free', 'fontawesome-5-pro' => 'fontawesome-6-free', 'fontawesome-6-pro' => 'fontawesome-6-free', 'fontawesome-7-pro' => 'fontawesome-7-free', 'ui-icons' => 'fontawesome-6-free', 'ui-icons-straight' => 'fontawesome-6-free', 'ui-icons-rounded' => 'fontawesome-6-free');
                     if (isset($phenix_legacy_icon_fonts[$phenix_current_icon_font])) { $phenix_current_icon_font = $phenix_legacy_icon_fonts[$phenix_current_icon_font]; }
                     if (!isset($phenix_fonts_list_icon[$phenix_current_icon_font])) { $phenix_current_icon_font = "fontawesome-7-free"; }
                     foreach ($phenix_fonts_list_icon as $phenix_key => $phenix_value) {

@@ -540,6 +540,22 @@ switch ($check) {
         $same(array(), array_diff(phenix_switch_options(), $names), 'every switch is in the options list');
         $same('AIza_x-1', sanitize_option('phenix_gfonts_api_key', ' AIza_x-1"><'), 'API key');
         $same('ui-icons-rounded', sanitize_option('phenix_icon_font', 'ui-icons-rounded'), 'icon font');
+        //===> Icon fonts: every saved value loads a file that is there; removed fonts (Font Awesome 5, UI Icons) load Font Awesome 6 <===//
+        $before = get_option('phenix_icon_font');
+        $six = 'fontawesome-6-free';
+        foreach (array('fontawesome-6-free' => $six, 'fontawesome-7-free' => 'fontawesome-7-free', 'fontawesome-5' => $six, 'ui-icons' => $six, 'ui-icons-straight' => $six, 'ui-icons-rounded' => $six, 'none' => '') as $saved => $file) {
+            update_option('phenix_icon_font', $saved);
+            $assets = phenix_assets();
+            $same($file ? plugins_url("assets/webfonts/{$file}.css", WP_PLUGIN_DIR . '/pds-blocks/x.php') : false, $assets['icons_font'], "icon font file for {$saved}");
+            $same(true, !$file || file_exists(WP_PLUGIN_DIR . "/pds-blocks/assets/webfonts/{$file}.css"), "icon font file for {$saved} is there");
+            $same($file ? ($file === $six ? 'Font Awesome 6 Free' : 'Font Awesome 7 Free') : 'none', $assets['icons_name'], "icon font family for {$saved}");
+            ob_start(); include WP_PLUGIN_DIR . '/pds-blocks/admin/panels/fonts-settings.php'; $panel = ob_get_clean();
+            $same(1, preg_match('/<option value="' . ($file ?: 'none') . '"\s+selected/', $panel), "Design Fonts shows the icon font for {$saved}");
+            $same(0, substr_count($panel, '<option value="ui-icons'), "no UI Icons choice for {$saved}");
+        }
+        update_option('phenix_icon_font', $before);
+        $html = do_blocks('<!-- wp:phenix/icon-element --><i class="wp-block-phenix-icon-element fi-rounded fi-bold fi-add fs-24"></i><!-- /wp:phenix/icon-element -->');
+        $same(1, substr_count($html, 'fi-rounded fi-bold fi-add'), 'a saved UI icon keeps its classes');
         $same(array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2')), sanitize_option('phenix_custom_fonts', array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2'), array('name' => 'Bad', 'url' => 'javascript:1'), array('name' => array('x'), 'url' => 'x'), 'text')), 'custom fonts');
         $same(array('', 'medium', '1536x1536'), sanitize_option('phenix_image_sizes', array('', 'medium', '1536x1536')), 'image sizes');
 
