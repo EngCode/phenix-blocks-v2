@@ -17,10 +17,78 @@
 //===> Exit if accessed directly <===//
 if (!defined('ABSPATH')) exit;
 
+//====> Clean an Imported Text <====//
+if (!function_exists('phenix_import_clean_text')) :
+    /**
+     * Clean one imported string, for every user: markup with wp_kses_post(), a web address with sanitize_url(), any other text with
+     * sanitize_textarea_field(). Plain text comes back as it was: quotes, backslashes, percent codes, "<" as a sign, spaces at the ends.
+     * @since Phenix Blocks 2.0.2
+     * @return string
+    */
+    function phenix_import_clean_text($text) {
+        //===> Valid UTF-8 without control characters (tabs and line breaks stay) <===//
+        $text = (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', wp_check_invalid_utf8((string) $text));
+
+        //===> Markup: "<" followed by what starts a tag or a comment <===//
+        if (preg_match('/<[a-z\/!?]/i', $text)) return wp_kses_post($text);
+
+        //===> Script addresses, also split by line breaks: sanitize_url() empties them (data: is kept for images only) <===//
+        $address = (string) preg_replace('/[\t\r\n]+/', '', trim($text));
+        if (preg_match('/^(?:javascript|vbscript|data(?!:image\/(?:png|jpe?g|gif|webp|avif)[;,])):\S*$/i', $address)) return sanitize_url($address);
+
+        //===> A web address of a protocol WordPress allows <===//
+        if (preg_match('/^(?:([a-z][a-z0-9+.-]*):)?\/\/\S+$/i', $text, $found) && (empty($found[1]) || in_array(strtolower($found[1]), wp_allowed_protocols(), true))) return sanitize_url($text);
+
+        //===> Plain text: sanitize_textarea_field() removes percent codes and trims, so "%", "<" and the spaces at the ends are set aside <===//
+        if (!preg_match('/^(\s*)(.*?)(\s*)$/s', $text, $part)) return '';
+        static $marks = null;
+        if ($marks === null) $marks = array('%' => '{' . wp_generate_password(20, false) . '}', '<' => '{' . wp_generate_password(20, false) . '}');
+        return $part[1] . strtr(sanitize_textarea_field(strtr($part[2], $marks)), array_flip($marks)) . $part[3];
+    }
+endif;
+
+//====> Clean an Imported JSON Text <====//
+if (!function_exists('phenix_import_clean_json')) :
+    /**
+     * Clean a string that holds a JSON list or object: decoded, every key and value cleaned, encoded again the way it was written
+     * @since Phenix Blocks 2.0.2
+     * @return string|null null when the string is not such JSON
+    */
+    function phenix_import_clean_json($text) {
+        if (!preg_match('/^\s*[\[{]/', $text)) return null;
+        $data = json_decode($text);
+        if (!is_array($data) && !is_object($data)) return null;
+
+        //===> Clean Every Value; objects stay objects, so {} never becomes [] <===//
+        $walk = function ($value) use (&$walk) {
+            if (is_array($value)) return array_map($walk, $value);
+            if (is_object($value)) {
+                $clean = new stdClass();
+                foreach (get_object_vars($value) as $key => $item) { $clean->{sanitize_text_field((string) $key)} = $walk($item); }
+                return $clean;
+            }
+            if (!is_string($value)) return $value;
+            return is_serialized($value) ? maybe_serialize(phenix_import_clean_value($value)) : phenix_import_clean_value($value);
+        };
+        $clean = $walk($data);
+
+        //===> Nothing to clean and no "<" in the text: the same characters, so long numbers and spacing stay <===//
+        if (!str_contains($text, '<') && wp_json_encode($clean) === wp_json_encode($data)) return $text;
+
+        //===> Encoded as it was written: slashes and other letters escaped or not <===//
+        $flags = JSON_PRESERVE_ZERO_FRACTION;
+        if (!str_contains($text, '\\/')) $flags |= JSON_UNESCAPED_SLASHES;
+        if (preg_match('/[^\x00-\x7F]/', $text)) $flags |= JSON_UNESCAPED_UNICODE;
+        if (preg_match('/^\s*[\[{]\r?\n/', $text)) $flags |= JSON_PRETTY_PRINT;
+        return (string) wp_json_encode($clean, $flags);
+    }
+endif;
+
 //====> Clean an Imported Custom Field Value <====//
 if (!function_exists('phenix_import_clean_value')) :
     /**
-     * Clean one imported custom field value: objects are never rebuilt, and text is filtered like post content
+     * Clean one imported custom field value, for every user (also with unfiltered_html): objects are never rebuilt, lists and JSON are
+     * cleaned value by value, and each text by phenix_import_clean_text(). Numbers, true, false and null stay as they are.
      * @since Phenix Blocks 2.0.0-alpha.2
      * @return mixed
     */
@@ -36,8 +104,7 @@ if (!function_exists('phenix_import_clean_value')) :
             return $clean;
         }
         if (!is_string($value)) return $value;
-        $value = wp_check_invalid_utf8($value);
-        return current_user_can('unfiltered_html') ? $value : wp_kses_post($value);
+        return phenix_import_clean_json($value) ?? phenix_import_clean_text($value);
     }
 endif;
 
@@ -54,7 +121,8 @@ if (!function_exists('phenix_import_clean_posts')) :
         foreach (is_array($data) ? $data : array() as $item) {
             $item = is_array($item) ? $item : array();
 
-            //===> Content: block markup, filtered like a post unless the user may post any HTML <===//
+            //===> Content: block markup, filtered by capability as WordPress core does when a post is saved: users with unfiltered_html
+            //===> (administrators) may post any HTML in the editor too, everyone else gets wp_kses_post() <===//
             $content = isset($item['post_content']) && is_scalar($item['post_content']) ? wp_check_invalid_utf8((string) $item['post_content']) : '';
             if (!current_user_can('unfiltered_html')) $content = wp_kses_post($content);
 
@@ -141,9 +209,12 @@ if (!function_exists('phenix_import_posts')) :
             return;
         }
 
-        //====> Decode JSON data <====//
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of posts (block markup): phenix_import_clean_posts() cleans every value
-        $posts_data = is_string($_POST['posts_data']) ? phenix_import_clean_posts(json_decode(wp_unslash($_POST['posts_data']), true)) : array();
+        //====> Decode the JSON, and clean every value before anything reads it: post_type with sanitize_key(), post_title with
+        //====> sanitize_text_field(), post_content with wp_kses_post() (without unfiltered_html), each custom field with
+        //====> wp_kses_post(), sanitize_url() or sanitize_textarea_field(); other keys are dropped <====//
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON of block markup: cleaning the text before it is decoded would break it, phenix_import_clean_posts() cleans the decoded values
+        $posts_json = is_string($_POST['posts_data']) ? wp_check_invalid_utf8(wp_unslash($_POST['posts_data'])) : '';
+        $posts_data = phenix_import_clean_posts(json_decode($posts_json, true));
 
         //====> Check if JSON decoding was successful <====//
         if (!$posts_data) {
@@ -207,9 +278,9 @@ if (!function_exists('phenix_posts_remover')) :
 			wp_send_json_error(['message' => 'Insufficient permissions.'], 403);
 		}
 
-		//====> Decode and check the request <====//
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON object: phenix_posts_clean_request() cleans it
-		$request   = phenix_posts_clean_request(isset($_POST['data']) && is_string($_POST['data']) ? json_decode(wp_unslash($_POST['data']), true) : null);
+		//====> Clean the request (a post type name and a yes or no), decode it, and clean each value: sanitize_key() and rest_sanitize_boolean() <====//
+		$request_json = isset($_POST['data']) && is_string($_POST['data']) ? sanitize_text_field(wp_unslash($_POST['data'])) : '';
+		$request   = phenix_posts_clean_request(json_decode($request_json, true));
 		$post_type = $request['post_type'];
 		if (!$post_type || !post_type_exists($post_type)) {
 			wp_send_json_error(['message' => 'Invalid post type.'], 400);
@@ -263,9 +334,9 @@ if (!function_exists('phenix_posts_exporter')) :
             return;
         }
 
-        //====> Decode JSON data <====//
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON object: phenix_posts_clean_request() cleans it
-        $request = phenix_posts_clean_request(is_string($_POST['data']) ? json_decode(wp_unslash($_POST['data']), true) : null);
+        //====> Clean the request (a post type name), decode it, and clean its values: sanitize_key() <====//
+        $request_json = is_string($_POST['data']) ? sanitize_text_field(wp_unslash($_POST['data'])) : '';
+        $request = phenix_posts_clean_request(json_decode($request_json, true));
 
         //===> Post Type: "all" means every public post type but attachments, as the exporter list shows them <===//
         $post_type = $request['post_type'];
