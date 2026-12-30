@@ -443,7 +443,7 @@ if (!function_exists('phenix_data_binding_editor_fields')) :
                 );
             }
         }
-        wp_add_inline_script('phenix-blocks-logic', 'window.phenixDataFields = ' . wp_json_encode($fields) . ';', 'before');
+        wp_add_inline_script('phenix-blocks-logic', 'window.phenixDataFields = ' . wp_json_encode($fields, JSON_HEX_TAG | JSON_HEX_AMP) . ';', 'before');
     }
 
     add_action('enqueue_block_editor_assets', 'phenix_data_binding_editor_fields');

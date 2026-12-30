@@ -3111,7 +3111,7 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
-#: admin/field-builder.js src/blocks/pds-data-list.js
+#: admin/field-builder.js
 msgid "Email"
 msgstr ""
 
@@ -4231,30 +4231,6 @@ msgstr ""
 
 #: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+11)
 msgid "Solid"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Regular Straight"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Bold Straight"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Solid Straight"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Regular Rounded"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Bold Rounded"
-msgstr ""
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Solid Rounded"
 msgstr ""
 
 #: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)

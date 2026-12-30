@@ -18,8 +18,11 @@ function phenix_navigation_render($block_attributes, $content) {
     $markup = ''; ob_start();
 
     //===> Define Options Data <===//
-    $menuClasses = " reset-list"; $hover_mode = ""; $nav_style = ""; $menu_id = ""; $menu_attrs = ""; $count_badge = "";
-    $effect_type = ""; $classNames = "px-navigation"; $mobile_mode = ""; $arrow_icon = ""; $text_align = "";
+    $menuClasses = " reset-list"; $nav_style = ""; $count_badge = ""; $classNames = "px-navigation"; $text_align = "";
+
+    //===> Data Attributes of the Wrapper, in the order they are printed; null is left out <===//
+    $menu_icon = null;
+    $menu_data = array('data-id' => null, 'data-mobile' => null, 'data-effect' => null, 'data-hover' => null, 'data-arrow' => null);
 
     //===> A color class (color-primary, bg-primary) becomes a variable in the style attribute: only the characters of a class <===//
     $clean_slug = function ($value) { return preg_replace('/[^A-Za-z0-9 _-]/', '', is_scalar($value) ? (string) $value : ''); };
@@ -35,11 +38,11 @@ function phenix_navigation_render($block_attributes, $content) {
         //===> if its a Normal Values that should be string <===//
         elseif (phenix_is_normal_value($option_value)) {
             //===> Menu ID <===//
-            if ($option_name === "menu_id") { $menu_id = 'data-id="'.esc_attr($option_value).'"'; }
+            if ($option_name === "menu_id") { $menu_data['data-id'] = $option_value; }
             //===> Wrapper Classes <===//
             elseif ($option_name === "className") { $classNames .= " {$option_value}"; }
             //===> Dropdown icon <===//
-            elseif ($option_name === "arrow_icon") { $arrow_icon = 'data-arrow="'.esc_attr($option_value).'"'; }
+            elseif ($option_name === "arrow_icon") { $menu_data['data-arrow'] = $option_value; }
             //===> Direction <===//
             elseif ($option_name === "direction") { 
                 if ($block_attributes['direction'] == 'px-vertical') { $classNames .= ' '.$option_value; } 
@@ -48,21 +51,21 @@ function phenix_navigation_render($block_attributes, $content) {
              //===> Icons Mode <===//
              elseif ($option_name === "items_icon" && $block_attributes['items_icon_op'] === true) {
                  $classNames .= " icons-list";
-                 $menu_attrs = ' data-icon="'.esc_attr($option_value).'"';
+                 $menu_icon = $option_value;
             };
             //===> Responsive Mode <===//
             if ($block_attributes['responsive'] === true) {
                 //===> Mode <===//
-                if ($option_name === "mobile_mode") { $mobile_mode = 'data-mobile="'.esc_attr($option_value).'"'; }
+                if ($option_name === "mobile_mode") { $menu_data['data-mobile'] = $option_value; }
                 //===> Effect <===//
-                elseif ($option_name === "effect") { $effect_type = 'data-effect="'.esc_attr($option_value).'"'; };
+                elseif ($option_name === "effect") { $menu_data['data-effect'] = $option_value; };
             }
         }
 
         //===> for Boolean Options <===//
         elseif (phenix_is_boolean_val($option_value) && $block_attributes[$option_name]) {
             //===> Dropdown Hover <===//
-            if ($option_name === "hover") { $hover_mode = 'data-hover="'.esc_attr($option_value).'"'; }
+            if ($option_name === "hover") { $menu_data['data-hover'] = $option_value; }
             elseif ($option_name === "responsive") { $classNames = $classNames . (($block_attributes['collapse'] ?? 'md') === 'lg' ? " hidden-lg-down" : " hidden-md-down"); }
         }
 
@@ -136,16 +139,17 @@ function phenix_navigation_render($block_attributes, $content) {
     $nav_style .= phenix_navigation_dropdown_style($block_attributes['dropdown'] ?? array());
 
     //===> Toggle Button (PB-190): shown where the responsive menu is collapsed; opens the menu by its ID <===//
-    $toggle_button = '';
     $toggle = isset($block_attributes['toggle']) && is_array($block_attributes['toggle']) ? $block_attributes['toggle'] : array();
     if (!empty($block_attributes['responsive']) && !empty($toggle['show'])) {
-        if (empty($block_attributes['menu_id'])) $menu_id = 'data-id="'.esc_attr(wp_unique_id('px-menu-')).'"';
-        $target = preg_match('/data-id="([^"]*)"/', $menu_id, $found) ? $found[1] : '';
+        if (empty($block_attributes['menu_id'])) $menu_data['data-id'] = wp_unique_id('px-menu-');
+        $target = (string) $menu_data['data-id'];
         $icon = isset($toggle['icon']) && is_string($toggle['icon']) && trim($toggle['icon']) !== '' ? $toggle['icon'] : 'fas fa-bars';
         $label = isset($toggle['label']) && is_string($toggle['label']) ? trim($toggle['label']) : '';
         $classes = isset($toggle['className']) && is_string($toggle['className']) ? $toggle['className'] : 'btn square small primary';
         $shown = ($block_attributes['collapse'] ?? 'md') === 'lg' ? 'hidden-lg-up' : 'hidden-md-up';
-        $toggle_button = '<button type="button" class="'.esc_attr(trim("menu-toggle {$shown} {$classes} {$icon}")).'" data-id="'.esc_attr($target).'" aria-controls="'.esc_attr($target).'" aria-label="'.esc_attr($label !== '' ? $label : __('Menu', 'pds-blocks')).'">'.($label !== '' ? '<span class="'.($icon !== '' ? 'ms-5' : '').'">'.esc_html($label).'</span>' : '').'</button>';
+        echo '<button type="button" class="'.esc_attr(trim("menu-toggle {$shown} {$classes} {$icon}")).'" data-id="'.esc_attr($target).'" aria-controls="'.esc_attr($target).'" aria-label="'.esc_attr($label !== '' ? $label : __('Menu', 'pds-blocks')).'">';
+        if ($label !== '') echo '<span class="ms-5">'.esc_html($label).'</span>';
+        echo '</button>';
     }
 
     //===> Wrapper Tag: only the tags the editor offers <===//
@@ -154,9 +158,13 @@ function phenix_navigation_render($block_attributes, $content) {
     $menuClasses = trim($menuClasses);
 
     //===> Start Navigation Wrapper <===//
-    echo $toggle_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above from escaped parts
-    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $tag_name is one of four allowed tags; the data attributes are built with esc_attr() above
-    echo '<'.$tag_name.' class="'.esc_attr(trim("{$classNames} {$text_align}")).'" style="'.esc_attr($nav_style).'" '."{$menu_attrs} {$menu_id} {$mobile_mode} {$effect_type} {$hover_mode} {$arrow_icon}>";
+    echo '<'.tag_escape($tag_name).' class="'.esc_attr(trim("{$classNames} {$text_align}")).'" style="'.esc_attr($nav_style).'" ';
+    if ($menu_icon !== null) echo ' data-icon="'.esc_attr($menu_icon).'"';
+    foreach ($menu_data as $data_name => $data_value) {
+        echo ' ';
+        if ($data_value !== null) echo esc_attr($data_name).'="'.esc_attr($data_value).'"';
+    }
+    echo '>';
         //===> Get Taxonomies Menu <===//
         if ($block_attributes['menu_type'] === "taxonomies") {
             //===> Create Menu <===//
@@ -239,7 +247,11 @@ function phenix_navigation_render($block_attributes, $content) {
         } 
         //===> Custom Items: the saved Menu Item blocks (PB-532) <===//
         elseif ($block_attributes['menu_type'] === "custom") {
-            echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">'.$content.'</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $content is the rendered inner Menu Item blocks
+            echo '<ul class="'.esc_attr($menuClasses).'" id="'.esc_attr($list_id).'">';
+            //===> The rendered inner blocks join the returned markup <===//
+            $markup .= ob_get_clean().$content;
+            ob_start();
+            echo '</ul>';
         }
         //===> Get Classic Menu <===//
         else {
@@ -251,7 +263,7 @@ function phenix_navigation_render($block_attributes, $content) {
                 'container_class' => false,
             ));
         }
-    echo '</'.$tag_name.'>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of four allowed tags
+    echo '</'.tag_escape($tag_name).'>';
     //===> End Navigation Wrapper <===//
 
     //===> Stop Collecting Data <===//

@@ -63,4 +63,8 @@ function my_general_panel() {
 - Pages whose slug starts with `phenix-` get the same styles and scripts as the plugin's own pages, including `phenix.js` (advanced selects with `.px-select`, uploaders, the repeater) and `admin/scripts.js` (tabs, notices).
 - With another slug, enqueue what your panels need yourself, or add your prefix with the [`phenix_admin_page_prefixes`](/developer/hooks#phenix-admin-page-prefixes) filter.
 
+## Print the page directly
+
+`phenix_print_admin_page()` takes the same arguments and prints the page, so there is no `echo` and nothing to escape again. Each tab's `content` callback **prints** its panel. The plugin's own pages use it (since 2.0.2).
+
 The original post passed the returned HTML straight to `add_menu_page()` as its callback; that doesn't work, because `add_menu_page()` needs a callable.

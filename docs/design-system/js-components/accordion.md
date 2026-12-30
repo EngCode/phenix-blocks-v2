@@ -37,7 +37,7 @@ Each option can be set in the `collapse()` call or as an attribute on the **butt
 
 ### Icons
 
-If the button has a Font Awesome (`fa-…`) or UI Icons (`fi-…`) icon class, the icon changes while the panel is open: a name with `plus` becomes `minus` (`fa-plus` → `fa-minus`, `fi-plus` → `fi-minus`) and `down` becomes `up` (`fa-chevron-down` → `fa-chevron-up`, `fi-angle-down` → `fi-angle-up`). When another panel in the group closes, its button gets its own icon back.
+If the button has an icon class that starts with `fa-` or `fi-`, the icon changes while the panel is open: a name with `plus` becomes `minus` (`fa-plus` → `fa-minus`, `fi-plus` → `fi-minus`) and `down` becomes `up` (`fa-chevron-down` → `fa-chevron-up`, `fi-angle-down` → `fi-angle-up`). When another panel in the group closes, its button gets its own icon back.
 
 ## Accordion
 

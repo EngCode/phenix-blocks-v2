@@ -156,7 +156,7 @@ if (!function_exists('phenix_languages_editor_data')) :
         $languages = array_map(function ($language) {
             return array('name' => (string) $language['name'], 'code' => (string) $language['code'], 'flag' => esc_url_raw((string) $language['flag']), 'current' => !empty($language['current']));
         }, array_values(phenix_languages_list()));
-        wp_add_inline_script('phenix-blocks-logic', 'window.phenixLanguages = ' . wp_json_encode(array('plugin' => phenix_languages_plugin(), 'languages' => $languages)) . ';', 'before');
+        wp_add_inline_script('phenix-blocks-logic', 'window.phenixLanguages = ' . wp_json_encode(array('plugin' => phenix_languages_plugin(), 'languages' => $languages), JSON_HEX_TAG | JSON_HEX_AMP) . ';', 'before');
     }
 
     add_action('enqueue_block_editor_assets', 'phenix_languages_editor_data');

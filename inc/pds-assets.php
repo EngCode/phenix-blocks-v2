@@ -265,15 +265,13 @@ if (!function_exists('phenix_assets')) :
             $icons_font = "fontawesome-7-free";
         }
         
-        // Migrate old icon font values to new naming (remove pro, default to free); Font Awesome 5 was removed in 1.8.5, its sites get Font Awesome 6
-        if (in_array($icons_font, array('fontawesome-5', 'fontawesome-5-free', 'fontawesome-5-pro', 'fontawesome-6'), true)) {
+        // Migrate old icon font values to new naming (remove pro, default to free); Font Awesome 5 was removed in 1.8.5 and UI Icons in 2.0.2, their sites get Font Awesome 6
+        if (in_array($icons_font, array('fontawesome-5', 'fontawesome-5-free', 'fontawesome-5-pro', 'fontawesome-6', 'ui-icons', 'ui-icons-straight', 'ui-icons-rounded'), true)) {
             $icons_font = 'fontawesome-6-free';
         } else if ($icons_font === 'fontawesome-6-pro') {
             $icons_font = 'fontawesome-6-free';
         } else if ($icons_font === 'fontawesome-7-pro') {
             $icons_font = 'fontawesome-7-free';
-        } else if ($icons_font === 'ui-icons') {
-            $icons_font = 'ui-icons-straight';
         }
         $fonts_list  = (array) get_option("phenix_fonts");
 
@@ -342,11 +340,6 @@ if (!function_exists('phenix_assets')) :
             if (strpos($icons_font, "fontawesome") !== false) {
                 $final_files['icons_name'] = str_replace("fontawesome", "Font Awesome", $final_files['icons_name']);
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
-            } else if ($icons_font === "ui-icons-straight") {
-                //===> The CSS font family name, used by var(--icons-font) <===//
-                $final_files['icons_name'] = "uicons-straight";
-            } else if ($icons_font === "ui-icons-rounded") {
-                $final_files['icons_name'] = "uicons-rounded";
             } else {
                 $final_files['icons_name'] = ucwords($final_files['icons_name']);
             }
@@ -537,7 +530,7 @@ if (!function_exists('phenix_script_translations')) :
         $file = PHENIX_BLOCKS_PATH . 'languages/pds-blocks-' . sanitize_file_name(determine_locale()) . '.json';
         $texts = file_exists($file) ? wp_json_file_decode($file, array('associative' => true)) : null;
         if (!is_array($texts)) return;
-        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($texts, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ',"pds-blocks");', 'after');
+        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($texts, JSON_HEX_TAG | JSON_HEX_AMP) . ',"pds-blocks");', 'after');
     }
     add_action('enqueue_block_editor_assets', 'phenix_script_translations');
     if (phenix_is_plugin_page()) {
@@ -588,7 +581,7 @@ if (!function_exists('phenix_map_picker_data')) :
             'search'      => esc_url_raw((string) ($services['search'] ?? '')),
             'library'     => esc_url_raw(plugin_dir_url(__DIR__) . 'assets/lib/leaflet/'),
         );
-        wp_add_inline_script('phenix-blocks-logic', 'window.phenixMapPicker = ' . wp_json_encode($data) . ';', 'before');
+        wp_add_inline_script('phenix-blocks-logic', 'window.phenixMapPicker = ' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . ';', 'before');
     }
     add_action('enqueue_block_editor_assets', 'phenix_map_picker_data');
 endif;

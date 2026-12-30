@@ -12,7 +12,7 @@ All need `manage_options`. Each settings page posts to `options.php` with its ow
 - **Core Updates** moves under **Settings**.
 - A WooCommerce submenu item is removed.
 
-The screens are built with `phenix_add_admin_page()`. Each tab's content is a panel file in `admin/panels/`. A page whose slug starts with `phenix-` (`phenix_is_plugin_page()`) gets the plugin's admin UI: `pds-phenix-ui.css`, `pds-admin.css`, `phenix.js` and `admin/scripts.js`. The Data Manager also gets `admin/data-collection.js`.
+The screens are printed with `phenix_print_admin_page()` (`phenix_add_admin_page()` returns the same page as a string). Each tab's content is a panel file in `admin/panels/`. A page whose slug starts with `phenix-` (`phenix_is_plugin_page()`) gets the plugin's admin UI: `pds-phenix-ui.css`, `pds-admin.css`, `phenix.js` and `admin/scripts.js`. The Data Manager also gets `admin/data-collection.js`.
 
 Data Manager lists (PB-542): each panel prints its head with `phenix_data_panel_head()` (title, search, import, export, Add) and an empty list with `phenix_data_panel_list()` (`admin/data-collection.php`). `data-collection.js` loads the options once into `LISTS`, draws rows (`item_row()`, the per-list columns and quick options in `ROWS`), and handles every row action with one delegated listener. Text from the options is escaped (`esc()`) before it goes into the markup. A save changes one list with `save_items()`, posts the options back and reloads the page, since registrations change on the next request. The full form locks the key (`.pds-dm-key`) when it edits an item.
 
@@ -96,7 +96,7 @@ The singular label is saved as `label-singular` by the Data Manager form; older 
 | Action | Capability | Does |
 |---|---|---|
 | `phenix_posts_exporter` | `export` | Exports the posts of a type, with chosen meta, as JSON |
-| `phenix_import_posts` | `import` | Creates posts from that JSON. The title, content and meta are passed through `wp_slash()`, so imports are byte-identical to the export (PB-211) |
+| `phenix_import_posts` | `import` | Creates posts from that JSON. The title, content and meta are passed through `wp_slash()`, so backslashes survive (PB-211). Custom fields are cleaned for every user, see [Security](Security) |
 | `phenix_posts_remover` | `manage_options` | Trashes (or, with **Delete permanently**, deletes) every post of a type. The post type is validated first |
 
 The options themselves are exported and imported as JSON in the browser (`pds-options.json`), through the REST endpoint.

@@ -7,23 +7,15 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Services' => _x('Services', 'pattern text', 'pds-blocks'),
-	'Everything we can do for you' => _x('Everything we can do for you', 'pattern text', 'pds-blocks'),
-	'Read more' => _x('Read more', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Services query"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-component-lvl-2"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-component-lvl-2"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Services","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">Services</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Services', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('Services', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Everything we can do for you","typography":{"size":"fs-24","size-lg":"display-lg-h5","weight":"weight-bold"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h2 class="wp-block-phenix-text headline fs-24 display-lg-h5 weight-bold mb-0">Everything we can do for you</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('Everything we can do for you', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","size-lg":"display-lg-h5","weight":"weight-bold"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h2 class="wp-block-phenix-text headline fs-24 display-lg-h5 weight-bold mb-0"><?php echo esc_html_x('Everything we can do for you', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -44,8 +36,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <p class="wp-block-phenix-text paragraph fs-14 color-gray mb-15">Post excerpt</p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/button {"metadata":{"bindings":{"url":{"source":"phenix/data","args":{"key":"link"}}}},"isLink":true,"label":"Read more","url":"#","size":"small","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-sm"}} -->
-<a class="wp-block-phenix-button btn primary radius-sm  small" rel="noopener" href="#">Read more</a>
+<!-- wp:phenix/button {"metadata":{"bindings":{"url":{"source":"phenix/data","args":{"key":"link"}}}},"isLink":true,"label":<?php echo wp_json_encode(_x('Read more', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"#","size":"small","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-sm"}} -->
+<a class="wp-block-phenix-button btn primary radius-sm  small" rel="noopener" href="#"><?php echo esc_html_x('Read more', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -53,4 +45,3 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- /wp:phenix/row -->
 <!-- /wp:phenix/query --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

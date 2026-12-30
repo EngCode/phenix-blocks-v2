@@ -78,95 +78,52 @@
     //===> Types Panel <===//
     if (!function_exists('phenix_types_panel')) {
         function phenix_types_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/post-types.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Taxonomies Panel <===//
     if (!function_exists('phenix_taxonomies_panel')) {
         function phenix_taxonomies_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/taxonomies.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Locations Panel <===//
     if (!function_exists('phenix_menus_locations_panel')) {
         function phenix_menus_locations_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/locations.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Metaboxes Panel <===//
     if (!function_exists('phenix_metabox_panel')) {
         function phenix_metabox_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/metabox.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Theme Part Options Panel (PB-545): read-only, from the theme's template-parts JSON files <===//
     if (!function_exists('phenix_theme_parts_panel')) {
         function phenix_theme_parts_panel() {
-            ob_start();
             include(dirname(__FILE__) . '/panels/theme-parts.php');
-            return ob_get_clean();
         }
     }
 
     //===> Import / Export Panel <===//
     if (!function_exists('phenix_import_export_panel')) {
         function phenix_import_export_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/import-export.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //====> Create Page <====//
-    if (function_exists('phenix_add_admin_page')) :
+    if (function_exists('phenix_print_admin_page')) :
         //===> Fresh Theme Parts and Their Options When the Page Opens <===//
         if (function_exists('phenix_update_theme_parts')) phenix_update_theme_parts(true);
 
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo phenix_add_admin_page(
+        phenix_print_admin_page(
             //==> Page Title <==//
             __('Data Manager', 'pds-blocks'),
             //==> Page Description <==//

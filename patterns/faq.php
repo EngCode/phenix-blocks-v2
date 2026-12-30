@@ -7,81 +7,65 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'FAQ' => _x('FAQ', 'pattern text', 'pds-blocks'),
-	'Questions people ask' => _x('Questions people ask', 'pattern text', 'pds-blocks'),
-	'How long does a project take?' => _x('How long does a project take?', 'pattern text', 'pds-blocks'),
-	'Most sites take four to eight weeks, from the first call to launch.' => _x('Most sites take four to eight weeks, from the first call to launch.', 'pattern text', 'pds-blocks'),
-	'Can my team edit the site?' => _x('Can my team edit the site?', 'pattern text', 'pds-blocks'),
-	'Yes. Every page is built from blocks your team can change in the editor.' => _x('Yes. Every page is built from blocks your team can change in the editor.', 'pattern text', 'pds-blocks'),
-	'Do you work with right-to-left languages?' => _x('Do you work with right-to-left languages?', 'pattern text', 'pds-blocks'),
-	'Yes. Layouts mirror for Arabic and other right-to-left languages.' => _x('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pattern text', 'pds-blocks'),
-	'What happens after launch?' => _x('What happens after launch?', 'pattern text', 'pds-blocks'),
-	'We stay available for questions, updates and new pages.' => _x('We stay available for questions, updates and new pages.', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"FAQ: accordion"},"size":"container-md","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-white"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-white"><div class=" container-md"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":40,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-40 w-max-640 "><!-- wp:phenix/text {"content":"FAQ","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">FAQ</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-40 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('FAQ', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('FAQ', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Questions people ask","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-0">Questions people ask</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('Questions people ask', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-0"><?php echo esc_html_x('Questions people ask', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
 <!-- wp:phenix/accordion -->
 <div class="wp-block-phenix-accordion px-accordion"><!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"How long does a project take?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
-<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">How long does a project take?</h3>
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":<?php echo wp_json_encode(_x('How long does a project take?', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end"><?php echo esc_html_x('How long does a project take?', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/accordion-trigger -->
 
 <!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
-<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Most sites take four to eight weeks, from the first call to launch.","style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph mb-0">Most sites take four to eight weeks, from the first call to launch.</p>
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Most sites take four to eight weeks, from the first call to launch.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph mb-0"><?php echo esc_html_x('Most sites take four to eight weeks, from the first call to launch.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/accordion-content --></div>
 <!-- /wp:phenix/accordion-item -->
 
 <!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"Can my team edit the site?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
-<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">Can my team edit the site?</h3>
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":<?php echo wp_json_encode(_x('Can my team edit the site?', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end"><?php echo esc_html_x('Can my team edit the site?', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/accordion-trigger -->
 
 <!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
-<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Yes. Every page is built from blocks your team can change in the editor.","style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph mb-0">Yes. Every page is built from blocks your team can change in the editor.</p>
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Yes. Every page is built from blocks your team can change in the editor.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph mb-0"><?php echo esc_html_x('Yes. Every page is built from blocks your team can change in the editor.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/accordion-content --></div>
 <!-- /wp:phenix/accordion-item -->
 
 <!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"Do you work with right-to-left languages?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
-<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">Do you work with right-to-left languages?</h3>
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":<?php echo wp_json_encode(_x('Do you work with right-to-left languages?', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end"><?php echo esc_html_x('Do you work with right-to-left languages?', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/accordion-trigger -->
 
 <!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
-<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"Yes. Layouts mirror for Arabic and other right-to-left languages.","style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph mb-0">Yes. Layouts mirror for Arabic and other right-to-left languages.</p>
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph mb-0"><?php echo esc_html_x('Yes. Layouts mirror for Arabic and other right-to-left languages.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/accordion-content --></div>
 <!-- /wp:phenix/accordion-item -->
 
 <!-- wp:phenix/accordion-item {"style":{"support":["enable-margin","enable-radius","enable-border"],"mb":15,"radius":"radius-md","background":{"type":"color","value":"bg-white"},"border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":"What happens after launch?","typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
-<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end">What happens after launch?</h3>
+<div class="wp-block-phenix-accordion-item border-reset mb-15 radius-md bg-white border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 accordion-item" style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/accordion-trigger {"content":<?php echo wp_json_encode(_x('What happens after launch?', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-medium"},"style":{"hasIcon":true,"icon":"fas fa-square-plus","icon-large":"icon-lg","support":["enable-padding","enable-margin"],"pdt":15,"pdb":15,"pds":20,"pde":15,"mb":0}} -->
+<h3 class="wp-block-phenix-accordion-trigger headline fs-16 weight-medium tx-icon fas fa-square-plus icon-lg pdt-15 pdb-15 pds-20 pde-15 mb-0 accordion-btn mouse-pointer display-flex flow-reverse flow-nowrap align-center-y align-between icon-end"><?php echo esc_html_x('What happens after launch?', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/accordion-trigger -->
 
 <!-- wp:phenix/accordion-content {"typography":{"size":"fs-15","color":"color-gray"},"style":{"support":["enable-padding"],"pdt":15,"pdb":20,"pds":20,"pde":20},"className":"divider-t"} -->
-<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":"We stay available for questions, updates and new pages.","style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph mb-0">We stay available for questions, updates and new pages.</p>
+<div class="wp-block-phenix-accordion-content divider-t fs-15 color-gray pdt-15 pdb-20 pds-20 pde-20 accordion-content hidden"><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We stay available for questions, updates and new pages.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph mb-0"><?php echo esc_html_x('We stay available for questions, updates and new pages.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/accordion-content --></div>
 <!-- /wp:phenix/accordion-item --></div>
 <!-- /wp:phenix/accordion --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

@@ -8,47 +8,6 @@
 
 defined('ABSPATH') || exit;
 
-//===> Pattern Markup: Translations, Home URL and Images <===//
-if (!function_exists('phenix_blocks_pattern_markup')) :
-	/**
-	 * Writes the translation of each pattern string into the saved markup: as a JSON value in block comments and as escaped text in the HTML. Links on the placeholder home become the site's home URL, and placeholder images the plugin's pattern images.
-	 * @since Phenix Blocks 2.0.0
-	 * @param string $markup  serialized block markup
-	 * @param array  $strings English text => its translation
-	 * @return string
-	*/
-	function phenix_blocks_pattern_markup($markup, $strings = array()) {
-		//===> URLs <===//
-		$markup = str_replace(
-			array('https://pds-pattern-home.invalid/', 'https://pds-pattern-images.invalid/'),
-			array(trailingslashit(esc_url(home_url('/'))), esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/')),
-			$markup
-		);
-
-		//===> Translations: longest first, so a short string never replaces part of a longer one <===//
-		$changed = array();
-		foreach ($strings as $text => $translation) {
-			if (is_string($text) && is_string($translation) && $translation !== '' && $translation !== $text) $changed[$text] = $translation;
-		}
-		if (!$changed) return $markup;
-		uksort($changed, function ($a, $b) { return strlen($b) - strlen($a); });
-
-		//===> Block comments get JSON values (encoded as serialize_block_attributes() does), the HTML gets escaped text <===//
-		$parts = preg_split('/(<!--\s+\/?wp:.*?-->)/s', $markup, -1, PREG_SPLIT_DELIM_CAPTURE);
-		$json = array();
-		$html = array();
-		foreach ($changed as $text => $translation) {
-			$json['"' . $text . '"'] = substr(serialize_block_attributes(array($translation)), 1, -1);
-			$html['>' . $text . '<'] = '>' . esc_html($translation) . '<';
-		}
-		foreach ($parts as $index => $part) {
-			$parts[$index] = str_starts_with($part, '<!--') ? strtr($part, $json) : strtr($part, $html);
-		}
-
-		return implode('', $parts);
-	}
-endif;
-
 //===> Register the Patterns <===//
 if (!function_exists('phenix_blocks_patterns')) :
 	/**

@@ -7,17 +7,7 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Projects delivered' => _x('Projects delivered', 'pattern text', 'pds-blocks'),
-	'Years of experience' => _x('Years of experience', 'pattern text', 'pds-blocks'),
-	'Clients who return' => _x('Clients who return', 'pattern text', 'pds-blocks'),
-	'24h' => _x('24h', 'pattern text', 'pds-blocks'),
-	'Average reply time' => _x('Average reply time', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Stats: four numbers"},"size":"container-xl","isSection":true,"typography":{"color":"color-white"},"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":70,"pdb-md":70,"background":{"type":"color","value":"bg-primary"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull color-white pdt-50 pdb-50 pdt-md-70 pdb-md-70 bg-primary"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"equals":"on","cols":"2","cols-lg":"4","gpy":30}} -->
 <div class="wp-block-phenix-row row on row-cols-2 row-cols-lg-4 gpy-30"><!-- wp:phenix/column {"typography":{"align":"tx-align-center"}} -->
@@ -25,8 +15,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h3 class="wp-block-phenix-text headline display-h5 display-lg-h3 weight-bold lineheight-100 px-counter mb-5">250+</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Projects delivered","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Projects delivered</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Projects delivered', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Projects delivered', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/column -->
 
@@ -35,8 +25,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h3 class="wp-block-phenix-text headline display-h5 display-lg-h3 weight-bold lineheight-100 px-counter mb-5">12</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Years of experience","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Years of experience</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Years of experience', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Years of experience', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/column -->
 
@@ -45,20 +35,19 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h3 class="wp-block-phenix-text headline display-h5 display-lg-h3 weight-bold lineheight-100 px-counter mb-5">98%</h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Clients who return","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Clients who return</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Clients who return', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Clients who return', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"typography":{"align":"tx-align-center"}} -->
-<div class="wp-block-phenix-column col-auto tx-align-center "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"24h","typography":{"size":"display-h5","size-lg":"display-lg-h3","weight":"weight-bold","lineheight":"lineheight-100","animated-num":"px-counter"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline display-h5 display-lg-h3 weight-bold lineheight-100 px-counter mb-5">24h</h3>
+<div class="wp-block-phenix-column col-auto tx-align-center "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('24h', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"display-h5","size-lg":"display-lg-h3","weight":"weight-bold","lineheight":"lineheight-100","animated-num":"px-counter"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline display-h5 display-lg-h3 weight-bold lineheight-100 px-counter mb-5"><?php echo esc_html_x('24h', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Average reply time","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Average reply time</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Average reply time', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Average reply time', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

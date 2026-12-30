@@ -27,11 +27,6 @@ const sets = [
     { out: 'fa7-solid.json',   css: 'fontawesome-7-free.css', prefix: 'fa-', fonts: ['font-awesome-7-free/fa-solid-900.woff2'] },
     { out: 'fa7-regular.json', css: 'fontawesome-7-free.css', prefix: 'fa-', fonts: ['font-awesome-7-free/fa-regular-400.woff2'] },
     { out: 'fa7-brands.json',  css: 'fontawesome-7-free.css', prefix: 'fa-', fonts: ['font-awesome-7-free/fa-brands-400.woff2'] },
-    //===> UI Icons: one list for every style and weight, so the glyph must exist in all six fonts <===//
-    { out: 'ui-icons.json', css: 'ui-icons-rounded.css', prefix: 'fi-', fonts: [
-        'ui-icons/uicons-regular-rounded.woff2', 'ui-icons/uicons-bold-rounded.woff2', 'ui-icons/uicons-solid-rounded.woff2',
-        'ui-icons/uicons-regular-straight.woff2', 'ui-icons/uicons-bold-straight.woff2', 'ui-icons/uicons-solid-straight.woff2',
-    ], sameAs: 'ui-icons-straight.css' },
 ];
 
 //=====> CSS: class name -> codepoint, in file order <=====//
@@ -133,13 +128,6 @@ let changed = 0;
 for (const set of sets) {
     const css = cssIcons(set.css, set.prefix);
     const fonts = set.fonts.map(woff2Codepoints);
-
-    //===> UI Icons: both CSS files must use the same codepoints <===//
-    if (set.sameAs) {
-        const other = cssIcons(set.sameAs, set.prefix);
-        const differs = [...css].filter(([name, cp]) => other.get(name) !== cp).length + [...other.keys()].filter(n => !css.has(n)).length;
-        if (differs) console.log(`  ! ${set.css} and ${set.sameAs} differ for ${differs} classes`);
-    }
 
     const target = path.join(jsonDir, set.out);
     const before = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')).icons || [] : [];

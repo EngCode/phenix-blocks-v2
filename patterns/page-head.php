@@ -7,13 +7,7 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Page head: title and breadcrumb"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":70,"pdb-md":70,"background":{"type":"color","value":"bg-offwhite-primary"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-70 pdb-md-70 bg-offwhite-primary"><div class=" container-xl"><!-- wp:phenix/text {"metadata":{"bindings":{"content":{"source":"phenix/data","args":{"key":"page_title"}}}},"type":"headline","tagName":"h1","content":"Page title","typography":{"size":"fs-28","size-lg":"display-lg-h4","weight":"weight-bold"},"style":{"support":["enable-margin"],"mb":10}} -->
 <h1 class="wp-block-phenix-text headline fs-28 display-lg-h4 weight-bold mb-10">Page title</h1>
@@ -23,4 +17,3 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <nav class="wp-block-phenix-breadcrumb fs-14 pds-breadcrumb" aria-label="Breadcrumb"></nav>
 <!-- /wp:phenix/breadcrumb --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

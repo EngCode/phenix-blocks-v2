@@ -22,15 +22,8 @@ const PhenixIcons = (props) => {
         { value: 'fas', label: __("Solid", "pds-blocks") },
     ];
 
-    // UI Icons: combined style + weight classes
-    const uiTypes = [
-        { value: 'fi-straight fi-regular', label: __("Regular Straight", "pds-blocks") },
-        { value: 'fi-straight fi-bold', label: __("Bold Straight", "pds-blocks") },
-        { value: 'fi-straight fi-solid', label: __("Solid Straight", "pds-blocks") },
-        { value: 'fi-rounded fi-regular', label: __("Regular Rounded", "pds-blocks") },
-        { value: 'fi-rounded fi-bold', label: __("Bold Rounded", "pds-blocks") },
-        { value: 'fi-rounded fi-solid', label: __("Solid Rounded", "pds-blocks") },
-    ];
+    //===> Weights of each icon family (iconFamily) <===//
+    const familyTypes = { fontawesome: faTypes };
 
     //===> Value Parser <===//
     const parseValue = (fullValue) => {
@@ -52,12 +45,11 @@ const PhenixIcons = (props) => {
         iconsFamily: "fontawesome",
         returnType: null,
         iconsTypes: faTypes,
-        isUIIcons: false,
     });
 
     //===> Load Icons JSON (only the latest request may update the list) <===//
     const lastRequest = useRef(0);
-    const loadIcons = useCallback((file, setType, setIcon, version, family, types, isUI) => {
+    const loadIcons = useCallback((file, setType, setIcon, version, family, types) => {
         const request = ++lastRequest.current;
         fetch(`${PHENIX_WP_KEY.json}/${file}`).then((res) => res.json()).then((json) => {
             if (request !== lastRequest.current) return;
@@ -74,7 +66,6 @@ const PhenixIcons = (props) => {
                 iconsVersion: version,
                 iconsFamily: family,
                 iconsTypes: types,
-                isUIIcons: isUI,
                 iconType: setType,
                 iconName: setIcon,
                 iconsPage: 1,
@@ -94,13 +85,12 @@ const PhenixIcons = (props) => {
         apiFetch({ path: "pds-blocks/v2/options" }).then((options) => {
             let iconFont = options.phenix_icon_font || "fontawesome-7-free";
             let family = iconFamily(iconFont);
-            let isUI = family === "ui-icons";
-            let version = isUI ? iconFont : faVersion(iconFont);
-            let types = isUI ? uiTypes : faTypes;
+            let version = faVersion(iconFont);
+            let types = familyTypes[family] || [];
             //===> Keep the saved weight only if it belongs to the current icon font <===//
-            let typeFits = parsed.type && (isUI ? parsed.type.startsWith("fi-") : ["fab", "far", "fas"].includes(parsed.type));
+            let typeFits = types.some(type => type.value === parsed.type);
             let defaultType = typeFits ? parsed.type : defaultIconType(iconFont);
-            let defaultIcon = parsed.icon || (isUI ? "fi-add" : "fa-icons");
+            let defaultIcon = parsed.icon || "fa-icons";
             let file = iconsFile(iconFont, defaultType);
 
             if (iconFont === "none") {
@@ -114,7 +104,7 @@ const PhenixIcons = (props) => {
             }
 
             if (file && (state.iconsList.length < 1 || state.iconsFamily !== family)) {
-                loadIcons(file, defaultType, defaultIcon, version, family, types, isUI);
+                loadIcons(file, defaultType, defaultIcon, version, family, types);
             }
         });
     }, [props.value, loadIcons]);
@@ -134,24 +124,14 @@ const PhenixIcons = (props) => {
         let button = clicked.target,
             theValue = button?.getAttribute('data-value');
         options.value = theValue;
+        //===> An icon saved with a font that was removed: take the weight of the list, not the old one <===//
+        if (!parsed.type.split(" ").some(name => state.iconsTypes.some(type => type.value === name))) options.type = state.iconType;
         return onChange(options);
-    }, [onChange, options]);
+    }, [onChange, options, parsed.type, state.iconsTypes, state.iconType]);
 
     //===> Set Type <===//
     const set_type = useCallback((newType) => {
         options.type = newType;
-
-        //===> For UI Icons, just update type (same JSON file) <===//
-        if (state.isUIIcons) {
-            let currentIcon = parsed.icon || state.iconsList[0] || "fi-add";
-            options.value = currentIcon;
-            setState(prevState => ({
-                ...prevState,
-                iconType: newType,
-                iconsPage: 1,
-            }));
-            return onChange(options);
-        }
 
         //===> Font Awesome: reload JSON for new weight <===//
         apiFetch({ path: "pds-blocks/v2/options" }).then((opts) => {
@@ -167,12 +147,12 @@ const PhenixIcons = (props) => {
             options.value = newIcon;
             
             if (newFile) {
-                loadIcons(newFile, newType, newIcon, state.iconsVersion, state.iconsFamily, state.iconsTypes, false);
+                loadIcons(newFile, newType, newIcon, state.iconsVersion, state.iconsFamily, state.iconsTypes);
             }
             
             return onChange(options);
         });
-    }, [parsed.icon, state.isUIIcons, state.iconsVersion, state.iconsFamily, state.iconsTypes, loadIcons, onChange, options]);
+    }, [parsed.icon, state.iconsVersion, state.iconsFamily, state.iconsTypes, loadIcons, onChange, options]);
 
     //===> Traveling Buttons <===//
     const travelingButton = useCallback((event) => {

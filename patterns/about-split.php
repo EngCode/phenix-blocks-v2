@@ -7,39 +7,26 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'About us' => _x('About us', 'pattern text', 'pds-blocks'),
-	'A clear process from first call to launch' => _x('A clear process from first call to launch', 'pattern text', 'pds-blocks'),
-	'We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.' => _x('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pattern text', 'pds-blocks'),
-	'Plan the pages and the message' => _x('Plan the pages and the message', 'pattern text', 'pds-blocks'),
-	'Design with your brand colours and fonts' => _x('Design with your brand colours and fonts', 'pattern text', 'pds-blocks'),
-	'Build on the WordPress block editor' => _x('Build on the WordPress block editor', 'pattern text', 'pds-blocks'),
-	'Train your team to edit and publish' => _x('Train your team to edit and publish', 'pattern text', 'pds-blocks'),
-	'Learn more' => _x('Learn more', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"About: image and checklist"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100"><div class=" container-xl"><!-- wp:phenix/row {"flexbox":{"align":"align-center-y align-between","gpy":30}} -->
 <div class="wp-block-phenix-row row align-center-y align-between gpy-30"><!-- wp:phenix/column {"size":"12","style":{"support":["enable-animations"],"animation":{"name":"fadeInStart"}},"responsive":{"size-lg":"5"}} -->
-<div class="wp-block-phenix-column col-12 col-lg-5 " data-animation="fadeInStart"><!-- wp:phenix/media-element {"setting":{"size":"4x3","src":"https://pds-pattern-images.invalid/about.svg"},"style":{"support":["enable-radius"],"radius":"radius-xl"}} -->
-<div class="wp-block-phenix-media-element ratio-4x3 ratio-4x3 radius-xl  px-media" data-src="https://pds-pattern-images.invalid/about.svg" data-type="image"><img src="https://pds-pattern-images.invalid/about.svg" class="px-media-img" alt="about.svg"/></div>
+<div class="wp-block-phenix-column col-12 col-lg-5 " data-animation="fadeInStart"><!-- wp:phenix/media-element {"setting":{"size":"4x3","src":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>about.svg"},"style":{"support":["enable-radius"],"radius":"radius-xl"}} -->
+<div class="wp-block-phenix-media-element ratio-4x3 ratio-4x3 radius-xl  px-media" data-src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>about.svg" data-type="image"><img src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>about.svg" class="px-media-img" alt="about.svg"/></div>
 <!-- /wp:phenix/media-element --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"size":"12","responsive":{"size-lg":"6"}} -->
-<div class="wp-block-phenix-column col-12 col-lg-6 "><!-- wp:phenix/text {"content":"About us","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">About us</p>
+<div class="wp-block-phenix-column col-12 col-lg-6 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('About us', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('About us', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"A clear process from first call to launch","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":20}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-20">A clear process from first call to launch</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('A clear process from first call to launch', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":20}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-20"><?php echo esc_html_x('A clear process from first call to launch', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.","typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":25}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-25">We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":25}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-25"><?php echo esc_html_x('We agree on goals and pages first, then design with your real content. You see progress every week and can edit the site yourself from day one.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y","nowrap":"flow-nowrap"},"style":{"support":["enable-margin"],"mb":10}} -->
@@ -47,8 +34,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-white fs-12 fas fa-check me-10 radius-circle bg-primary flex-shrink-off tx-align-center inline-block " style="height:1.5rem;line-height:1.5rem;width:1.5rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"Plan the pages and the message","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Plan the pages and the message</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Plan the pages and the message', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Plan the pages and the message', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -57,8 +44,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-white fs-12 fas fa-check me-10 radius-circle bg-primary flex-shrink-off tx-align-center inline-block " style="height:1.5rem;line-height:1.5rem;width:1.5rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"Design with your brand colours and fonts","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Design with your brand colours and fonts</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Design with your brand colours and fonts', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Design with your brand colours and fonts', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -67,8 +54,8 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-white fs-12 fas fa-check me-10 radius-circle bg-primary flex-shrink-off tx-align-center inline-block " style="height:1.5rem;line-height:1.5rem;width:1.5rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"Build on the WordPress block editor","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Build on the WordPress block editor</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Build on the WordPress block editor', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Build on the WordPress block editor', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -77,17 +64,16 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-white fs-12 fas fa-check me-10 radius-circle bg-primary flex-shrink-off tx-align-center inline-block " style="height:1.5rem;line-height:1.5rem;width:1.5rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"Train your team to edit and publish","typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0">Train your team to edit and publish</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Train your team to edit and publish', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 mb-0"><?php echo esc_html_x('Train your team to edit and publish', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
 <!-- wp:phenix/group {"style":{"support":["enable-margin"],"mt":30}} -->
-<div class="wp-block-phenix-group mt-30 "><!-- wp:phenix/button {"isLink":true,"label":"Learn more","url":"https://pds-pattern-home.invalid/about/","size":"small","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
-<a class="wp-block-phenix-button btn primary radius-md  small" rel="noopener" href="https://pds-pattern-home.invalid/about/">Learn more</a>
+<div class="wp-block-phenix-group mt-30 "><!-- wp:phenix/button {"isLink":true,"label":<?php echo wp_json_encode(_x('Learn more', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"url":"<?php echo esc_url(trailingslashit(home_url('/'))); ?>about/","size":"small","style":{"background":{"type":"color","value":"bg-primary"},"support":["enable-radius"],"radius":"radius-md"}} -->
+<a class="wp-block-phenix-button btn primary radius-md  small" rel="noopener" href="<?php echo esc_url(trailingslashit(home_url('/'))); ?>about/"><?php echo esc_html_x('Learn more', 'pattern text', 'pds-blocks'); ?></a>
 <!-- /wp:phenix/button --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

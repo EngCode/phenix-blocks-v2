@@ -3113,7 +3113,7 @@ msgstr "Textarea"
 msgid "Number"
 msgstr "Number"
 
-#: admin/field-builder.js src/blocks/pds-data-list.js
+#: admin/field-builder.js
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -4234,30 +4234,6 @@ msgstr "Regular"
 #: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+11)
 msgid "Solid"
 msgstr "Solid"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Regular Straight"
-msgstr "Regular Straight"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Bold Straight"
-msgstr "Bold Straight"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Solid Straight"
-msgstr "Solid Straight"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Regular Rounded"
-msgstr "Regular Rounded"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Bold Rounded"
-msgstr "Bold Rounded"
-
-#: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
-msgid "Solid Rounded"
-msgstr "Solid Rounded"
 
 #: assets/js/blocks/accordion-trigger/index.js assets/js/blocks/button/index.js assets/js/blocks/icon-element/index.js (+10)
 msgid "Search in icons"

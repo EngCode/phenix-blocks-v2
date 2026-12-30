@@ -338,6 +338,120 @@ switch ($check) {
         $same(true, ($answer['success'] ?? false) && get_post_status($copy->ID) === 'trash', 'the remover uses the trash');
         break;
 
+    //===> Import Cleaning: an administrator's file is cleaned too, and plain text comes back as it was <===//
+    case 'import cleaning':
+        wp_set_current_user(1);
+        $same(true, current_user_can('unfiltered_html'), 'the user may post any HTML');
+        $import = function ($fields, $content = '') use ($ajax) {
+            $answer = $ajax('phenix_import_posts', array('posts_data' => wp_json_encode(array(array('post_type' => 'post', 'post_title' => 'Clean', 'post_content' => $content, 'post_meta' => array_map(function ($value) { return array($value); }, $fields))))));
+            if (($answer['data']['imported'] ?? 0) !== 1) return array('not imported' => $answer);
+            $id = get_posts(array('numberposts' => 1, 'orderby' => 'ID', 'order' => 'DESC'))[0]->ID;
+            $saved = array();
+            foreach (array_keys($fields) as $key) $saved[$key] = get_post_meta($id, $key, true);
+            return $saved;
+        };
+
+        //===> Kept as It Was <===//
+        $keep = array(
+            'quotes'      => 'say "hi" and \'bye\'',
+            'backslash'   => 'C:\\new\\table \\\\ end\\',
+            'ampersand'   => 'https://example.test/a?b=1&c=2#x',
+            'percent'     => 'https://example.test/%D8%B9?q=a%20b%2Fc',
+            'percent text' => '100% of %20 and 50%, a%0Ab',
+            'mail'        => 'mailto:a@example.test?subject=a%20b&body=c',
+            'app'         => 'whatsapp://send?text=a%20b',
+            'lines'       => "one\ntwo\r\n\r\n\tthree  four",
+            'edges'       => "  spaces \n",
+            'arabic'      => 'نص عربي، مع "اقتباس" ٪',
+            'emoji'       => '👋🏽 ok',
+            'less'        => '1 < 2 && 3 > 2, <3, a<=b',
+            'entities'    => 'a &amp; b &lt;b&gt;',
+            'number'      => '007.50',
+            'big number'  => '12345678901234567890',
+            'title'       => 'JavaScript: The Good Parts',
+            'image'       => 'data:image/png;base64,iVBORw0KGgo=',
+            'html'        => '<p class="a" style="color:red">نص <a href="https://example.test/?a=1&amp;b=2">x</a></p>' . "\n<ul><li>1</li></ul>",
+            'shortcode'   => '[gallery ids="1,2"]',
+            'json list'   => '[1,2.0,"a\\/b","\\u0639",12345678901234567890,true,null]',
+            'json object' => '{"a":{},"b":[],"c":"q \\"x\\" \\\\ ع","url":"https://example.test/?a=1&b=%20"}',
+            'json spaces' => "{\n  \"a\" : 1,\n  \"b\": [ ]\n}",
+            'json html'   => wp_json_encode(array(array('html' => '<b class="x">ع</b>', 'link' => 'https://example.test/a'))),
+        );
+        $saved = $import($keep);
+        foreach ($keep as $key => $value) $same($value, $saved[$key] ?? null, "kept: {$key}");
+        $list = array('n' => 5, 'f' => 1.5, 'yes' => true, 'text' => 'a\\b & "c"', 'deep' => array('x %41', ''));
+        $same($list, $import(array('list' => $list, 'serialized' => serialize($list)))['serialized'], 'kept: a serialized list');
+
+        //===> Cleaned <===//
+        $bad = array(
+            'script'      => 'a<script>alert(1)</script>',
+            'onerror'     => '<img src="x" onerror="alert(1)">',
+            'iframe'      => '<iframe src="https://example.test/"></iframe>',
+            'open tag'    => 'text <img src=x onerror=alert(1) ',
+            'svg'         => '<svg/onload=alert(1)>',
+            'null byte'   => "<scr\0ipt>alert(1)</scr\0ipt>",
+            'null start'  => "<\0script>alert(1)</script>",
+            'link'        => '<a href="javascript:alert(1)">x</a>',
+            'address'     => 'javascript:alert(1)',
+            'split address' => "java\nscript:alert(1)",
+            'data address' => 'data:text/html;base64,PHNjcmlwdD4=',
+            'slashes'     => 'javascript://example.test/%0aalert(1)',
+            'json'        => '{"a":"<script>alert(1)<\\/script>","b":["<img src=x onerror=alert(1)>"],"c":"javascript:alert(1)"}',
+            'json hidden' => '{"a":"\\u003cscript\\u003ealert(1)\\u003c\\/script\\u003e"}',
+            'json twice'  => '{"a":"<script>alert(1)</script>","a":"ok"}',
+            'json key'    => '{"<iframe src=x>":1}',
+            'json in json' => wp_json_encode(array('x' => wp_json_encode(array('y' => '<iframe src="x"></iframe><script>1</script>')))),
+            'list'        => array('<script>1</script>' => array('<iframe src="x"></iframe>', '<b onclick="x()">b</b>')),
+        );
+        $saved = $import($bad);
+        foreach ($bad as $key => $value) {
+            $text = is_string($saved[$key] ?? null) ? $saved[$key] : serialize($saved[$key] ?? 'missing');
+            $decoded = json_decode($text, true);
+            $all = $text . (is_array($decoded) ? print_r($decoded, true) . print_r(json_decode((string) ($decoded['x'] ?? ''), true), true) : '');
+            $same(0, preg_match('/<\s*(?:script|iframe|svg)|onerror=|onload=|onclick=|javascript:|data:text|missing/i', $all), "cleaned: {$key}");
+        }
+        $same(array('a' => wp_kses_post('<script>alert(1)</script>')), json_decode($saved['json hidden'], true), 'cleaned JSON is still JSON');
+
+        //===> Without unfiltered_html, the Content is Filtered Too <===//
+        $content = '<!-- wp:html --><iframe src="https://example.test/"></iframe><!-- /wp:html -->';
+        $post = function ($content) { return phenix_import_clean_posts(array(array('post_type' => 'post', 'post_content' => $content)))[0]['post_content']; };
+        $same($content, $post($content), 'content of an administrator is saved as written');
+        wp_set_current_user(wp_insert_user(array('user_login' => 'px_import_author', 'user_pass' => wp_generate_password(), 'role' => 'author')));
+        $same(false, str_contains($post($content), '<iframe'), 'content of an author is filtered');
+        break;
+
+    //===> Patterns: static markup, with each text and URL escaped where it is printed <===//
+    case 'patterns':
+        $files = array_diff(array_map('basename', glob(PHENIX_BLOCKS_PATH . 'patterns/*.php')), array('list.php'));
+        $print = function ($file) { ob_start(); include PHENIX_BLOCKS_PATH . 'patterns/' . $file; return ob_get_clean(); };
+        $flat = function ($blocks) use (&$flat) { $list = array(); foreach ($blocks as $block) { $list[] = $block; $list = array_merge($list, $flat($block['innerBlocks'])); } return $list; };
+        $english = array_map($print, array_combine($files, $files));
+        $same(true, count($files) >= 20, count($files) . ' pattern files');
+        $same(array(), array_keys(array_filter($english, function ($markup) { return !str_starts_with($markup, '<!-- wp:') || !str_ends_with($markup, '-->') || preg_match('/<\?|\?>|\.invalid/', $markup); })), 'each file prints block markup only');
+        foreach (array('Arabic' => 'مرحبا بكم', 'special characters' => 'a "b" \'c\' &amp; d &lt;e&gt; -- f \\ g\\n $1 --> h') as $name => $translation) {
+            $texts = array();
+            $translate = function ($text, $source, $context) use ($translation, &$texts) { if ($context !== 'pattern text') return $text; $texts[$source] = true; return $translation; };
+            add_filter('gettext_with_context', $translate, 10, 3);
+            $wrong = array();
+            foreach ($files as $file) {
+                $texts = array();
+                $before = $flat(parse_blocks($english[$file]));
+                $after = $flat(parse_blocks($print($file)));
+                if (count($before) !== count($after)) { $wrong[] = $file; continue; }
+                foreach ($before as $index => $block) {
+                    foreach (array('content', 'label') as $key) if (isset($texts[$block['attrs'][$key] ?? ''])) {
+                        $source = $block['attrs'][$key];
+                        $block['attrs'][$key] = $translation;
+                        $block['innerHTML'] = str_replace('>' . $source . '<', '>' . esc_html($translation) . '<', $block['innerHTML']);
+                    }
+                    if ($block['attrs'] !== $after[$index]['attrs'] || $block['innerHTML'] !== $after[$index]['innerHTML']) $wrong[] = "{$file} block {$index}";
+                }
+            }
+            remove_filter('gettext_with_context', $translate, 10);
+            $same(array(), $wrong, "a translation with {$name} changes its texts only");
+        }
+        break;
+
     //===> Settings: each option has a type and a cleaner that keeps what the screens save <===//
     case 'css and fonts':
         wp_set_current_user(1);
@@ -426,6 +540,22 @@ switch ($check) {
         $same(array(), array_diff(phenix_switch_options(), $names), 'every switch is in the options list');
         $same('AIza_x-1', sanitize_option('phenix_gfonts_api_key', ' AIza_x-1"><'), 'API key');
         $same('ui-icons-rounded', sanitize_option('phenix_icon_font', 'ui-icons-rounded'), 'icon font');
+        //===> Icon fonts: every saved value loads a file that is there; removed fonts (Font Awesome 5, UI Icons) load Font Awesome 6 <===//
+        $before = get_option('phenix_icon_font');
+        $six = 'fontawesome-6-free';
+        foreach (array('fontawesome-6-free' => $six, 'fontawesome-7-free' => 'fontawesome-7-free', 'fontawesome-5' => $six, 'ui-icons' => $six, 'ui-icons-straight' => $six, 'ui-icons-rounded' => $six, 'none' => '') as $saved => $file) {
+            update_option('phenix_icon_font', $saved);
+            $assets = phenix_assets();
+            $same($file ? plugins_url("assets/webfonts/{$file}.css", WP_PLUGIN_DIR . '/pds-blocks/x.php') : false, $assets['icons_font'], "icon font file for {$saved}");
+            $same(true, !$file || file_exists(WP_PLUGIN_DIR . "/pds-blocks/assets/webfonts/{$file}.css"), "icon font file for {$saved} is there");
+            $same($file ? ($file === $six ? 'Font Awesome 6 Free' : 'Font Awesome 7 Free') : 'none', $assets['icons_name'], "icon font family for {$saved}");
+            ob_start(); include WP_PLUGIN_DIR . '/pds-blocks/admin/panels/fonts-settings.php'; $panel = ob_get_clean();
+            $same(1, preg_match('/<option value="' . ($file ?: 'none') . '"\s+selected/', $panel), "Design Fonts shows the icon font for {$saved}");
+            $same(0, substr_count($panel, '<option value="ui-icons'), "no UI Icons choice for {$saved}");
+        }
+        update_option('phenix_icon_font', $before);
+        $html = do_blocks('<!-- wp:phenix/icon-element --><i class="wp-block-phenix-icon-element fi-rounded fi-bold fi-add fs-24"></i><!-- /wp:phenix/icon-element -->');
+        $same(1, substr_count($html, 'fi-rounded fi-bold fi-add'), 'a saved UI icon keeps its classes');
         $same(array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2')), sanitize_option('phenix_custom_fonts', array(array('name' => 'خط Name', 'url' => 'https://example.test/f.woff2'), array('name' => 'Bad', 'url' => 'javascript:1'), array('name' => array('x'), 'url' => 'x'), 'text')), 'custom fonts');
         $same(array('', 'medium', '1536x1536'), sanitize_option('phenix_image_sizes', array('', 'medium', '1536x1536')), 'image sizes');
 

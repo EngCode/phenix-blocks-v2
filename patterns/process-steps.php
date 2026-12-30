@@ -7,35 +7,19 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'How we work' => _x('How we work', 'pattern text', 'pds-blocks'),
-	'Four steps to a new website' => _x('Four steps to a new website', 'pattern text', 'pds-blocks'),
-	'A short, predictable path with a review at every step.' => _x('A short, predictable path with a review at every step.', 'pattern text', 'pds-blocks'),
-	'Discover' => _x('Discover', 'pattern text', 'pds-blocks'),
-	'We learn your goals, audience and the pages you need.' => _x('We learn your goals, audience and the pages you need.', 'pattern text', 'pds-blocks'),
-	'Design' => _x('Design', 'pattern text', 'pds-blocks'),
-	'We design the key pages with your real content.' => _x('We design the key pages with your real content.', 'pattern text', 'pds-blocks'),
-	'Build' => _x('Build', 'pattern text', 'pds-blocks'),
-	'We build the site on blocks you can edit later.' => _x('We build the site on blocks you can edit later.', 'pattern text', 'pds-blocks'),
-	'Launch' => _x('Launch', 'pattern text', 'pds-blocks'),
-	'We test, launch and show your team how to edit.' => _x('We test, launch and show your team how to edit.', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Process: four steps"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-white"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-white"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"How we work","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">How we work</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('How we work', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('How we work', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"Four steps to a new website","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15">Four steps to a new website</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('Four steps to a new website', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15"><?php echo esc_html_x('Four steps to a new website', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"A short, predictable path with a review at every step.","typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0">A short, predictable path with a review at every step.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('A short, predictable path with a review at every step.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0"><?php echo esc_html_x('A short, predictable path with a review at every step.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -46,12 +30,12 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h2 class="wp-block-phenix-text headline display-h5 weight-bold color-primary lineheight-100 mb-15">01</h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Discover","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Discover</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Discover', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Discover', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"We learn your goals, audience and the pages you need.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0">We learn your goals, audience and the pages you need.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We learn your goals, audience and the pages you need.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0"><?php echo esc_html_x('We learn your goals, audience and the pages you need.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -62,12 +46,12 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h2 class="wp-block-phenix-text headline display-h5 weight-bold color-primary lineheight-100 mb-15">02</h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Design","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Design</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Design', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Design', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"We design the key pages with your real content.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0">We design the key pages with your real content.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We design the key pages with your real content.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0"><?php echo esc_html_x('We design the key pages with your real content.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -78,12 +62,12 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h2 class="wp-block-phenix-text headline display-h5 weight-bold color-primary lineheight-100 mb-15">03</h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Build","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Build</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Build', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Build', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"We build the site on blocks you can edit later.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0">We build the site on blocks you can edit later.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We build the site on blocks you can edit later.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0"><?php echo esc_html_x('We build the site on blocks you can edit later.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
@@ -94,15 +78,14 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <h2 class="wp-block-phenix-text headline display-h5 weight-bold color-primary lineheight-100 mb-15">04</h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Launch","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10">Launch</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Launch', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":10}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-10"><?php echo esc_html_x('Launch', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"We test, launch and show your team how to edit.","typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0">We test, launch and show your team how to edit.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We test, launch and show your team how to edit.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-15","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-15 lineheight-150 color-gray mb-0"><?php echo esc_html_x('We test, launch and show your team how to edit.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

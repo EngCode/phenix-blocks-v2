@@ -3,38 +3,21 @@
     //===> Settings Panel <===//
     if (!function_exists('phenix_fonts_panel')) {
         function phenix_fonts_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/fonts-settings.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Loading Screen Panel <===//
     if (!function_exists('phenix_loading_panel')) {
         function phenix_loading_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/loading.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //====> Create the Page <====//
-    if (function_exists('phenix_add_admin_page')) :
+    if (function_exists('phenix_print_admin_page')) :
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo phenix_add_admin_page(
+        phenix_print_admin_page(
             //==> Page Title <==//
             __('Phenix Blocks Settings', 'pds-blocks'),
             //==> Page Description <==//

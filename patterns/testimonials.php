@@ -7,36 +7,19 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Testimonials' => _x('Testimonials', 'pattern text', 'pds-blocks'),
-	'What our clients say' => _x('What our clients say', 'pattern text', 'pds-blocks'),
-	'Real projects, real results.' => _x('Real projects, real results.', 'pattern text', 'pds-blocks'),
-	'The new site took two weeks and our enquiries doubled in the first month.' => _x('The new site took two weeks and our enquiries doubled in the first month.', 'pattern text', 'pds-blocks'),
-	'Sara Ahmed' => _x('Sara Ahmed', 'pattern text', 'pds-blocks'),
-	'Founder, Bloom Studio' => _x('Founder, Bloom Studio', 'pattern text', 'pds-blocks'),
-	'We edit every page ourselves now. No more waiting for a developer for a small change.' => _x('We edit every page ourselves now. No more waiting for a developer for a small change.', 'pattern text', 'pds-blocks'),
-	'Omar Khaled' => _x('Omar Khaled', 'pattern text', 'pds-blocks'),
-	'Marketing Lead, Northwind' => _x('Marketing Lead, Northwind', 'pattern text', 'pds-blocks'),
-	'Clean, fast and easy to keep consistent. Exactly what our team needed.' => _x('Clean, fast and easy to keep consistent. Exactly what our team needed.', 'pattern text', 'pds-blocks'),
-	'Lina Haddad' => _x('Lina Haddad', 'pattern text', 'pds-blocks'),
-	'Operations, Cedar Clinic' => _x('Operations, Cedar Clinic', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Testimonials: three quotes"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Testimonials","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">Testimonials</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Testimonials', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('Testimonials', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"What our clients say","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15">What our clients say</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('What our clients say', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":15}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-15"><?php echo esc_html_x('What our clients say', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Real projects, real results.","typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0">Real projects, real results.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Real projects, real results.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Real projects, real results.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
@@ -47,22 +30,22 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-quote-left mb-15 tx-align-center inline-block " style="height:2.625rem;line-height:2.625rem;width:2.625rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"The new site took two weeks and our enquiries doubled in the first month.","typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25">The new site took two weeks and our enquiries doubled in the first month.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('The new site took two weeks and our enquiries doubled in the first month.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25"><?php echo esc_html_x('The new site took two weeks and our enquiries doubled in the first month.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y","nowrap":"flow-nowrap"}} -->
-<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-1.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-1.svg"/></i>
+<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-1.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-1.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
 <!-- wp:phenix/group -->
-<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Sara Ahmed","typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0">Sara Ahmed</h3>
+<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Sara Ahmed', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0"><?php echo esc_html_x('Sara Ahmed', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Founder, Bloom Studio","typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0">Founder, Bloom Studio</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Founder, Bloom Studio', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Founder, Bloom Studio', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/group --></div>
@@ -75,22 +58,22 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-quote-left mb-15 tx-align-center inline-block " style="height:2.625rem;line-height:2.625rem;width:2.625rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"We edit every page ourselves now. No more waiting for a developer for a small change.","typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25">We edit every page ourselves now. No more waiting for a developer for a small change.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('We edit every page ourselves now. No more waiting for a developer for a small change.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25"><?php echo esc_html_x('We edit every page ourselves now. No more waiting for a developer for a small change.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y","nowrap":"flow-nowrap"}} -->
-<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-2.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-2.svg"/></i>
+<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-2.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-2.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
 <!-- wp:phenix/group -->
-<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Omar Khaled","typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0">Omar Khaled</h3>
+<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Omar Khaled', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0"><?php echo esc_html_x('Omar Khaled', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Marketing Lead, Northwind","typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0">Marketing Lead, Northwind</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Marketing Lead, Northwind', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Marketing Lead, Northwind', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/group --></div>
@@ -103,22 +86,22 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <i class="wp-block-phenix-icon-element font color-primary fs-24 fas fa-quote-left mb-15 tx-align-center inline-block " style="height:2.625rem;line-height:2.625rem;width:2.625rem"></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"content":"Clean, fast and easy to keep consistent. Exactly what our team needed.","typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
-<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25">Clean, fast and easy to keep consistent. Exactly what our team needed.</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Clean, fast and easy to keep consistent. Exactly what our team needed.', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","lineheight":"lineheight-150"},"style":{"support":["enable-margin"],"mb":25}} -->
+<p class="wp-block-phenix-text paragraph fs-16 lineheight-150 mb-25"><?php echo esc_html_x('Clean, fast and easy to keep consistent. Exactly what our team needed.', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
 <!-- wp:phenix/group {"isFlexbox":true,"flexbox":{"align":"align-center-y","nowrap":"flow-nowrap"}} -->
-<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-3.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-3.svg"/></i>
+<div class="wp-block-phenix-group  flexbox align-center-y flow-nowrap"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-3.svg","dimensions":"50","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"me":15},"className":"overflow-hidden"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden custom radius-circle flex-shrink-off me-15 tx-align-center inline-block " style="height:3.125rem;line-height:3.125rem;width:3.125rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-3.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
 <!-- wp:phenix/group -->
-<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Lina Haddad","typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0">Lina Haddad</h3>
+<div class="wp-block-phenix-group "><!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Lina Haddad', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-16","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h3 class="wp-block-phenix-text headline fs-16 weight-bold lineheight-130 mb-0"><?php echo esc_html_x('Lina Haddad', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Operations, Cedar Clinic","typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0">Operations, Cedar Clinic</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Operations, Cedar Clinic', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-13","lineheight":"lineheight-150","color":"color-gray"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-13 lineheight-150 color-gray mb-0"><?php echo esc_html_x('Operations, Cedar Clinic', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/group --></div>
@@ -126,4 +109,3 @@ echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);

@@ -120,7 +120,6 @@ function phenix_taxonomies_render_legacy($block_attributes) {
     $renderedProps = phenix_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
 
     //===> Get Rendered Attributes <===//
-    $slider_attrs = $renderedProps["slider_attrs"]; 
     $grid_classes = $renderedProps["grid_classes"];
 
     //===> Only a Taxonomy the Block May List <===//
@@ -133,7 +132,11 @@ function phenix_taxonomies_render_legacy($block_attributes) {
     $template_part = phenix_blocks_template_slug($block_attributes['template_part'] ?? '');
 
     //===> Grid Wrapper <===//
-    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) { echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs.'>'; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()
+    if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
+        echo '<div class="'.esc_attr($grid_classes).'" ';
+        foreach ($renderedProps["attributes"] as $grid_attribute) echo ' '.esc_attr($grid_attribute[0]).'="'.esc_attr($grid_attribute[1]).'"';
+        echo '>';
+    }
 
     //===> Loop Through Categories <===//
     foreach ($categories as $category) :

@@ -49,7 +49,7 @@ for (const sheet of sheets) {
 const written = new Set(['alignfull', 'paragraph', 'headline', 'list', 'list-custom', 'span', 'font', 'custom', 'normal', 'on', 'px-media', 'px-slider', 'px-modal', 'menu-toggle', 'pds-breadcrumb']);
 //===> Hooks the Phenix scripts read (they have no CSS of their own) <===//
 const hooks = new Set(['px-lightbox', 'px-counter', 'px-accordion', 'accordion-item', 'accordion-btn', 'accordion-content', 'tabs-navigation', 'tabs-panels', 'px-tabs', 'tab-panel', 'modal-close']);
-const iconFont = /^(fa|fas|far|fab|fal|fad|fat|fass|fasr|fa-[\w-]+|fi|fi-[\w-]+|pxi-[\w-]+)$/;
+const iconFont = /^(fa|fas|far|fab|fal|fad|fat|fass|fasr|fa-[\w-]+|pxi-[\w-]+)$/;
 
 //===> Attributes each block declares (block.json), plus the ones WordPress adds; anything else is saved but never used <===//
 const blockAttributes = {};

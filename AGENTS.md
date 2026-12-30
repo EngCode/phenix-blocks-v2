@@ -4,10 +4,10 @@
 > How the code works is in the internals pages in `wiki/` (published as the [GitHub wiki](https://github.com/EngCode/phenix-blocks-v2/wiki)). Read the page
 > for the part you are about to change. The detailed style guide is `info-private/SKILL.md` (private).
 
-- **Last updated:** 2026-12-28
+- **Last updated:** 2026-12-30
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
-  - `main` is the v2 line (current version 2.0.1).
+  - `main` is the v2 line (current version 2.0.2).
   - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks). 1.9.3 is its last planned release; only a must-fix problem on running sites gets another one (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 
@@ -129,7 +129,7 @@ Finished work is in `changelog.md` and `info-private/history.md`.
 | Unconfirmed drops | Unused options, Font Awesome 5. (Menu ID stripping stays, with a switch: owner, 2026-12-02.) See the Axiom note "v2 feature audit: open decisions and recommendations" |
 | Country flag images | Still loaded from the `pdb-assets` repo on jsDelivr |
 | Loader re-show on leave | Removed (it got stuck); could return for same-site link clicks only |
-| Icon default | New sites get Font Awesome 6 (bundled defaults); the code falls back to 7; the plan said UI Icons Rounded |
+| Icon default | New sites get Font Awesome 6 (bundled defaults); the code falls back to 7. UI Icons were removed in 2.0.2 (owner, 2026-12-30) |
 | Fonts on WordPress.org | Font licences (PB-207) |
 
 ### Known bugs and debt (open tasks)

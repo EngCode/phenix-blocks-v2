@@ -7,97 +7,81 @@
  */
 
 defined('ABSPATH') || exit;
-
-$phenix_strings = array(
-	'Our team' => _x('Our team', 'pattern text', 'pds-blocks'),
-	'The people behind your project' => _x('The people behind your project', 'pattern text', 'pds-blocks'),
-	'Sara Ahmed' => _x('Sara Ahmed', 'pattern text', 'pds-blocks'),
-	'Founder' => _x('Founder', 'pattern text', 'pds-blocks'),
-	'Omar Khaled' => _x('Omar Khaled', 'pattern text', 'pds-blocks'),
-	'Designer' => _x('Designer', 'pattern text', 'pds-blocks'),
-	'Lina Haddad' => _x('Lina Haddad', 'pattern text', 'pds-blocks'),
-	'Developer' => _x('Developer', 'pattern text', 'pds-blocks'),
-	'Yousef Nasser' => _x('Yousef Nasser', 'pattern text', 'pds-blocks'),
-	'Support' => _x('Support', 'pattern text', 'pds-blocks'),
-);
-
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block markup written by the blocks' save(); phenix_blocks_pattern_markup() escapes each translation
-echo phenix_blocks_pattern_markup(<<<'PHENIX_PATTERN'
+?>
 <!-- wp:phenix/container {"metadata":{"name":"Team: four members"},"size":"container-xl","isSection":true,"style":{"support":["enable-padding"],"pdt":50,"pdb":50,"pdt-md":100,"pdb-md":100,"background":{"type":"color","value":"bg-white"}},"align":"full"} -->
 <div class="wp-block-phenix-container alignfull pdt-50 pdb-50 pdt-md-100 pdb-md-100 bg-white"><div class=" container-xl"><!-- wp:phenix/group {"metadata":{"name":"Section head"},"typography":{"align":"tx-align-center"},"style":{"support":["enable-margin"],"mb":50,"max_size":"w-max-640"},"className":"mgx-auto"} -->
-<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":"Our team","typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
-<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10">Our team</p>
+<div class="wp-block-phenix-group mgx-auto tx-align-center mb-50 w-max-640 "><!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Our team', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","weight":"weight-bold","color":"color-primary","tx-uppercase":"tx-uppercase"},"style":{"support":["enable-margin"],"mb":10}} -->
+<p class="wp-block-phenix-text paragraph fs-14 weight-bold color-primary tx-uppercase mb-10"><?php echo esc_html_x('Our team', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":"The people behind your project","typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":0}} -->
-<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-0">The people behind your project</h2>
+<!-- wp:phenix/text {"type":"headline","tagName":"h2","content":<?php echo wp_json_encode(_x('The people behind your project', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-24","weight":"weight-bold","lineheight":"lineheight-130","size-lg":"display-lg-h5"},"style":{"support":["enable-margin"],"mb":0}} -->
+<h2 class="wp-block-phenix-text headline fs-24 weight-bold lineheight-130 display-lg-h5 mb-0"><?php echo esc_html_x('The people behind your project', 'pattern text', 'pds-blocks'); ?></h2>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group -->
 
 <!-- wp:phenix/row {"flexbox":{"equals":"on","cols":"1","cols-md":"2","cols-lg":"4","gpy":30}} -->
 <div class="wp-block-phenix-row row on row-cols-1 row-cols-md-2 row-cols-lg-4 gpy-30"><!-- wp:phenix/column {"typography":{"align":"tx-align-center"},"style":{"support":["enable-animations"],"animation":{"name":"fadeInUp"}}} -->
 <div class="wp-block-phenix-column col-auto tx-align-center " data-animation="fadeInUp"><!-- wp:phenix/group {"style":{"support":["enable-padding","enable-radius","enable-border"],"pdt":30,"pdb":30,"pds":25,"pde":25,"radius":"radius-lg","background":{"type":"color","value":"bg-white"},"height_size":"h-100","border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-1.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-1.svg"/></i>
+<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-1.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-1.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Sara Ahmed","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Sara Ahmed</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Sara Ahmed', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Sara Ahmed', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Founder","typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0">Founder</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Founder', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0"><?php echo esc_html_x('Founder', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"typography":{"align":"tx-align-center"},"style":{"support":["enable-animations"],"animation":{"name":"fadeInUp","delay":"150"}}} -->
 <div class="wp-block-phenix-column col-auto tx-align-center " data-animation="fadeInUp" data-delay="150"><!-- wp:phenix/group {"style":{"support":["enable-padding","enable-radius","enable-border"],"pdt":30,"pdb":30,"pds":25,"pde":25,"radius":"radius-lg","background":{"type":"color","value":"bg-white"},"height_size":"h-100","border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-2.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-2.svg"/></i>
+<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-2.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-2.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Omar Khaled","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Omar Khaled</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Omar Khaled', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Omar Khaled', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Designer","typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0">Designer</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Designer', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0"><?php echo esc_html_x('Designer', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"typography":{"align":"tx-align-center"},"style":{"support":["enable-animations"],"animation":{"name":"fadeInUp","delay":"300"}}} -->
 <div class="wp-block-phenix-column col-auto tx-align-center " data-animation="fadeInUp" data-delay="300"><!-- wp:phenix/group {"style":{"support":["enable-padding","enable-radius","enable-border"],"pdt":30,"pdb":30,"pds":25,"pde":25,"radius":"radius-lg","background":{"type":"color","value":"bg-white"},"height_size":"h-100","border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-3.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-3.svg"/></i>
+<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-3.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-3.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Lina Haddad","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Lina Haddad</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Lina Haddad', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Lina Haddad', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Developer","typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0">Developer</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Developer', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0"><?php echo esc_html_x('Developer', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column -->
 
 <!-- wp:phenix/column {"typography":{"align":"tx-align-center"},"style":{"support":["enable-animations"],"animation":{"name":"fadeInUp","delay":"450"}}} -->
 <div class="wp-block-phenix-column col-auto tx-align-center " data-animation="fadeInUp" data-delay="450"><!-- wp:phenix/group {"style":{"support":["enable-padding","enable-radius","enable-border"],"pdt":30,"pdb":30,"pds":25,"pde":25,"radius":"radius-lg","background":{"type":"color","value":"bg-white"},"height_size":"h-100","border-top":1,"border-bottom":1,"border-start":1,"border-end":1,"border-style":"border-solid","border-color":{"type":"color","value":"border-alpha-10"}}} -->
-<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"https://pds-pattern-images.invalid/avatar-4.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
-<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="https://pds-pattern-images.invalid/avatar-4.svg"/></i>
+<div class="wp-block-phenix-group border-reset pdt-30 pdb-30 pds-25 pde-25 radius-lg bg-white h-100 border-top-custom border-bottom-custom border-start-custom border-end-custom border-solid border-alpha-10 " style="--border-top:0.0625rem;--border-bottom:0.0625rem;--border-start:0.0625rem;--border-end:0.0625rem"><!-- wp:phenix/icon-element {"type":"custom","style":{"icon":"<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-4.svg","dimensions":"110","support":["enable-radius","enable-margin"],"radius":"radius-circle","other-effects":["flex-shrink-off"],"mb":20},"className":"overflow-hidden mgx-auto"} -->
+<i class="wp-block-phenix-icon-element overflow-hidden mgx-auto custom radius-circle flex-shrink-off mb-20 tx-align-center inline-block " style="height:6.875rem;line-height:6.875rem;width:6.875rem"><img alt="icon" class="fluid" src="<?php echo esc_url(PHENIX_BLOCKS_URL . 'assets/img/patterns/'); ?>avatar-4.svg"/></i>
 <!-- /wp:phenix/icon-element -->
 
-<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":"Yousef Nasser","typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
-<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5">Yousef Nasser</h3>
+<!-- wp:phenix/text {"type":"headline","tagName":"h3","content":<?php echo wp_json_encode(_x('Yousef Nasser', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-18","weight":"weight-bold","lineheight":"lineheight-130"},"style":{"support":["enable-margin"],"mb":5}} -->
+<h3 class="wp-block-phenix-text headline fs-18 weight-bold lineheight-130 mb-5"><?php echo esc_html_x('Yousef Nasser', 'pattern text', 'pds-blocks'); ?></h3>
 <!-- /wp:phenix/text -->
 
-<!-- wp:phenix/text {"content":"Support","typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
-<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0">Support</p>
+<!-- wp:phenix/text {"content":<?php echo wp_json_encode(_x('Support', 'pattern text', 'pds-blocks'), JSON_HEX_TAG | JSON_HEX_AMP); ?>,"typography":{"size":"fs-14","lineheight":"lineheight-150","color":"color-primary"},"style":{"support":["enable-margin"],"mb":0}} -->
+<p class="wp-block-phenix-text paragraph fs-14 lineheight-150 color-primary mb-0"><?php echo esc_html_x('Support', 'pattern text', 'pds-blocks'); ?></p>
 <!-- /wp:phenix/text --></div>
 <!-- /wp:phenix/group --></div>
 <!-- /wp:phenix/column --></div>
 <!-- /wp:phenix/row --></div></div>
 <!-- /wp:phenix/container -->
-PHENIX_PATTERN, $phenix_strings);
