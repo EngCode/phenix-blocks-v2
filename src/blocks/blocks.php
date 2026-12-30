@@ -155,7 +155,8 @@ endif;
 //====> Helper Functions [Block Options Renderer] <====//
 if (!function_exists("phenix_blocks_options_render")) :
     /**
-     * Block attributes to classes and data attributes for dynamic blocks; both returned values are escaped.
+     * Block attributes to classes and data attributes for dynamic blocks; slider_attrs and grid_classes are escaped.
+     * attributes is the same as slider_attrs, as a list of array(name, value) to print with esc_attr().
      * Deprecated (PB-111): blocks save their classes in the editor now (JS OptionsRenderer). It stays only as the fallback for
      * Posts Query, Taxonomies and Breadcrumb blocks saved before that, in pages and in theme files, so it is kept; Design System → Block Migration converts them.
      * $internal: true for those fallbacks (no deprecation notice).
@@ -169,6 +170,8 @@ if (!function_exists("phenix_blocks_options_render")) :
         //===> PHP 8.2 Fixes <===//
         $block_attributes = (array) $block_attributes;
 
+        $attributes = array();
+
         //===> Grid Layout Mode <===//
         if (isset($block_attributes['className'])) {
             $grid_classes .= $block_attributes['className'].' ';
@@ -178,7 +181,7 @@ if (!function_exists("phenix_blocks_options_render")) :
         foreach ($block_attributes as $option_name => $option_value) {
             //===> Exclude Options <===//
             $excluded = ["id", "preview", "query", "template_part"];
-            if ($option_name === "id" && is_scalar($option_value) && $option_value !== '') { $slider_attrs .= ' id="'.esc_attr($option_value).'"'; }
+            if ($option_name === "id" && is_scalar($option_value) && $option_value !== '') { $attributes[] = array('id', $option_value); }
             if (in_array($option_name, $excluded) || !isset($block_attributes[$option_name])) { continue; }
 
             //===> if its a Normal Values that should be string <===//
@@ -210,7 +213,7 @@ if (!function_exists("phenix_blocks_options_render")) :
                         if (in_array($sub_option, ["align", "nowrap", "masonry"])) { continue; }
                         //===> add data attributes <===//
                         if (strpos($sub_option, "[object") === false && $sub_value !== "" && is_scalar($sub_value)) {
-                            $slider_attrs .= ' data-'.phenix_blocks_attr_name($sub_option).'="'.esc_attr($sub_value).'"';
+                            $attributes[] = array('data-'.phenix_blocks_attr_name($sub_option), $sub_value);
                         }
                     }
 
@@ -219,7 +222,7 @@ if (!function_exists("phenix_blocks_options_render")) :
                         //===> Slider Mode <===//
                         if (isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider'] === true) {
                             $dataAttr = 'data-' . ($sub_option === "cols" ? "items" : str_replace('cols-', '', $sub_option));
-                            $slider_attrs .= ' '.phenix_blocks_attr_name($dataAttr).'="'.esc_attr($sub_value).'"';
+                            $attributes[] = array(phenix_blocks_attr_name($dataAttr), $sub_value);
                             //===> if is Slider and is Fade or one Slide per view disable flexbox <===//
                             if (isset($block_attributes['slider']['type']) && $block_attributes['slider']['type'] === 'fade') {
                                 $grid_classes = str_replace('row', '', $grid_classes);
@@ -254,7 +257,8 @@ if (!function_exists("phenix_blocks_options_render")) :
         }
 
         //===> Return Rendered Values (attributes escaped here; grid_classes is ready for class="") <===//
-        return array("slider_attrs"=>$slider_attrs, "grid_classes"=>esc_attr(trim(preg_replace('/\s+/', ' ', $grid_classes))));
+        foreach ($attributes as $attribute) $slider_attrs .= ' '.$attribute[0].'="'.esc_attr($attribute[1]).'"';
+        return array("attributes"=>$attributes, "slider_attrs"=>$slider_attrs, "grid_classes"=>esc_attr(trim(preg_replace('/\s+/', ' ', $grid_classes))));
     }
 endif;
 
@@ -332,7 +336,7 @@ if (!function_exists('phenix_blocks_register_editor_helpers')) :
         //===> The Options Map the Renderer reads (options-map.json, PB-266) <===//
         $options_map = json_decode((string) file_get_contents(__DIR__ . '/options-map.json'), true);
         if (is_array($options_map)) {
-            wp_add_inline_script('phenix-blocks-logic', 'window.phenixOptionsMap = ' . wp_json_encode($options_map) . ';', 'before');
+            wp_add_inline_script('phenix-blocks-logic', 'window.phenixOptionsMap = ' . wp_json_encode($options_map, JSON_HEX_TAG | JSON_HEX_AMP) . ';', 'before');
         }
         wp_register_script('phenix-blocks-data', $helpers_uri.'pds-data-list.js', $dependencies, $version, true);
 

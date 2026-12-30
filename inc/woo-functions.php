@@ -299,15 +299,17 @@ if (!function_exists("phenix_woo_attributes_select")):
                     $variation_price = is_numeric($variation_price) ? $variation_price : 0.0;
 
                     //===> Check if the Option is Selected <===//
-                    $selected = selected($selected_attributes[$option_name] ?? '', $option, false);
+                    $selected = (string) ($selected_attributes[$option_name] ?? '') === (string) $option;
 
                     //===> Default Select the First Option if not selected <===//
                     if (!$selected) {
-                        $selected = selected($available_variations[0]['attributes']['attribute_' . $option_name] == $option, true, false);
+                        $selected = $available_variations[0]['attributes']['attribute_' . $option_name] == $option;
                     }
 
                     //===> Create the Option <===//
-                    echo '<option data-price="'.esc_attr(number_format($variation_price, 2, '.', '')).'" value="'.esc_attr($variation_id).'" data-product-image="'.esc_url((string) $variation_image).'"' . $selected . '>'.esc_html(str_replace("-", ".", $option)).'</option>';  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $selected comes from selected()
+                    echo '<option data-price="'.esc_attr(number_format($variation_price, 2, '.', '')).'" value="'.esc_attr($variation_id).'" data-product-image="'.esc_url((string) $variation_image).'"';
+                    selected($selected);
+                    echo '>'.esc_html(str_replace("-", ".", $option)).'</option>';
                 }
                 //====> End Select Field <====//
                 echo '</select>';
@@ -433,14 +435,8 @@ if (!function_exists('phenix_get_product_callback')) :
         $details = $product && $product->post_type === 'product' ? wc_get_product($product) : null;
         if (!$details || !is_post_publicly_viewable($product) || post_password_required($product) || $details->get_catalog_visibility() === 'hidden') { wp_send_json_error('Invalid product ID'); }
 
-        //====> Load the Template Part with Product Data <===//
-        ob_start(); get_template_part('template-parts/woo/quick-view', null, $product);
-
-        //===> Get the HTML <===//
-        $html = ob_get_clean();
-
-        //===> Return the HTML (the theme's template part) <===//
-        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of the theme's quick-view template part
+        //====> The theme's template part prints the answer, with the product data <===//
+        get_template_part('template-parts/woo/quick-view', null, $product);
         wp_die();
     }
 

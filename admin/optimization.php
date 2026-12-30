@@ -3,38 +3,21 @@
     //===> Optimization Panel <===//
     if (!function_exists('phenix_optimization_panel')) {
         function phenix_optimization_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/optimization.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //===> Image Sizes Panel <===//
     if (!function_exists('phenix_image_sizes_panel')) {
         function phenix_image_sizes_panel() {
-            //===> Start Data <===//
-            $template_markup = '';
-            ob_start();
-            //===> Get Panel Template <===//
             include(dirname(__FILE__) . '/panels/image-sizes.php');
-            //===> Stop Data <===//
-            $template_output = ob_get_clean();
-            $template_markup .= $template_output;
-            return "{$template_markup}";
         }
     }
 
     //====> Create the Page <====//
-    if (function_exists('phenix_add_admin_page')) :
+    if (function_exists('phenix_print_admin_page')) :
         //===> Create New Page <===//
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- phenix_add_admin_page() returns the admin page markup, escaped where it prints values
-        echo phenix_add_admin_page(
+        phenix_print_admin_page(
             //==> Page Title <==//
             __('Optimization', 'pds-blocks'),
             //==> Page Description <==//

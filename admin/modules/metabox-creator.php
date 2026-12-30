@@ -72,120 +72,159 @@ if (!function_exists('phenix_metabox_create')) :
         }
     endif;
 
-    //===> One Field: label, control and help text (PB-545: also inside repeater rows, with the row's input name) <===//
-    if (!function_exists('phenix_metabox_field_html')) :
+    //===> Label of a Field <===//
+    if (!function_exists('phenix_metabox_label_print')) :
         /**
-         * Markup of one custom field with every value escaped; $name is the input name, $value its value
-         * @since Phenix Blocks 2.0.0-alpha.2
-         * @return string
+         * Print the label of a custom field, with a mark when the field is required
+         * @since Phenix Blocks 2.0.2
+         * @return void
         */
-        function phenix_metabox_field_html($field, $name, $value, $has_value = true, $depth = 0) {
+        function phenix_metabox_label_print($label, $is_required) {
+            echo '<label class="fs-14 mb-5">'.esc_html($label);
+            if ($is_required) echo ' <span class="pds-field-required" aria-hidden="true">*</span>';
+            echo '</label>';
+        }
+    endif;
+
+    //===> One Field: label, control and help text (PB-545: also inside repeater rows, with the row's input name) <===//
+    if (!function_exists('phenix_metabox_field_print')) :
+        /**
+         * Print one custom field with every value escaped in place; $name is the input name, $value its value
+         * @since Phenix Blocks 2.0.2
+         * @return void
+        */
+        function phenix_metabox_field_print($field, $name, $value, $has_value = true, $depth = 0) {
             //===> Field Data <===//
             $field = (array) $field;
             $type  = $field["type"] ?? "text";
             $label = $field["label"] ?? ($field["name"] ?? '');
             if (!$has_value && isset($field["default"]) && $field["default"] !== '') $value = $field["default"];
 
-            //===> Builder Settings: help text, placeholder, required and width <===//
+            //===> Builder Settings: placeholder, required and width <===//
             $is_required = !empty($field["required"]);
-            $placeholder = isset($field["placeholder"]) && $field["placeholder"] !== '' ? ' placeholder="'.esc_attr($field["placeholder"]).'"' : '';
-            $required    = $is_required ? ' required aria-required="true"' : '';
-            $help_html   = !empty($field["help"]) ? '<p class="pds-field-help">'.esc_html($field["help"]).'</p>' : '';
             $width_class = array('half' => ' is-half', 'third' => ' is-third')[$field["width"] ?? ''] ?? '';
-            $label_html  = '<label class="fs-14 mb-5">'.esc_html($label).($is_required ? ' <span class="pds-field-required" aria-hidden="true">*</span>' : '').'</label>';
             $input_class = "form-control radius-sm fs-13 mb-20 tx-nowrap";
             $scalar      = is_scalar($value) ? (string) $value : '';
-            $field_html  = '';
+            $required    = function () use ($is_required) { if ($is_required) echo ' required aria-required="true"'; };
+            $placeholder = function () use ($field) { if (isset($field["placeholder"]) && $field["placeholder"] !== '') echo ' placeholder="'.esc_attr($field["placeholder"]).'"'; };
+
+            echo '<div class="col col-12 '.esc_attr($type).'-field'.esc_attr($width_class).'">';
+
+            //===> Checkbox Options: a single yes/no checkbox when there are none <===//
+            $options = in_array($type, array("select", "multi-select", "option-radio", "option-checkbox"), true) ? phenix_metabox_field_options($field) : array();
+            if ($type !== "option-switch" && !($type === "option-checkbox" && empty($options))) phenix_metabox_label_print($label, $is_required);
 
             //===> Textarea <===//
             if ($type === "textarea") {
-                $field_html = $label_html.'<textarea name="'.esc_attr($name).'" class="form-control radius-sm fs-13 mb-20"'.$placeholder.$required.'>'.esc_textarea($scalar).'</textarea>';
+                echo '<textarea name="'.esc_attr($name).'" class="form-control radius-sm fs-13 mb-20"';
+                $placeholder();
+                $required();
+                echo '>'.esc_textarea($scalar).'</textarea>';
             }
 
             //===> Media File: the file name, a button for the media library and the URL in a hidden input <===//
             else if ($type === "media-file") {
-                $field_html  = $label_html.'<div class="col-auto px-custom-uploader flexbox flow-nowrap align-between border-1 border-solid border-alpha-10 bg-white radius-sm pds-15 align-center-y mb-20">';
-                $field_html .= '<span class="input-value tx-nowrap">'.esc_html($scalar !== '' ? basename($scalar) : __("No file", "pds-blocks")).'</span>';
-                $field_html .= '<button type="button" class="uploader-btn btn gray small radius-sm radius-end" onClick="PxWpUploader(event)">'.esc_html($scalar !== '' ? __("Replace", "pds-blocks") : __("Choose", "pds-blocks")).'</button>';
-                $field_html .= '<input type="hidden" name="'.esc_attr($name).'" class="uploader-input" value="'.esc_attr($scalar).'" />';
-                $field_html .= '</div>';
+                echo '<div class="col-auto px-custom-uploader flexbox flow-nowrap align-between border-1 border-solid border-alpha-10 bg-white radius-sm pds-15 align-center-y mb-20">';
+                echo '<span class="input-value tx-nowrap">'.esc_html($scalar !== '' ? basename($scalar) : __("No file", "pds-blocks")).'</span>';
+                echo '<button type="button" class="uploader-btn btn gray small radius-sm radius-end" onClick="PxWpUploader(event)">'.esc_html($scalar !== '' ? __("Replace", "pds-blocks") : __("Choose", "pds-blocks")).'</button>';
+                echo '<input type="hidden" name="'.esc_attr($name).'" class="uploader-input" value="'.esc_attr($scalar).'" />';
+                echo '</div>';
             }
 
             //===> Repeater: rows of sub-fields, nested repeaters included <===//
             else if ($type === "repeater") {
-                $field_html = $label_html.phenix_metabox_repeater_html($field, $name, $value, $depth);
+                phenix_metabox_repeater_print($field, $name, $value, $depth);
             }
 
             //===> Select and Multi-Select: name[] and multiple, the saved value is an array <===//
             else if ($type === "select" || $type === "multi-select") {
                 $is_multiple = $type === "multi-select";
                 $selected_values = $is_multiple ? array_map('strval', (array) ($value ?: array())) : array();
-                $field_html = $label_html.'<select name="'.esc_attr($name).($is_multiple ? '[]" multiple="multiple' : '').'" class="'.$input_class.'"'.$required.'>';
-                foreach (phenix_metabox_field_options($field) as $option_value => $option_label) {
+                echo '<select name="'.esc_attr($name);
+                if ($is_multiple) echo '[]" multiple="multiple';
+                echo '" class="'.esc_attr($input_class).'"';
+                $required();
+                echo '>';
+                foreach ($options as $option_value => $option_label) {
                     if ($is_multiple && $option_value === '') continue;
                     $is_selected = $is_multiple ? in_array((string) $option_value, $selected_values, true) : $scalar === (string) $option_value;
-                    $field_html .= '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
+                    echo '<option value="'.esc_attr($option_value).'" '.($is_selected ? 'selected="selected"' : '').'>'.esc_html($option_label).'</option>';
                 }
-                $field_html .= '</select>';
+                echo '</select>';
             }
 
             //===> Radio Buttons: one input per option (Yes / No when the field has no options) <===//
             else if ($type === "option-radio") {
-                $options = phenix_metabox_field_options($field);
                 if (empty($options)) $options = array('yes' => __("Yes", "pds-blocks"), 'no' => __("No", "pds-blocks"));
-                $field_html = $label_html.'<div class="pds-choices mb-20">';
+                echo '<div class="pds-choices mb-20">';
                 foreach ($options as $option_value => $option_label) {
                     if ($option_value === '') continue;
-                    $checked = ($scalar === (string) $option_value) ? 'checked' : '';
-                    $field_html .= '<label class="pds-choice"><input type="radio" name="'.esc_attr($name).'" value="'.esc_attr($option_value).'" '.$checked.$required.' /> <span>'.esc_html($option_label).'</span></label>';
+                    echo '<label class="pds-choice"><input type="radio" name="'.esc_attr($name).'" value="'.esc_attr($option_value).'" '.($scalar === (string) $option_value ? 'checked' : '');
+                    $required();
+                    echo ' /> <span>'.esc_html($option_label).'</span></label>';
                 }
-                $field_html .= '</div>';
+                echo '</div>';
             }
 
             //===> Checkboxes: one per option (saved as an array), or a single yes/no checkbox without options <===//
             else if ($type === "option-checkbox") {
-                $options = phenix_metabox_field_options($field);
                 if (empty($options)) {
-                    $checked = ($value === 'yes' || $value === true) ? 'checked' : '';
-                    $field_html = '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($name).'" value="yes" '.$checked.' /> <span>'.esc_html($label).'</span></label>';
+                    echo '<label class="pds-choice mb-20"><input type="checkbox" name="'.esc_attr($name).'" value="yes" '.($value === 'yes' || $value === true ? 'checked' : '').' /> <span>'.esc_html($label).'</span></label>';
                 } else {
                     $checked_values = array_map('strval', (array) ($value ?: array()));
-                    $field_html = $label_html.'<div class="pds-choices mb-20">';
+                    echo '<div class="pds-choices mb-20">';
                     foreach ($options as $option_value => $option_label) {
                         if ($option_value === '') continue;
-                        $checked = in_array((string) $option_value, $checked_values, true) ? 'checked' : '';
-                        $field_html .= '<label class="pds-choice"><input type="checkbox" name="'.esc_attr($name).'[]" value="'.esc_attr($option_value).'" '.$checked.' /> <span>'.esc_html($option_label).'</span></label>';
+                        echo '<label class="pds-choice"><input type="checkbox" name="'.esc_attr($name).'[]" value="'.esc_attr($option_value).'" '.(in_array((string) $option_value, $checked_values, true) ? 'checked' : '').' /> <span>'.esc_html($option_label).'</span></label>';
                     }
-                    $field_html .= '</div>';
+                    echo '</div>';
                 }
             }
 
             //===> Switch <===//
             else if ($type === "option-switch") {
-                $checked = ($value === 'yes' || $value === true) ? 'checked' : '';
-                $field_html  = '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';
-                $field_html .= '<input type="checkbox" name="'.esc_attr($name).'" value="yes" '.$checked.' class="'.$input_class.'" /><span class="switch"></span>';
-                $field_html .= '<span>'.esc_html($label).'</span>';
-                $field_html .= '</label>';
+                echo '<label class="small option-control flexbox flow-reverse align-center-y align-between fs-14 weight-medium" data-type="switch">';
+                echo '<input type="checkbox" name="'.esc_attr($name).'" value="yes" '.($value === 'yes' || $value === true ? 'checked' : '').' class="'.esc_attr($input_class).'" /><span class="switch"></span>';
+                echo '<span>'.esc_html($label).'</span>';
+                echo '</label>';
             }
 
             //===> Inputs: text, number, email, url, date, time, color <===//
             else {
-                $field_html = $label_html.'<input type="'.esc_attr($type).'" name="'.esc_attr($name).'" value="'.esc_attr($scalar).'" class="'.$input_class.'"'.$placeholder.$required.' />';
+                echo '<input type="'.esc_attr($type).'" name="'.esc_attr($name).'" value="'.esc_attr($scalar).'" class="'.esc_attr($input_class).'"';
+                $placeholder();
+                $required();
+                echo ' />';
             }
 
-            return '<div class="col col-12 '.esc_attr($type).'-field'.$width_class.'">'.$field_html.$help_html.'</div>';
+            //===> Help Text <===//
+            if (!empty($field["help"])) echo '<p class="pds-field-help">'.esc_html($field["help"]).'</p>';
+            echo '</div>';
+        }
+    endif;
+
+    //===> One Field as a String <===//
+    if (!function_exists('phenix_metabox_field_html')) :
+        /**
+         * Markup of one custom field (phenix_metabox_field_print())
+         * @since Phenix Blocks 2.0.0-alpha.2
+         * @return string
+        */
+        function phenix_metabox_field_html($field, $name, $value, $has_value = true, $depth = 0) {
+            ob_start();
+            phenix_metabox_field_print($field, $name, $value, $has_value, $depth);
+            return ob_get_clean();
         }
     endif;
 
     //===> Repeater: saved rows, a <template> row for new ones and nested repeaters (PB-545) <===//
-    if (!function_exists('phenix_metabox_repeater_html')) :
+    if (!function_exists('phenix_metabox_repeater_print')) :
         /**
-         * Rows of a repeater field; a new row is the template with its __rowN__ token replaced by a number (admin/fields.js)
-         * @since Phenix Blocks 2.0.0-alpha.2
-         * @return string
+         * Print the rows of a repeater field; a new row is the template with its __rowN__ token replaced by a number (admin/fields.js)
+         * @since Phenix Blocks 2.0.2
+         * @return void
         */
-        function phenix_metabox_repeater_html($field, $name, $rows, $depth = 0) {
+        function phenix_metabox_repeater_print($field, $name, $rows, $depth = 0) {
             //===> Rows and Sub-Fields <===//
             $sub_fields = array_map(function ($sub) { return (array) $sub; }, (array) ($field["sub_fields"] ?? array()));
             //===> Rows stored as a serialized string: arrays only, objects are never rebuilt <===//
@@ -194,39 +233,54 @@ if (!function_exists('phenix_metabox_create')) :
             $token = '__row'.(int) $depth.'__';
 
             //===> One Row: its sub-fields named name[row][key] <===//
-            $row_html = function ($index, $row) use ($sub_fields, $name, $depth) {
-                $html = '<div class="pds-repeater-row"><div class="pds-repeater-fields">';
+            $print_row = function ($index, $row) use ($sub_fields, $name, $depth) {
+                echo '<div class="pds-repeater-row"><div class="pds-repeater-fields">';
                 foreach ($sub_fields as $sub) {
                     if (empty($sub["name"])) continue;
-                    $has  = array_key_exists($sub["name"], $row);
-                    $html .= phenix_metabox_field_html($sub, $name.'['.$index.']['.$sub["name"].']', $has ? $row[$sub["name"]] : '', $has, $depth + 1);
+                    $has = array_key_exists($sub["name"], $row);
+                    phenix_metabox_field_print($sub, $name.'['.$index.']['.$sub["name"].']', $has ? $row[$sub["name"]] : '', $has, $depth + 1);
                 }
-                $html .= '</div><button type="button" class="pds-repeater-remove" title="'.esc_attr__("Remove row", "pds-blocks").'" aria-label="'.esc_attr__("Remove row", "pds-blocks").'"><span aria-hidden="true">&times;</span></button></div>';
-                return $html;
+                echo '</div><button type="button" class="pds-repeater-remove" title="'.esc_attr__("Remove row", "pds-blocks").'" aria-label="'.esc_attr__("Remove row", "pds-blocks").'"><span aria-hidden="true">&times;</span></button></div>';
             };
 
             //===> Output: a marker so an empty repeater is saved as empty, the rows, the template and the add button <===//
-            $html  = '<div class="pds-repeater" data-token="'.esc_attr($token).'" data-next="'.count($rows).'">';
-            if ($depth === 0) $html .= '<input type="hidden" name="'.esc_attr($name).'_phenix_rows" value="1" />';
-            $html .= '<div class="pds-repeater-rows">';
-            foreach ($rows as $index => $row) $html .= $row_html($index, $row);
-            $html .= '</div>';
-            $html .= '<template class="pds-repeater-template">'.$row_html($token, array()).'</template>';
-            $html .= '<button type="button" class="pds-repeater-add btn small light radius-sm pxi-plus">'.esc_html__("Add Row", "pds-blocks").'</button>';
-            $html .= '</div>';
-            return $html;
+            echo '<div class="pds-repeater" data-token="'.esc_attr($token).'" data-next="'.absint(count($rows)).'">';
+            if ($depth === 0) echo '<input type="hidden" name="'.esc_attr($name).'_phenix_rows" value="1" />';
+            echo '<div class="pds-repeater-rows">';
+            foreach ($rows as $index => $row) $print_row($index, $row);
+            echo '</div>';
+            echo '<template class="pds-repeater-template">';
+            $print_row($token, array());
+            echo '</template>';
+            echo '<button type="button" class="pds-repeater-add btn small light radius-sm pxi-plus">'.esc_html__("Add Row", "pds-blocks").'</button>';
+            echo '</div>';
         }
     endif;
 
-    //===> Create Fields <===//
-    if (!function_exists('phenix_metabox_fields_create')) :
+    //===> Repeater as a String <===//
+    if (!function_exists('phenix_metabox_repeater_html')) :
         /**
-         * Custom-field markup of one meta box group for a post or a term, with every value escaped
-         * @since Phenix Blocks 1.0
+         * Rows of a repeater field (phenix_metabox_repeater_print())
+         * @since Phenix Blocks 2.0.0-alpha.2
          * @return string
         */
-        function phenix_metabox_fields_create($metabox_group, $term) {
-            $output = '';
+        function phenix_metabox_repeater_html($field, $name, $rows, $depth = 0) {
+            ob_start();
+            phenix_metabox_repeater_print($field, $name, $rows, $depth);
+            return ob_get_clean();
+        }
+    endif;
+
+    //===> Print the Fields of a Group <===//
+    if (!function_exists('phenix_metabox_fields_print')) :
+        /**
+         * Print the custom fields of one meta box group for a post or a term, with every value escaped in place
+         * @since Phenix Blocks 2.0.2
+         * @return void
+        */
+        function phenix_metabox_fields_print($metabox_group, $term) {
+            //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
+            echo '<div class="pds-ui pds-fields">';
             foreach ($metabox_group["fields"] as $field) {
                 $field = (array) $field;
                 if (empty($field["name"])) continue;
@@ -240,12 +294,24 @@ if (!function_exists('phenix_metabox_create')) :
                     $value     = $has_value ? get_post_meta(get_the_ID(), $field["name"], true) : '';
                 }
 
-                $output .= phenix_metabox_field_html($field, $field["name"], $value, $has_value);
+                phenix_metabox_field_print($field, $field["name"], $value, $has_value);
             }
+            echo '</div>';
+        }
+    endif;
 
-            //===> .pds-ui.pds-fields: styled by pds-admin.css, so admin screens need no Phenix CSS <===//
-            return '<div class="pds-ui pds-fields">'.$output.'</div>';
-        };
+    //===> The Fields of a Group as a String <===//
+    if (!function_exists('phenix_metabox_fields_create')) :
+        /**
+         * Custom-field markup of one meta box group for a post or a term (phenix_metabox_fields_print())
+         * @since Phenix Blocks 1.0
+         * @return string
+        */
+        function phenix_metabox_fields_create($metabox_group, $term) {
+            ob_start();
+            phenix_metabox_fields_print($metabox_group, $term);
+            return ob_get_clean();
+        }
     endif;
 
     //===> Clean a Field Value Before Saving (post and term meta) <===//
@@ -461,7 +527,7 @@ if (!function_exists('phenix_metabox_create')) :
                             //===> Create Nonce Field <===//
                             wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                             //===> Create Fields <===//
-                            echo phenix_metabox_fields_create($metabox_group, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
+                            phenix_metabox_fields_print($metabox_group, false);
                         }, $post_type, $position, 'high', 0);
                     }
                 });
@@ -488,7 +554,9 @@ if (!function_exists('phenix_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<tr class="form-field term-group-wrap"><th scope="row"><label for="custom_field">' . esc_html($metabox_group["label"]) . '</label></th>';
-                        echo '<td>'. phenix_metabox_fields_create($metabox_group, $term) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
+                        echo '<td>';
+                        phenix_metabox_fields_print($metabox_group, $term);
+                        echo '</td></tr>';
                     });
         
                     //====> Display Metaboxes in Creating Mode<=====//
@@ -497,7 +565,7 @@ if (!function_exists('phenix_metabox_create')) :
                         wp_nonce_field(basename(__FILE__), $metabox_group["name"] . '_nonce');
                         //===> Create Fields <===//
                         echo '<div class="form-field fluid ">';
-                            echo phenix_metabox_fields_create($metabox_group, $term); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- field markup built by phenix_metabox_fields_create(), escaped where it prints values
+                            phenix_metabox_fields_print($metabox_group, $term);
                         echo '</div>';
                     });
         

@@ -537,7 +537,7 @@ if (!function_exists('phenix_script_translations')) :
         $file = PHENIX_BLOCKS_PATH . 'languages/pds-blocks-' . sanitize_file_name(determine_locale()) . '.json';
         $texts = file_exists($file) ? wp_json_file_decode($file, array('associative' => true)) : null;
         if (!is_array($texts)) return;
-        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($texts, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ',"pds-blocks");', 'after');
+        wp_add_inline_script('wp-i18n', 'wp.i18n.setLocaleData(' . wp_json_encode($texts, JSON_HEX_TAG | JSON_HEX_AMP) . ',"pds-blocks");', 'after');
     }
     add_action('enqueue_block_editor_assets', 'phenix_script_translations');
     if (phenix_is_plugin_page()) {
@@ -588,7 +588,7 @@ if (!function_exists('phenix_map_picker_data')) :
             'search'      => esc_url_raw((string) ($services['search'] ?? '')),
             'library'     => esc_url_raw(plugin_dir_url(__DIR__) . 'assets/lib/leaflet/'),
         );
-        wp_add_inline_script('phenix-blocks-logic', 'window.phenixMapPicker = ' . wp_json_encode($data) . ';', 'before');
+        wp_add_inline_script('phenix-blocks-logic', 'window.phenixMapPicker = ' . wp_json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . ';', 'before');
     }
     add_action('enqueue_block_editor_assets', 'phenix_map_picker_data');
 endif;

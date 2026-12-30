@@ -178,25 +178,35 @@ function phenix_query_search_per_page($per_page) {
 
 //==== Card Template of the Current Post ====//
 /**
- * The markup of the theme's Card Template for the current post. A card that stops with an error is left out and the
+ * Print the theme's Card Template for the current post. A card that stops with an error is left out and the
  * error is logged, so one post (a page in a product card, for example) doesn't stop the whole page.
- * @since Phenix Blocks 2.0.0-alpha.2
- * @return string
+ * @since Phenix Blocks 2.0.2
+ * @return void
 */
-function phenix_query_card($template_part, $the_query) {
+function phenix_query_card_print($template_part, $the_query) {
     $level = ob_get_level();
     $post_id = get_the_ID();
     ob_start();
     try {
         get_template_part('template-parts/' . $template_part);
-        return ob_get_clean();
+        ob_end_flush();
     } catch (\Throwable $error) {
         //===> Drop What the Card Printed, and Go Back to the Posts of the Query <===//
         while (ob_get_level() > $level) ob_end_clean();
         $the_query->reset_postdata();
         error_log(sprintf('Phenix Blocks: the card "%s" was left out for post %d: %s in %s:%d', $template_part, $post_id, $error->getMessage(), $error->getFile(), $error->getLine())); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the error stopped the page before, and was logged by PHP
-        return '';
     }
+}
+
+/**
+ * The markup of the theme's Card Template for the current post (phenix_query_card_print()).
+ * @since Phenix Blocks 2.0.0-alpha.2
+ * @return string
+*/
+function phenix_query_card($template_part, $the_query) {
+    ob_start();
+    phenix_query_card_print($template_part, $the_query);
+    return ob_get_clean();
 }
 
 //==== Query Arguments from the Attributes ====//
@@ -468,7 +478,6 @@ function phenix_query_render_legacy($block_attributes) {
     $renderedProps = phenix_blocks_options_render($block_attributes, $slider_attrs, $grid_classes, true);
 
     //===> Get Rendered Attributes <===//
-    $slider_attrs = $renderedProps["slider_attrs"];
     $grid_classes = $renderedProps["grid_classes"];
 
     //===> Get Current Global Query <===//
@@ -502,7 +511,9 @@ function phenix_query_render_legacy($block_attributes) {
     if (isset($the_query) && $the_query->have_posts() || !$own_search && have_posts()) {
         //===> Grid Wrapper <===//
         if (!empty($block_attributes['isFlexbox']) || isset($block_attributes['flexbox']['slider']) && $block_attributes['flexbox']['slider']) {
-            echo '<div class="'.esc_attr($grid_classes).'" '.$slider_attrs. '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $slider_attrs is built with esc_attr()
+            echo '<div class="'.esc_attr($grid_classes).'" ';
+            foreach ($renderedProps["attributes"] as $grid_attribute) echo ' '.esc_attr($grid_attribute[0]).'="'.esc_attr($grid_attribute[1]).'"';
+            echo '>';
         }
 
         //===> Custom Loop <===//
@@ -510,7 +521,7 @@ function phenix_query_render_legacy($block_attributes) {
             while ($the_query->have_posts()):
                 //=== Template Part ===//
                 $the_query->the_post();
-                echo phenix_query_card($template_part, $the_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
+                phenix_query_card_print($template_part, $the_query);
             endwhile;
         } 
         //===> Native Loop <===//
@@ -519,7 +530,7 @@ function phenix_query_render_legacy($block_attributes) {
             while (have_posts()):
                 //=== Template Part ===//
                 the_post();
-                echo phenix_query_card($template_part, $wp_query); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the markup of the theme's own template part
+                phenix_query_card_print($template_part, $wp_query);
             endwhile;
         };
 
