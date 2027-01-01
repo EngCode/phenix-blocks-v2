@@ -4,7 +4,7 @@ Tags: blocks, design system, rtl, custom post types, utility classes
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,14 +61,14 @@ Theme support, product query and cart helpers, and a separate WooCommerce script
 
 The JavaScript and CSS in `assets/js` and `assets/css` are compiled. Their readable source is public:
 
-* **Version 2, the source of everything in this package:** https://github.com/EngCode/phenix-blocks-v2 (the exact code of this version is the tag v2.0.2: https://github.com/EngCode/phenix-blocks-v2/tree/v2.0.2)
+* **Version 2, the source of everything in this package:** https://github.com/EngCode/phenix-blocks-v2 (the exact code of this version is the tag v2.0.3: https://github.com/EngCode/phenix-blocks-v2/tree/v2.0.3)
 * **Version 1.x, the earlier versions of the plugin and their release history:** https://github.com/EngCode/phenix-blocks (not needed to build this package)
 
 = Build it yourself =
 
 You need Node.js 20 or newer.
 
-1. Get the version 2 repository: `git clone --branch v2.0.2 https://github.com/EngCode/phenix-blocks-v2.git`
+1. Get the version 2 repository: `git clone --branch v2.0.3 https://github.com/EngCode/phenix-blocks-v2.git`
 2. In its folder, run `npm install`.
 3. Run `npm run build`. It writes all the compiled files below.
 
@@ -156,6 +156,9 @@ In the support forum here, or on GitHub: https://github.com/EngCode/phenix-block
 4. A page built with Phenix blocks on the front end, in English and Arabic.
 
 == Changelog ==
+
+= 2.0.3 =
+* Fixed: saving the Design Fonts settings could replace your Style Font with the Primary Font. The field now keeps the font you saved. If yours was replaced, choose it again.
 
 = 2.0.2 =
 * Imported custom fields are cleaned for every user, administrators too: scripts, iframes and event attributes are removed, other text stays as it was.

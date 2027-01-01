@@ -7,7 +7,7 @@
 - **Last updated:** 2026-12-30
 - **Axiom project:** Phenix Blocks (`PB`)
 - **Branches:**
-  - `main` is the v2 line (current version 2.0.2).
+  - `main` is the v2 line (current version 2.0.3).
   - 1.x lives in [phenix-blocks](https://github.com/EngCode/phenix-blocks). 1.9.3 is its last planned release; only a must-fix problem on running sites gets another one (owner, 2026-12-24).
 - **Maintainer:** Abdullah Ramadan — https://phenixthemes.com
 

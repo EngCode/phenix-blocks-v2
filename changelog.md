@@ -5,6 +5,11 @@ All notable changes to Phenix Blocks will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.3] — 2027-01-01
+
+### Fixed
+- **Style Font**: saving the Design Fonts settings could replace the Style Font with the Primary Font, for LTR and RTL, and the field could show the wrong one of the two. It now shows and keeps the saved font, and shows the Primary only when no Style Font is saved or the saved one is not in the list. If yours was replaced, choose it again.
+
 ## [2.0.2] — 2026-12-30
 
 Fixes from the WordPress.org review. Pages, blocks and settings look and work as in 2.0.1, apart from the removed icon font.
