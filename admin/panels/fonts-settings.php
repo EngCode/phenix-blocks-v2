@@ -42,6 +42,12 @@
         //===> Merge with Local Fonts <===//
         $phenix_fonts_list = array_merge($phenix_fonts_list, $phenix_google_fonts);
     }
+
+    //===> Style Font: the saved one, or the Primary when none is saved or it's not in the list <===//
+    $phenix_style_font     = $phenix_current_fonts['style'] ?? '';
+    $phenix_style_font_rtl = $phenix_current_fonts['style_rtl'] ?? '';
+    if (!isset($phenix_fonts_list[$phenix_style_font])) { $phenix_style_font = $phenix_current_fonts['primary'] ?? ''; }
+    if (!isset($phenix_fonts_list[$phenix_style_font_rtl])) { $phenix_style_font_rtl = $phenix_current_fonts['primary_rtl'] ?? ''; }
 ?>
 <!-- Grid -->
 <div class="row">
@@ -88,7 +94,7 @@
                     <?php 
                         foreach ($phenix_fonts_list as $phenix_key => $phenix_value) {
                             $phenix_is_selected = "";
-                            if (isset($phenix_current_fonts["style"]) && $phenix_current_fonts["style"] === $phenix_key || $phenix_current_fonts["primary"] === $phenix_key) { $phenix_is_selected = "selected"; }
+                            if ($phenix_style_font === $phenix_key) { $phenix_is_selected = "selected"; }
                             echo '<option value="' . esc_attr($phenix_key) . '"' . selected($phenix_is_selected, 'selected', false) . '>' . esc_html($phenix_value) . '</option>';
                         }
                     ?>
@@ -140,7 +146,7 @@
                     <?php 
                         foreach ($phenix_fonts_list as $phenix_key => $phenix_value) {
                             $phenix_is_selected = "";
-                            if (isset($phenix_current_fonts["style_rtl"]) && $phenix_current_fonts["style_rtl"] === $phenix_key || $phenix_current_fonts["primary_rtl"] === $phenix_key) { $phenix_is_selected = "selected"; }
+                            if ($phenix_style_font_rtl === $phenix_key) { $phenix_is_selected = "selected"; }
                             echo '<option value="' . esc_attr($phenix_key) . '"' . selected($phenix_is_selected, 'selected', false) . '>' . esc_html($phenix_value) . '</option>';
                         }
                     ?>
